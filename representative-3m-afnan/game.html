@@ -122,5 +122,6 @@ function end(){clearInterval(timer);scrGame.style.display='none';scrEnd.style.di
  const b=score>=120?['🏆','وسام عالمة العناصر']:score>=80?['🥇','وسام خبيرة العائلات']:score>=40?['🥈','وسام المستكشفة']:['🌱','وسام البداية الواعدة'];
  bdg.textContent=b[0];endT.textContent=`شهادة شكر: ${b[1]}`;endP.innerHTML=`تُمنح للطالبة <b>${n}</b><br>مجموع نقاطها: <b>${score}</b> ⭐ • القلوب المتبقية: ${'❤'.repeat(Math.max(0,lives))||'—'}<br>المعلمة: د. أفنان الطلحي<br>صوّري الشاشة وأريها معلمتك 📸`;SFX.win();confetti(220)}
 </script>
+<script src="assets/stickers.js"></script>
 </body>
 </html>

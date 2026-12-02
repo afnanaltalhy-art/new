@@ -70,4 +70,5 @@ document.getElementById('reset').onclick=()=>{used[kind]=[];load(kind)};
 const tb=document.getElementById('tabs');KINDS.forEach((k,i)=>{const b=document.createElement('button');b.textContent=k.t;b.style.background=k.c;b.onclick=()=>{if(!busy)load(i)};tb.appendChild(b)});
 document.getElementById('names').onclick=()=>{const t=prompt('اكتبي أسماء طالباتك مفصولة بفاصلة (،) — تُوزَّع على 3 مجموعات:',G.flatMap(g=>g.s).join('، '));if(!t)return;const a=t.split(/[،,]/).map(s=>s.trim()).filter(Boolean);if(!a.length)return;G.forEach(g=>g.s=[]);a.forEach((n,i)=>G[i%3].s.push(n));try{localStorage.setItem('wheelNames',JSON.stringify(a))}catch(e){}used={};load(0)};
 document.fonts.ready.then(()=>load(0));load(0);
-</script></body></html>
+</script><script src="assets/stickers.js"></script>
+</body></html>
