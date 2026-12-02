@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>لعبة رحلة في عائلات العناصر الممثلة ⚗</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script>
+<style>
+.hud{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.hud .b{background:#fff;border:2px solid #E6DDC0;border-radius:16px;padding:6px 12px;font-weight:900;font-size:15px}
+.tbar{height:10px;background:#EEE8D2;border-radius:10px;overflow:hidden;margin:6px 0 10px}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#B87333,var(--gd),var(--ol));transition:width .25s linear}
+.q{font-size:19px;font-weight:900;line-height:1.7;color:var(--old);margin:4px 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{border:3px solid #E6DDC0;background:#fff;border-radius:18px;padding:14px 10px;font-weight:800;font-size:16px;color:var(--old);min-height:64px;line-height:1.5;transition:.15s}
+.opts button.ok{border-color:var(--ok);background:#e6f7ec}.opts button.bad{border-color:var(--no);background:#fdeceb}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.start{text-align:center}.start h1{font-size:30px;color:var(--old);margin:6px 0}
+.start .big{font-size:70px;animation:bounce 1.6s infinite}
+.lvcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.lvcards button{border:3px solid #E6DDC0;border-radius:20px;background:#fff;padding:14px 6px;font-weight:900;font-size:15px;color:var(--old);line-height:1.6}
+.lvcards button.on{border-color:var(--gd);background:#FFF5D6;transform:scale(1.04)}
+.lvcards span{display:block;font-size:34px}
+.name{font:inherit;font-size:17px;padding:10px;border-radius:14px;border:2px solid #E6DDC0;width:100%;max-width:320px;text-align:center}
+.badge{font-size:84px;animation:bounce 1.4s infinite}
+.hint{font-size:13.5px;color:#6b6f50;margin-top:6px}
+.stage{display:flex;justify-content:center;align-items:center;gap:18px;background:radial-gradient(circle at 50% 40%,#3a4a6e,#1b2547 70%);border-radius:20px;border:3px solid var(--gd);padding:18px;margin-bottom:12px;min-height:150px;position:relative;overflow:hidden}
+.tile{width:110px;height:120px;border-radius:16px;background:linear-gradient(145deg,#6b84a6,#4B6584);color:#fff;text-align:center;border:3px solid var(--gd);box-shadow:0 6px 16px #0006;display:flex;flex-direction:column;justify-content:center}
+.tile .z{font-size:14px;opacity:.9}.tile .s{font-size:44px;font-weight:900;line-height:1.05}.tile .n{font-size:14px;font-weight:800}
+.mag{font-size:64px;transition:transform .5s}
+.mag.pull{transform:translateX(40px)}
+.tile.fizz{animation:fizz .6s 2}@keyframes fizz{0%,100%{transform:translate(0)}20%{transform:translate(-6px,-3px) rotate(-4deg)}40%{transform:translate(6px,2px) rotate(4deg)}60%{transform:translate(-4px,3px)}80%{transform:translate(4px,-2px)}}
+.boom{position:absolute;font-size:46px;animation:pop .6s}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.tile.pull{animation:pullT .6s forwards}@keyframes pullT{to{transform:translateX(-60px) rotate(-6deg)}}
+.cert{border:6px double var(--gd);border-radius:24px;padding:20px;background:#FFFBEA}
+</style>
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/bg_peach.webp)"></div>
+<script>header('لعبة «رحلة في عائلات العناصر» ⚗','العناصر الممثلة • القلويات • أشباه الموصلات • الهالوجينات • الغازات النبيلة')</script>
+<div class="wrap">
+<div id="scrStart" class="card start">
+ <div class="big">⚗</div>
+ <h1>رحلة في عائلات العناصر</h1>
+ <p>أهلًا يا عالمتي! زوري عائلات العناصر الممثلة: صنّفي كل عنصر إلى عائلته، وضعيه في الماء، واكتشفي استخداماته… واجمعي النجوم ⭐</p>
+ <input id="nm" class="name" placeholder="اكتبي اسمك هنا ✎" style="margin-top:12px">
+ <div class="lvcards" id="lvc">
+  <button data-l="1" class="on"><span>🌱</span>بذرة<br><small>أبدأ بهدوء</small></button>
+  <button data-l="2"><span>🌿</span>غصن<br><small>أتحدّى نفسي</small></button>
+  <button data-l="3"><span>🌳</span>شجرة<br><small>أنا عالمة!</small></button>
+ </div>
+ <button class="btn g" style="font-size:19px;padding:14px 34px" onclick="startGame()">ابدئي اللعب ▶</button>
+ <p class="hint">10 جولات • 3 قلوب ❤ • كل إجابة صحيحة = 10 نقاط + مكافأة سرعة</p>
+</div>
+<div id="scrGame" class="card" style="display:none">
+ <div class="hud"><span class="b">الجولة <span id="rd">1</span>/10</span><span class="b">⭐ <span id="sc">0</span></span><span class="b" id="hp">❤❤❤</span><span class="b">🔥 <span id="st">0</span></span></div>
+ <div class="tbar"><i id="tb"></i></div>
+ <div class="q" id="qt"></div>
+ <div id="area"></div>
+</div>
+<div id="scrEnd" class="card start" style="display:none">
+ <div class="cert"><div class="badge" id="bdg">🏅</div><h1 id="endT"></h1><p id="endP"></p></div>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" onclick="location.reload()">↻ العبي مرة أخرى</button><a class="btn w" href="index.html" style="text-decoration:none">⌂ الحزمة</a></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+let LV=1,round=0,score=0,lives=3,streak=0,timer=null,tLeft=0,T=30,locked=false;
+document.querySelectorAll('#lvc button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lvc button').forEach(x=>x.classList.remove('on'));b.classList.add('on');LV=+b.dataset.l;SFX.click()});
+const rq=a=>a[Math.random()*a.length|0];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+// [رمز، الاسم، العدد الذري، العائلة]
+const EL=[['Li','الليثيوم',3,'فلز قلوي'],['Na','الصوديوم',11,'فلز قلوي'],['K','البوتاسيوم',19,'فلز قلوي'],['Rb','الروبيديوم',37,'فلز قلوي'],['Cs','السيزيوم',55,'فلز قلوي'],
+ ['Be','البيريليوم',4,'قلوي أرضي'],['Mg','الماغنسيوم',12,'قلوي أرضي'],['Ca','الكالسيوم',20,'قلوي أرضي'],['Sr','السترونشيوم',38,'قلوي أرضي'],['Ba','الباريوم',56,'قلوي أرضي'],
+ ['F','الفلور',9,'هالوجين'],['Cl','الكلور',17,'هالوجين'],['Br','البروم',35,'هالوجين'],['I','اليود',53,'هالوجين'],
+ ['He','الهيليوم',2,'غاز نبيل'],['Ne','النيون',10,'غاز نبيل'],['Ar','الأرجون',18,'غاز نبيل'],['Kr','الكريبتون',36,'غاز نبيل'],['Xe','الزينون',54,'غاز نبيل'],['Rn','الرادون',86,'غاز نبيل']];
+const WATER=[['Li','الليثيوم',3,1],['Na','الصوديوم',11,1],['K','البوتاسيوم',19,1],['Rb','الروبيديوم',37,1],['Ne','النيون',10,0],['Ar','الأرجون',18,0],['C','الكربون',6,0],['He','الهيليوم',2,0]];
+const USES=[['Li','الليثيوم',3,'بطاريات الكاميرات'],['Na','الصوديوم',11,'ملح الطعام'],['Mg','الماغنسيوم',12,'الكلوروفيل في النباتات'],['Ca','الكالسيوم',20,'العظام والأسنان'],['Al','الألومنيوم',13,'النوافذ وعلب المشروبات'],
+ ['Si','السليكون',14,'رقائق الحاسوب'],['Pb','الرصاص',82,'الوقاية من أشعة X'],['N','النيتروجين',7,'الأسمدة والأمونيا'],['Cl','الكلور',17,'تعقيم ماء الشرب'],['He','الهيليوم',2,'بالونات الأرصاد والمناطيد'],['Ne','النيون',10,'اللوحات الإعلانية المضيئة'],['Kr','الكريبتون',36,'إنارة مدارج المطارات']];
+const MCQ=[
+ {q:'العناصر الممثلة هي عناصر المجموعات…',o:['1 و2 و13–18','3–12 فقط','13–18 فقط','1 و2 فقط'],a:0},
+ {q:'جميع عناصر المجموعة 1 فلزات ما عدا…',o:['الهيدروجين','الليثيوم','الصوديوم','الفرانسيوم'],a:0},
+ {q:'لماذا تُحفظ الفلزات القلوية تحت الزيت؟',o:['لأنها تتفاعل بشدة مع الأكسجين وبخار الماء','لأنها ثقيلة','لأنها مشعّة','لأنها غازات'],a:0},
+ {q:'مقارنة بالقلوية، الفلزات القلوية الأرضية…',o:['أكثر كثافة وصلابة وأقل نشاطًا','أقل كثافة وأكثر نشاطًا','غازات خاملة','لافلزات'],a:0},
+ {q:'العنصر الوحيد اللافلزي في المجموعة 14:',o:['الكربون','السليكون','القصدير','الرصاص'],a:0},
+ {q:'شبه موصل يُصنع منه رقائق الحاسوب:',o:['السليكون','الكالسيوم','الأرجون','الفلور'],a:0},
+ {q:'الفلز الذي يُصنع منه علب المشروبات والنوافذ:',o:['الألومنيوم','البورون','الصوديوم','الكبريت'],a:0},
+ {q:'العنصر الوحيد في المجموعة 13 الذي ليس فلزًّا:',o:['البورون','الألومنيوم','الجاليوم','الإنديوم'],a:0},
+ {q:'كيف يحصل جسمك على النيتروجين؟',o:['من الغذاء النباتي','من التنفس مباشرة','من شرب الماء','من أشعة الشمس'],a:0},
+ {q:'الشكل الأقل شيوعًا للأكسجين ويحمي الأرض من الأشعة الضارة:',o:['الأوزون','الأرجون','الأمونيا','الكبريت'],a:0},
+ {q:'كلمة «الهالوجينات» تعني…',o:['مكوّنات الأملاح','الغازات الخاملة','الفلزات النشطة','الحجر الجيري'],a:0},
+ {q:'أكثر الهالوجينات نشاطًا:',o:['الفلور','اليود','البروم','الأستاتين'],a:0},
+ {q:'ينتج عن اتحاد الصوديوم مع الكلور:',o:['ملح الطعام','الماء','الأوزون','الأمونيا'],a:0},
+ {q:'أكثر الغازات النبيلة وفرة في الطبيعة:',o:['الأرجون','الرادون','الزينون','الكريبتون'],a:0},
+ {q:'غاز نبيل مشعّ يتسرب من الصخور والتربة:',o:['الرادون','الهيليوم','النيون','الأرجون'],a:0},
+ {q:'العنصر الأكثر وفرة في القشرة الأرضية:',o:['الأكسجين','السليكون','الألومنيوم','الصوديوم'],a:0}
+];
+function plan(){return LV===1?['c','m','q','c','u','q','m','c','q','u']:LV===2?['c','u','q','m','q','c','u','q','c','q']:['q','u','c','q','u','q','c','u','q','q']}
+let PL=[],usedM=[];
+function startGame(){ac();SFX.win();scrStart.style.display='none';scrGame.style.display='block';PL=plan();usedM=shuffle([...MCQ.keys()]);say('هيا نزور عائلات العناصر! ⚗');next()}
+function hud(){rd.textContent=round;sc.textContent=score;hp.textContent='❤'.repeat(lives)+'🤍'.repeat(3-lives);st.textContent=streak}
+function startTimer(){clearInterval(timer);T=LV===1?40:LV===2?30:22;tLeft=T;tb.style.width='100%';timer=setInterval(()=>{tLeft-=.25;tb.style.width=(tLeft/T*100)+'%';if(tLeft<=5&&Math.abs(tLeft-Math.round(tLeft))<.01)SFX.tick();if(tLeft<=0){clearInterval(timer);wrong('⏰ انتهى الوقت!')}},250)}
+function next(){if(lives<=0||round>=10)return end();round++;locked=false;hud();const t=PL[round-1];({c:classify,m:water,u:use,q:mcq})[t]();startTimer()}
+function right(){if(locked)return;locked=true;clearInterval(timer);streak++;score+=10+Math.round(tLeft/T*5)+(streak>=3?5:0);SFX.ok();confetti(60);toast(rq(['أحسنتِ يا بطلة! 🌟','رائعة! ⚗','عبقرية! 💡','ممتاز! 🎉'])+(streak>=3?' 🔥 سلسلة!':''));hud();setTimeout(next,1500)}
+function wrong(msg){if(locked)return;locked=true;clearInterval(timer);streak=0;lives--;SFX.no();scrGame.classList.add('shake');setTimeout(()=>scrGame.classList.remove('shake'),500);toast(msg||'لا بأس… حاولي في الجولة القادمة 💪',2800);hud();setTimeout(next,2800)}
+const tile=(s,n,z,cls='')=>`<div class="tile ${cls}" id="tl"><span class="z">${z}</span><span class="s">${s}</span><span class="n">${n}</span></div>`;
+function classify(){const pool=LV===1?EL.filter(e=>['Li','Na','K','Mg','Ca','Cl','F','He','Ne','Ar'].includes(e[0])):EL;const [s,n,z,c]=rq(pool);
+ qt.innerHTML=`إلى أي عائلة ينتمي عنصر <b>${n}</b>؟`;area.innerHTML=`<div class="stage">${tile(s,n,z)}</div>`;
+ renderOpts(['فلز قلوي','قلوي أرضي','هالوجين','غاز نبيل'],c,`${n} (${z}): ${c}`)}
+function water(){const [s,n,z,m]=rq(WATER);qt.innerHTML=`ضعي قطعة صغيرة من <b>${n}</b> في الماء… هل يتفاعل بشدة؟ 💧`;
+ area.innerHTML=`<div class="stage"><span class="mag" id="mg">💧</span>${tile(s,n,z)}</div><div class="opts"><button data-v="1">💥 نعم يتفاعل بشدة</button><button data-v="0">😌 لا يتفاعل بشدة</button></div>`;
+ area.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(locked)return;mg.classList.add('pull');const t=document.getElementById('tl');if(m){t.classList.add('fizz');SFX.zap();t.parentElement.insertAdjacentHTML('beforeend','<span class="boom">💥</span>')}else SFX.click();
+  setTimeout(()=>{if(+b.dataset.v===m){b.classList.add('ok');right()}else{b.classList.add('bad');wrong(m?`✗ ${n} فلز قلوي نشط يتفاعل بشدة مع الماء`:`✗ ${n} ليس فلزًّا قلويًّا فلا يتفاعل بشدة`)}},700)})}
+function use(){const u=rq(USES);const others=shuffle(USES.filter(x=>x!==u)).slice(0,3).map(x=>x[3]);
+ qt.innerHTML=LV===3?`ما الاستخدام المناسب لعنصر <b>${u[1]}</b>؟`:`اختاري استخدام <b>${u[1]}</b> 🔎`;area.innerHTML=`<div class="stage">${tile(u[0],u[1],u[2])}</div>`;
+ renderOpts(shuffle([u[3],...others]),u[3],`${u[1]}: ${u[3]}`)}
+function mcq(){const m=MCQ[usedM.pop()];qt.innerHTML=m.q;area.innerHTML='';renderOpts(shuffle(m.o.slice()),m.o[m.a],'الإجابة الصحيحة: '+m.o[m.a],true)}
+function renderOpts(list,good,explain,append){const box=document.createElement('div');box.className='opts';box.innerHTML=list.map(o=>`<button>${o}</button>`).join('');area.appendChild(box);
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(locked)return;if(b.textContent===good){b.classList.add('ok');right()}else{b.classList.add('bad');box.querySelectorAll('button').forEach(x=>{if(x.textContent===good)x.classList.add('ok')});wrong('✗ '+explain)}})}
+function end(){clearInterval(timer);scrGame.style.display='none';scrEnd.style.display='block';const n=(nm.value||'').trim()||'يا بطلة';
+ const b=score>=120?['🏆','وسام عالمة العناصر']:score>=80?['🥇','وسام خبيرة العائلات']:score>=40?['🥈','وسام المستكشفة']:['🌱','وسام البداية الواعدة'];
+ bdg.textContent=b[0];endT.textContent=`شهادة شكر: ${b[1]}`;endP.innerHTML=`تُمنح للطالبة <b>${n}</b><br>مجموع نقاطها: <b>${score}</b> ⭐ • القلوب المتبقية: ${'❤'.repeat(Math.max(0,lives))||'—'}<br>المعلمة: د. أفنان الطلحي<br>صوّري الشاشة وأريها معلمتك 📸`;SFX.win();confetti(220)}
+</script>
+</body>
+</html>
