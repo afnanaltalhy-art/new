@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>المختبر الافتراضي – العناصر الممثلة 🔬</title>
 <link rel="stylesheet" href="assets/common.css">
-<script src="assets/common.js"></script>
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
 <style>
 .bench{background:linear-gradient(180deg,#e9f1f7,#cfdce8);border-radius:20px;border:3px solid var(--gd);padding:14px;position:relative;min-height:230px;overflow:hidden}
 .samples,.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
@@ -56,7 +56,7 @@ table.data th{background:#2E9E5B;color:#fff;padding:7px}table.data td{border:1px
 .fire{position:absolute;left:50%;margin-left:-30px;font-size:60px;display:none}
 </style>
 </head>
-<body>
+<body data-decor="Al,S,C,Si,Ne,He">
 <div class="bgimg" style="background-image:url(assets/img/bg_lab.webp)"></div>
 <script>header('المختبر الافتراضي 🔬 العناصر الممثلة')</script>
 <div class="wrap">
@@ -116,10 +116,10 @@ const S=[{n:'كربون',c:'#3b3b3b',shine:0,look:'رمادي باهت',ham:'ه�
  {n:'ألومنيوم',c:'#b9c2cc',shine:1,look:'فضي لامع',ham:'قابل',hcl:'يكوّن فقاعات',cu:'يصبح لونه غامقًا',cls:'فلز'},
  {n:'قصدير',c:'#c9ced4',shine:1,look:'فضي لامع',ham:'قابل',hcl:'فقاعات ببطء',cu:'يصبح لونه غامقًا',cls:'فلز'}];
 let cur=null;const rec={};
-smp.innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');
+const SY={'كربون':'C','سليكون':'Si','كبريت':'S','ألومنيوم':'Al'};smp.innerHTML=S.map((s,i)=>`<button data-i="${i}">${window.elStk&&SY[s.n]?elStk(SY[s.n],'sm'):''}${s.n}</button>`).join('');
 smp.querySelectorAll('button').forEach(b=>b.onclick=()=>{smp.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=+b.dataset.i;SFX.pop();show();obs.textContent='أجري الاختبارات على '+S[cur].n})
 function chunk(s,cls=''){return `<div class="chunk ${s.shine?'shine':''} ${cls}" style="background:${s.c}"></div>`}
-function show(){view.innerHTML=chunk(S[cur])}
+function show(){const SY={'كربون':'C','سليكون':'Si','كبريت':'S','ألومنيوم':'Al'};view.innerHTML=chunk(S[cur])+(window.elStk&&SY[S[cur].n]?elStk(SY[S[cur].n]):'')}
 function test(t){if(cur===null){toast('اختاري عينة أولًا 👆');return}const s=S[cur];rec[cur]=rec[cur]||{};
  if(t==='look'){view.innerHTML=chunk(s);obs.textContent='المظهر: '+s.look+(s.shine?' ✨':'');SFX.click()}
  if(t==='ham'){view.innerHTML='<span class="hammer hit">🔨</span>'+chunk(s,s.ham==='قابل'?'flat':'broken');SFX.boom();obs.textContent=s.ham==='قابل'?'تفلطحت العينة ولم تنكسر: قابلة للطرق':'تكسّرت العينة: هشّة'}

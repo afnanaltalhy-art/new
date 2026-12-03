@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>لعبة رحلة في عائلات العناصر الممثلة ⚗</title>
 <link rel="stylesheet" href="assets/common.css">
-<script src="assets/common.js"></script>
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
 <style>
 .hud{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .hud .b{background:#fff;border:2px solid #E6DDC0;border-radius:16px;padding:6px 12px;font-weight:900;font-size:15px}
@@ -36,12 +36,12 @@
 .cert{border:6px double var(--gd);border-radius:24px;padding:20px;background:#FFFBEA}
 </style>
 </head>
-<body>
+<body data-decor="Na,He,Cl,K,Ne,Mg" data-winstart="1">
 <div class="bgimg" style="background-image:url(assets/img/bg_peach.webp)"></div>
 <script>header('لعبة «رحلة في عائلات العناصر» ⚗','العناصر الممثلة • القلويات • أشباه الموصلات • الهالوجينات • الغازات النبيلة')</script>
 <div class="wrap">
 <div id="scrStart" class="card start">
- <div class="big">⚗</div>
+ <div class="lv-head"><img src="assets/stk2/chest.webp" alt=""><img src="assets/stk2/key.webp" alt=""><img src="assets/stk2/trophy.webp" alt=""></div>
  <h1>رحلة في عائلات العناصر</h1>
  <p>أهلًا يا عالمتي! زوري عائلات العناصر الممثلة: صنّفي كل عنصر إلى عائلته، وضعيه في الماء، واكتشفي استخداماته… واجمعي النجوم ⭐</p>
  <input id="nm" class="name" placeholder="اكتبي اسمك هنا ✎" style="margin-top:12px">
@@ -60,7 +60,7 @@
  <div id="area"></div>
 </div>
 <div id="scrEnd" class="card start" style="display:none">
- <div class="cert"><div class="badge" id="bdg">🏅</div><h1 id="endT"></h1><p id="endP"></p></div>
+ <div class="cert"><div class="lv-head"><img src="assets/stk2/girl_trophy.webp" alt=""><img src="assets/stk2/stars.webp" alt=""></div><div class="badge" id="bdg">🏅</div><h1 id="endT"></h1><p id="endP"></p></div>
  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" onclick="location.reload()">↻ العبي مرة أخرى</button><a class="btn w" href="index.html" style="text-decoration:none">⌂ الحزمة</a></div>
 </div>
 </div>
@@ -104,7 +104,7 @@ function startTimer(){clearInterval(timer);T=LV===1?40:LV===2?30:22;tLeft=T;tb.s
 function next(){if(lives<=0||round>=10)return end();round++;locked=false;hud();const t=PL[round-1];({c:classify,m:water,u:use,q:mcq})[t]();startTimer()}
 function right(){if(locked)return;locked=true;clearInterval(timer);streak++;score+=10+Math.round(tLeft/T*5)+(streak>=3?5:0);SFX.ok();confetti(60);toast(rq(['أحسنتِ يا بطلة! 🌟','رائعة! ⚗','عبقرية! 💡','ممتاز! 🎉'])+(streak>=3?' 🔥 سلسلة!':''));hud();setTimeout(next,1500)}
 function wrong(msg){if(locked)return;locked=true;clearInterval(timer);streak=0;lives--;SFX.no();scrGame.classList.add('shake');setTimeout(()=>scrGame.classList.remove('shake'),500);toast(msg||'لا بأس… حاولي في الجولة القادمة 💪',2800);hud();setTimeout(next,2800)}
-const tile=(s,n,z,cls='')=>`<div class="tile ${cls}" id="tl"><span class="z">${z}</span><span class="s">${s}</span><span class="n">${n}</span></div>`;
+const tile=(s,n,z,cls='')=>`<div class="tile ${cls}" id="tl"><span class="z">${z}</span><span class="s">${s}</span><span class="n">${n}</span></div>`+(window.elStk?elStk(s):'');
 function classify(){const pool=LV===1?EL.filter(e=>['Li','Na','K','Mg','Ca','Cl','F','He','Ne','Ar'].includes(e[0])):EL;const [s,n,z,c]=rq(pool);
  qt.innerHTML=`إلى أي عائلة ينتمي عنصر <b>${n}</b>؟`;area.innerHTML=`<div class="stage">${tile(s,n,z)}</div>`;
  renderOpts(['فلز قلوي','قلوي أرضي','هالوجين','غاز نبيل'],c,`${n} (${z}): ${c}`)}

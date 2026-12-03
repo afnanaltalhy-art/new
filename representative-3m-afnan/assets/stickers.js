@@ -1,6 +1,7 @@
 /* يبدّل الإيموجي والرموز في الصفحة بستيكرات د. أفنان الطلحي */
 (function(){
-const B='assets/stk/';
+const B='assets/stk/',B2='assets/stk2/';
+const MAP2={'🏆':'trophy','🥇':'trophy','🏅':'trophy','🎓':'trophy','👑':'trophy','⏱':'timer_si','⏰':'timer_si','⏳':'timer_si','⌛':'timer_si','🔑':'key','🎁':'chest','💰':'chest','🗺':'chest','🔒':'vault','🔐':'vault','🔓':'vault','🔬':'vault','🎈':'He','🎉':'girl_cheer','🥳':'girl_cheer','🤔':'girl_think','💡':'girl_idea','✅':'na_ok','❌':'salt_x','🌟':'stars','🧂':'Na','💎':'C','🍌':'K','🔋':'Li','🥫':'Al','🏊':'Cl','💻':'Si','🎮':'chest','🧩':'stars'};
 const MAP={
  '⭐':'star','🌟':'star','★':'star','✨':'star',
  '🏆':'Salt_Trophy','🥇':'Salt_Trophy','🥈':'Salt_Trophy','🏅':'Salt_Trophy','👑':'Salt_Trophy','♛':'Salt_Trophy','🎁':'Salt_Trophy',
@@ -30,7 +31,7 @@ function fix(node){
     frag.appendChild(document.createTextNode(t.slice(last,m.index)));
     const ch=m[0].replace(/️/g,'');
     if(TXT[ch]!==undefined) frag.appendChild(document.createTextNode(TXT[ch]));
-    else if(MAP[ch]&&!NOIMG[p.nodeName]){const im=document.createElement('img');im.src=B+MAP[ch]+'.png';im.alt='';im.className='afn-stk';frag.appendChild(im);}
+    else if((MAP2[ch]||MAP[ch])&&!NOIMG[p.nodeName]){const im=document.createElement('img');im.src=MAP2[ch]?B2+MAP2[ch]+'.webp':B+MAP[ch]+'.png';if(MAP2[ch])im.classList.add('big');im.alt='';im.classList.add('afn-stk');frag.appendChild(im);}
     last=m.index+m[0].length;
   }
   frag.appendChild(document.createTextNode(t.slice(last)));
@@ -42,7 +43,7 @@ function walk(root){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(fix);
 }
 const st=document.createElement('style');
-st.textContent='.afn-stk{height:1.3em;width:auto;vertical-align:-.3em;margin:0 .12em;display:inline-block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}';
+st.textContent='.afn-stk{height:1.3em;width:auto;vertical-align:-.3em;margin:0 .12em;display:inline-block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}.afn-stk.big{height:1.75em;vertical-align:-.5em}';
 function start(){document.head.appendChild(st);walk(document.body);
   new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(walk);if(m.type==='characterData')fix(m.target)})).observe(document.body,{childList:true,subtree:true,characterData:true});
   document.title=document.title.replace(RE,'').trim();}

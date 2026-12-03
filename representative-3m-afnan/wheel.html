@@ -22,7 +22,7 @@ label{font-size:17px;background:#fffc;padding:10px;display:flex;gap:8px;align-it
 .small{font:700 16px Almarai;background:#5A6B2B;color:#fff;border:0;padding:8px;cursor:pointer}
 footer{text-align:center;padding:10px;font-size:14px;opacity:.8}
 .pop{animation:pop .6s}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-</style></head><body>
+</style></head><body data-decor="timer_si,stars,trophy,girl_cheer">
 <header><h1>🎡 عجلة الإجابة: من تجيب؟</h1><small>علوم ثالث متوسط • العناصر الممثلة</small></header>
 <div class="tabs" id="tabs"></div>
 <main><div class="wrap"><div class="ptr"></div><canvas id="cv" width="1000" height="1000"></canvas></div>
@@ -70,5 +70,5 @@ document.getElementById('reset').onclick=()=>{used[kind]=[];load(kind)};
 const tb=document.getElementById('tabs');KINDS.forEach((k,i)=>{const b=document.createElement('button');b.textContent=k.t;b.style.background=k.c;b.onclick=()=>{if(!busy)load(i)};tb.appendChild(b)});
 document.getElementById('names').onclick=()=>{const t=prompt('اكتبي أسماء طالباتك مفصولة بفاصلة (،) — تُوزَّع على 3 مجموعات:',G.flatMap(g=>g.s).join('، '));if(!t)return;const a=t.split(/[،,]/).map(s=>s.trim()).filter(Boolean);if(!a.length)return;G.forEach(g=>g.s=[]);a.forEach((n,i)=>G[i%3].s.push(n));try{localStorage.setItem('wheelNames',JSON.stringify(a))}catch(e){}used={};load(0)};
 document.fonts.ready.then(()=>load(0));load(0);
-</script><script src="assets/stickers.js"></script>
+</script><script src="assets/stickers.js"></script><script src="assets/live.js"></script>
 </body></html>

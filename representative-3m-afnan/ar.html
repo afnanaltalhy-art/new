@@ -6,10 +6,10 @@
 <title>الواقع المعزز – العناصر الممثلة ⚗</title>
 <link rel="stylesheet" href="assets/common.css">
 <link rel="stylesheet" href="assets/ar.css">
-<script src="assets/common.js"></script>
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
-<body>
+<body data-winstart="1">
 <video id="cam" autoplay muted playsinline></video>
 <div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا لترَي العناصر الممثلة في فصلك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
 <canvas id="gl"></canvas>
@@ -19,7 +19,7 @@
 <div class="chips" id="chips"></div>
 <div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">🔄</button><button onclick="snap()">📸</button></div>
 <div class="arcard" id="arcard"></div>
-<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="atom">⚗</div><h1>جولة في عائلات العناصر الممثلة</h1><p>وجّهي الكاميرا إلى مكتبك أو سبّورة الفصل…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الجولة ▶</button></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="lv-head"><img src="assets/stk2/Na.webp" alt=""><img src="assets/stk2/Mg.webp" alt=""><img src="assets/stk2/He.webp" alt=""><img src="assets/stk2/Ne.webp" alt=""><img src="assets/stk2/Cl.webp" alt=""></div><h1>جولة في عائلات العناصر الممثلة</h1><p>وجّهي الكاميرا إلى مكتبك أو سبّورة الفصل…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الجولة ▶</button></div>
 <script type="module">
 import {THREE,root,glow,label,setUpdater,clock} from './assets/arcore.js';
 import {arUI} from './assets/arui.js';
