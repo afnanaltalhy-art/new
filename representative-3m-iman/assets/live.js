@@ -1,4 +1,4 @@
-/* حيوية الصفحات بستيكرات أ. إيمان فرحان العنزي: البنت المرافقة، ستيكرات العناصر، احتفالات */
+/* حيوية الصفحات بستيكرات د. أفنان الطلحي: البنت المرافقة، ستيكرات العناصر، احتفالات */
 (function(){
 const P='assets/stk2/';
 const ELS=['Li','Na','K','Mg','Ca','Al','Si','C','N','P','O','S','Cl','I','He','Ne'];
@@ -23,6 +23,32 @@ const css=`
 .lv-head img{height:58px;animation:lvFloat 5s ease-in-out infinite}
 .lv-head img:nth-child(2n){animation-delay:-2.5s}
 @media(max-width:700px){.live-decor{width:46px!important;opacity:.9}.lv-pop{width:120px;margin-left:-60px}.el-stk{height:74px}.lv-head img{height:44px}}
+
+/* ===== عرضي وطولي ===== */
+html,body{max-width:100%;overflow-x:hidden}
+img,canvas,video{max-width:100%}
+.tabs{flex-wrap:wrap;overflow-x:visible!important;justify-content:center}
+table{max-width:100%}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media(max-width:600px){
+  .tabs button{font-size:14px!important;padding:7px 11px!important}
+  table.data{font-size:12px!important}table.data td,table.data th{padding:4px 3px!important}
+  .live-decor:nth-of-type(n+4){display:none}
+  .live-decor{width:38px!important;opacity:.75}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .top{padding:4px 10px!important}.top img{max-height:34px}
+  .top h1,.top b{font-size:16px!important}.top small,.top p{font-size:11px!important;margin:0!important}
+  header{padding:5px 12px!important}header h1{font-size:20px!important}header small{font-size:12px!important}
+  .girlpop{width:58px!important}
+  .live-decor{display:none}
+  .lv-head img{height:36px}.lv-pop{width:110px;margin-left:-55px}
+  .el-stk{height:60px}
+  .tabs{padding:4px!important;gap:5px!important}.tabs button{font-size:14px!important;padding:5px 10px!important}
+  .pg-wheel .wrap{width:min(calc(100vh - 110px),46vw)!important}
+  .pg-wheel main{flex-wrap:nowrap!important;align-items:center!important}
+  .pg-wheel .side{width:min(330px,44vw)!important;gap:8px!important}.pg-wheel .spin{padding:9px!important;font-size:22px!important}.pg-wheel .res{min-height:70px!important;padding:8px!important}
+}
 @media(prefers-reduced-motion:reduce){.live-decor,.girlpop,.lv-head img{animation:none}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function decor(list){
