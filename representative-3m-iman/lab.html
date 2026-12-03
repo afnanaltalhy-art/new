@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>المختبر الافتراضي – العناصر الممثلة 🔬</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.bench{background:linear-gradient(180deg,#e9f1f7,#cfdce8);border-radius:20px;border:3px solid var(--gd);padding:14px;position:relative;min-height:230px;overflow:hidden}
+.samples,.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.samples button,.tests button{border:3px solid #E6DDC0;background:#fff;border-radius:16px;padding:10px 6px;font-weight:900;font-size:15px;color:var(--old)}
+.samples button.on{border-color:var(--gd);background:#FFF5D6}
+.tests button{background:#5A6B2B;color:#fff;border-color:#3B4A17}
+.view{display:flex;align-items:center;justify-content:center;gap:24px;min-height:170px}
+.chunk{width:120px;height:90px;border-radius:30% 40% 35% 45%;box-shadow:inset -10px -12px 22px rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.25);transition:.4s;position:relative}
+.chunk.shine::after{content:'';position:absolute;top:14px;left:22px;width:46px;height:14px;border-radius:50%;background:rgba(255,255,255,.85);filter:blur(2px)}
+.chunk.flat{border-radius:10px;height:36px;width:170px}
+.chunk.broken{clip-path:polygon(0 30%,30% 0,55% 35%,80% 5%,100% 40%,85% 100%,40% 70%,10% 100%)}
+.tube{width:60px;height:150px;border:4px solid #7a8fa6;border-top:none;border-radius:0 0 30px 30px;position:relative;background:linear-gradient(transparent 35%,rgba(160,200,255,.45) 35%);overflow:hidden}
+.tube.cu{background:linear-gradient(transparent 35%,rgba(60,170,200,.55) 35%)}
+.bub{position:absolute;width:9px;height:9px;border-radius:50%;border:2px solid #fff;bottom:20px;animation:rise 1.6s infinite ease-in}
+@keyframes rise{to{transform:translateY(-90px);opacity:0}}
+.hammer{font-size:56px;transform-origin:80% 80%}
+.hit{animation:hit .5s}@keyframes hit{0%{transform:rotate(0)}40%{transform:rotate(-55deg)}100%{transform:rotate(0)}}
+table.data{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;background:#fff}
+table.data th{background:#2E9E5B;color:#fff;padding:7px}table.data td{border:1px solid #E6DDC0;padding:7px;text-align:center;min-height:30px;font-weight:700}
+.obs{font-weight:900;font-size:17px;text-align:center;margin-top:8px;color:var(--old);min-height:28px}
+.metals{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:10px}
+.metal{border-radius:16px;padding:12px 4px;text-align:center;color:#fff;font-weight:900;font-size:22px;cursor:pointer;border:3px solid var(--gd);transition:.4s;user-select:none}
+.metal small{display:block;font-size:12px}
+.metal.stuck{transform:translateY(-14px) scale(1.05);box-shadow:0 0 0 4px #2E9E5B}
+.metal.no{opacity:.6;box-shadow:0 0 0 4px #D9473B}
+.thermo{height:18px;border-radius:10px;background:linear-gradient(90deg,#2F6FD6,#F2C230,#E2463F);margin:10px 0}
+.mp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.mp div{border-radius:14px;padding:10px;text-align:center;font-weight:900;background:#8f9aa8;color:#fff;transition:.5s;border:3px solid #E6DDC0}
+.mp div.melt{background:linear-gradient(180deg,#ffb36b,#e2463f);border-radius:40% 40% 14px 14px;transform:scaleY(.8)}
+.bulb{font-size:70px;filter:grayscale(1);transition:.4s}.bulb.on{filter:none;text-shadow:0 0 30px #ffd34d}
+.acc{background:radial-gradient(circle at 50% 50%,#2b3a63,#0e1630 70%);border-radius:20px;height:220px;position:relative;overflow:hidden;border:3px solid var(--gd)}
+.nuc{position:absolute;top:85px;width:50px;height:50px;border-radius:50%;transition:left 1.1s cubic-bezier(.6,0,.9,.6)}
+.flashx{position:absolute;inset:0;background:radial-gradient(circle,#fff,transparent 60%);opacity:0;transition:.2s}
+.newel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);background:#8CE99A;color:#1b2547;border-radius:50%;width:110px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transition:.5s}
+.beaker{width:150px;height:150px;border:4px solid #7a8fa6;border-top:none;border-radius:0 0 26px 26px;position:relative;background:linear-gradient(transparent 30%,rgba(120,180,255,.5) 30%);overflow:hidden;margin:auto}
+.piece{position:absolute;top:30%;left:50%;width:30px;height:20px;margin-left:-15px;border-radius:6px;background:#c9ced4;transition:.3s}
+.beaker.r1 .piece{animation:zig 1.2s infinite}.beaker.r2 .piece{animation:zig .6s infinite}.beaker.r3 .piece{animation:zig .3s infinite;box-shadow:0 0 18px 6px #ffb020}
+@keyframes zig{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}
+.flame{position:absolute;top:2px;left:50%;margin-left:-14px;font-size:28px;display:none}.beaker.r3 .flame{display:block;animation:pulse .4s infinite}
+@keyframes pulse{50%{transform:scale(1.3)}}
+.alk{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:10px}
+.gas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:10px}
+.gt{height:70px;border-radius:40px;border:4px solid #9aa5b1;background:#e9eef3;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#5b6570;transition:.4s;cursor:pointer}
+.gt.on{color:#fff;text-shadow:0 0 8px #fff}
+.sky{height:260px;border-radius:20px;border:3px solid var(--gd);background:linear-gradient(#7fb7ff,#d8ecff);position:relative;overflow:hidden}
+.bal{position:absolute;left:50%;bottom:12px;margin-left:-40px;width:80px;height:96px;border-radius:50% 50% 46% 46%;transition:bottom 2.2s cubic-bezier(.3,.1,.3,1);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:18px;box-shadow:inset -10px -12px 18px rgba(0,0,0,.25)}
+.bal::after{content:'';position:absolute;bottom:-40px;left:39px;width:2px;height:40px;background:#555}
+.fire{position:absolute;left:50%;margin-left:-30px;font-size:60px;display:none}
+</style>
+</head>
+<body data-decor="Al,S,C,Si,Ne,He">
+<div class="bgimg" style="background-image:url(assets/img/bg_lab.webp)"></div>
+<script>header('المختبر الافتراضي 🔬 العناصر الممثلة')</script>
+<div class="wrap">
+<div class="tabs" id="tabs"><button class="on" data-t="0">① الفلزات واللافلزات</button><button data-t="1">② القلويات والماء</button><button data-t="2">③ توهّج الغازات النبيلة</button><button data-t="3">④ منطاد الأرصاد</button></div>
+
+<!-- 1 -->
+<div class="card pane" id="p0">
+<h2>🧪 استقصاء: الفلزات واللافلزات (ص 133)</h2>
+<p><b>سؤال من واقع الحياة:</b> كيف يحدد العاملون في التعدين ما إذا كان العنصر فلزًّا أم لا فلزًّا؟ اختاري العينة ثم أجري الاختبارات الأربعة، وسجّلي ملاحظاتك في الجدول.</p>
+<div class="note">⚠ احتياطات السلامة: النظارة الواقية والقفازات، والتعامل مع الحمض بحذر.</div>
+<div class="samples" id="smp"></div>
+<div class="bench"><div class="view" id="view"></div><div class="obs" id="obs">اختاري عينة 👆</div></div>
+<div class="tests"><button onclick="test('look')">👁 المظهر</button><button onclick="test('ham')">🔨 الطرق</button><button onclick="test('hcl')">🧪 + HCl</button><button onclick="test('cu')">🧪 + CuCl₂</button></div>
+<table class="data"><tr><th>العنصر</th><th>المظهر</th><th>القابلية للطرق</th><th>التفاعل مع HCl</th><th>التفاعل مع CuCl₂</th><th>التصنيف</th></tr><tbody id="tb"></tbody></table>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn g" onclick="checkClass()">✔ تحقّقي من التصنيف</button></div>
+<div class="note" id="an" style="display:none"></div>
+</div>
+
+<!-- 2 -->
+<div class="card pane" id="p1" style="display:none">
+<h2>💧 ضعي الفلز القلوي في الماء</h2>
+<p>اختاري فلزًّا من المجموعة 1 أو غيرها، ثم أسقطي قطعة صغيرة منه في الكأس. لاحظي شدة التفاعل وهي تزداد كلما نزلنا في المجموعة!</p>
+<div class="note">⚠ في المختبر الحقيقي لا تلمسي الفلزات القلوية بيدك؛ فهي تُحفظ تحت الكيروسين وتجربتها للمعلمة فقط.</div>
+<div class="alk" id="ak"></div>
+<div class="bench" style="min-height:200px"><div class="beaker" id="bk"><span class="flame">🔥</span><div class="piece" id="pc"></div></div></div>
+<div class="obs" id="wo">اختاري عنصرًا 👆</div>
+<div class="note">❓ ما النمط الذي لاحظتِه في المجموعة 1؟ <details><summary>💡 الإجابة</summary>يزداد نشاط الفلزات القلوية كلما اتجهنا إلى أسفل المجموعة: الليثيوم أقلها والبوتاسيوم أشدها هنا؛ لذلك تُحفظ تحت الزيت.</details></div>
+</div>
+
+<!-- 3 -->
+<div class="card pane" id="p2" style="display:none">
+<h2>💡 مرّري التيار في أنابيب الغازات النبيلة</h2>
+<p>اضغطي على كل أنبوب لتمرّري فيه التيار الكهربائي، ولاحظي لون التوهّج. هذا ما يحدث في اللوحات الإعلانية!</p>
+<div class="gas" id="gs"></div>
+<div class="obs" id="go">اضغطي على أنبوب 👆</div>
+<div class="note">❓ لماذا تُستخدم الغازات النبيلة في الإضاءة؟ <details><summary>💡 الإجابة</summary>لأنها تتوهج بألوان براقة عند مرور التيار الكهربائي، ولأنها غير نشطة كيميائيًّا فلا تتفاعل داخل الأنبوب.</details></div>
+</div>
+
+<!-- 4 -->
+<div class="card pane" id="p3" style="display:none">
+<h2>🎈 املئي بالون الأرصاد الجوية</h2>
+<p>اختاري الغاز الذي ستملئين به البالون ثم أطلقيه. الغاز الأقل كثافة من الهواء (1.29 g/L) يرتفع… لكن هل هو آمن؟</p>
+<div class="row" id="gb"></div>
+<div class="sky" id="sky"><div class="bal" id="bal">؟</div><span class="fire" id="fire">🔥</span></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn g" onclick="launch()">🚀 أطلقي البالون</button><button class="btn r" onclick="spark()">⚡ شرارة قريبة</button><button class="btn w" onclick="resetB()">↺ إعادة</button></div>
+<div class="obs" id="bo"></div>
+<div class="note">❓ لماذا يُستخدم الهيليوم في المناطيد مع أن الهيدروجين أخف منه؟ <details><summary>💡 الإجابة</summary>لأن الهيليوم غاز نبيل لا يشتعل فهو آمن، أما الهيدروجين فقابل للاشتعال.</details><br><small>الكثافات تقريبية عند الظروف القياسية.</small></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,i)=>p.style.display=i==b.dataset.t?'block':'none');SFX.click()});
+/* ① */
+const S=[{n:'كربون',c:'#3b3b3b',shine:0,look:'رمادي باهت',ham:'هش',hcl:'لا يتفاعل',cu:'لا يتفاعل',cls:'لافلز'},
+ {n:'سليكون',c:'#6f7c8a',shine:1,look:'رمادي لامع',ham:'هش',hcl:'لا يتفاعل',cu:'لا يتفاعل',cls:'شبه فلز'},
+ {n:'كبريت',c:'#e8d44d',shine:0,look:'أصفر باهت',ham:'هش',hcl:'لا يتفاعل',cu:'لا يتفاعل',cls:'لافلز'},
+ {n:'ألومنيوم',c:'#b9c2cc',shine:1,look:'فضي لامع',ham:'قابل',hcl:'يكوّن فقاعات',cu:'يصبح لونه غامقًا',cls:'فلز'},
+ {n:'قصدير',c:'#c9ced4',shine:1,look:'فضي لامع',ham:'قابل',hcl:'فقاعات ببطء',cu:'يصبح لونه غامقًا',cls:'فلز'}];
+let cur=null;const rec={};
+const SY={'كربون':'C','سليكون':'Si','كبريت':'S','ألومنيوم':'Al'};smp.innerHTML=S.map((s,i)=>`<button data-i="${i}">${window.elStk&&SY[s.n]?elStk(SY[s.n],'sm'):''}${s.n}</button>`).join('');
+smp.querySelectorAll('button').forEach(b=>b.onclick=()=>{smp.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=+b.dataset.i;SFX.pop();show();obs.textContent='أجري الاختبارات على '+S[cur].n})
+function chunk(s,cls=''){return `<div class="chunk ${s.shine?'shine':''} ${cls}" style="background:${s.c}"></div>`}
+function show(){const SY={'كربون':'C','سليكون':'Si','كبريت':'S','ألومنيوم':'Al'};view.innerHTML=chunk(S[cur])+(window.elStk&&SY[S[cur].n]?elStk(SY[S[cur].n]):'')}
+function test(t){if(cur===null){toast('اختاري عينة أولًا 👆');return}const s=S[cur];rec[cur]=rec[cur]||{};
+ if(t==='look'){view.innerHTML=chunk(s);obs.textContent='المظهر: '+s.look+(s.shine?' ✨':'');SFX.click()}
+ if(t==='ham'){view.innerHTML='<span class="hammer hit">🔨</span>'+chunk(s,s.ham==='قابل'?'flat':'broken');SFX.boom();obs.textContent=s.ham==='قابل'?'تفلطحت العينة ولم تنكسر: قابلة للطرق':'تكسّرت العينة: هشّة'}
+ if(t==='hcl'||t==='cu'){const r=s[t];const bub=r.includes('فقاع')?[...Array(t==='hcl'&&r.includes('ببطء')?4:10)].map((_,i)=>`<span class="bub" style="left:${8+Math.random()*36}px;animation-delay:${i*.15}s"></span>`).join(''):'';
+  const dark=t==='cu'&&r.includes('غامق')?'<div style="position:absolute;bottom:6px;left:12px;width:30px;height:16px;border-radius:6px;background:#7a3b10"></div>':'<div style="position:absolute;bottom:6px;left:12px;width:30px;height:16px;border-radius:6px;background:'+s.c+'"></div>';
+  view.innerHTML=`<div class="tube ${t==='cu'?'cu':''}">${bub}${dark}</div>`;obs.textContent=(t==='hcl'?'مع حمض الهيدروكلوريك: ':'مع محلول كلوريد النحاس: ')+r;SFX.pop()}
+ rec[cur][t]=t==='look'?s.look:t==='ham'?(s.ham==='قابل'?'قابل':'هش/غ'):s[t];draw()}
+function draw(){tb.innerHTML=S.map((s,i)=>{const r=rec[i]||{};return `<tr><td>${s.n}</td><td>${r.look||''}</td><td>${r.ham||''}</td><td>${r.hcl||''}</td><td>${r.cu||''}</td><td><select id="cl${i}"><option value="">؟</option><option>فلز</option><option>لافلز</option><option>شبه فلز</option></select></td></tr>`}).join('')}
+draw();
+function checkClass(){let ok=0;S.forEach((s,i)=>{const e=document.getElementById('cl'+i);const g=e.value===s.cls;e.style.background=g?'#e6f7ec':'#fdeceb';if(g)ok++});
+ if(ok===S.length){SFX.win();confetti(150);an.style.display='block';an.innerHTML='🌟 أحسنتِ! الفلزات لامعة وقابلة للطرق وتتفاعل مع الحمض (الألومنيوم من المجموعة 13 والقصدير من المجموعة 14)، واللافلزات غير لامعة وهشة ولا تتفاعل (الكربون والكبريت)، والسليكون شبه فلز يشترك في صفات الفلزات واللافلزات، وهو شبه موصل. وكلها عناصر ممثلة!'}else{SFX.no();toast(`${ok}/${S.length} صحيحة… راجعي ملاحظاتك 💪`)}}
+/* ② */
+const AK=[['Li','الليثيوم',1,'#9aa7b4'],['Na','الصوديوم',2,'#b9c2cc'],['K','البوتاسيوم',3,'#a3adb8'],['Mg','الماغنسيوم',0,'#7f8c8d'],['Al','الألومنيوم',0,'#adb5bd'],['C','الكربون',0,'#3b3b3b']];
+ak.innerHTML=AK.map((m,i)=>`<div class="metal" data-i="${i}" style="background:${m[3]}">${m[0]}<small>${m[1]}</small></div>`).join('');
+ak.querySelectorAll('.metal').forEach(d=>d.onclick=()=>{const m=AK[+d.dataset.i];ak.querySelectorAll('.metal').forEach(x=>x.classList.remove('stuck','no'));bk.className='beaker';void bk.offsetWidth;pc.style.background=m[3];SFX.pop();
+ setTimeout(()=>{if(m[2]){bk.classList.add('r'+m[2]);d.classList.add('stuck');m[2]===3?SFX.boom():SFX.zap();wo.innerHTML=['','✔ الليثيوم يتفاعل مع الماء ويطلق فقاعات','✔ الصوديوم يتفاعل بشدة ويتراكض فوق الماء!','💥 البوتاسيوم يتفاعل بعنف ويشتعل بلهب!'][m[2]]+' — فلز قلوي (المجموعة 1)'}else{d.classList.add('no');wo.innerHTML=`✘ ${m[1]} لا يتفاعل بشدة مع الماء البارد — ليس فلزًّا قلويًّا`}},300)});
+/* ③ */
+const GS=[['He','الهيليوم','#ffe066','أصفر'],['Ne','النيون','#ff6b35','برتقالي مائل إلى الأحمر'],['Ar','الأرجون','#9775fa','أزرق بنفسجي'],['Kr','الكريبتون','#e9ecef','أبيض ضارب للبياض'],['Xe','الزينون','#74c0fc','أزرق']];
+gs.innerHTML=GS.map((g,i)=>`<div class="gt" data-i="${i}">${g[0]} ${g[1]}</div>`).join('');
+gs.querySelectorAll('.gt').forEach(d=>d.onclick=()=>{const g=GS[+d.dataset.i];const on=!d.classList.contains('on');d.classList.toggle('on',on);d.style.background=on?g[2]:'';d.style.boxShadow=on?`0 0 26px 8px ${g[2]}`:'';d.style.borderColor=on?g[2]:'';SFX.hum();go.innerHTML=on?`⚡ ${g[1]} يتوهّج باللون ${g[3]}`:'⏻ انطفأ الأنبوب'});
+/* ④ */
+const GB=[['H₂ هيدروجين',0.09,'#ff8787',1],['He هيليوم',0.18,'#ffd43b',0],['Ne نيون',0.90,'#ff922b',0],['N₂ نيتروجين',1.25,'#74c0fc',0],['Ar أرجون',1.78,'#9775fa',0]];let gi=1,up=false;
+gb.innerHTML=GB.map((g,i)=>`<button class="btn ${i==1?'g':'w'}" data-i="${i}">${g[0]}</button>`).join('');
+gb.querySelectorAll('button').forEach(b=>b.onclick=()=>{gi=+b.dataset.i;gb.querySelectorAll('button').forEach(x=>x.className='btn w');b.className='btn g';resetB();SFX.click()});
+function resetB(){up=false;bal.style.transition='none';bal.style.bottom='12px';bal.style.display='flex';fire.style.display='none';const g=GB[gi];bal.style.background=g[2];bal.textContent=g[0].split(' ')[0];bo.textContent='';setTimeout(()=>bal.style.transition='',50)}
+function launch(){const g=GB[gi];SFX.pop();up=g[1]<1.29;bal.style.bottom=up?(g[1]<0.5?'160px':'95px'):(g[1]>1.5?'2px':'14px');
+ bo.innerHTML=up?`🎈 ارتفع! كثافة ${g[0]} ≈ ${g[1]} g/L أقل من الهواء (1.29 g/L)`:`⬇ لم يرتفع: كثافة ${g[0]} ≈ ${g[1]} g/L ${g[1]>1.29?'أكبر من':'قريبة من'} كثافة الهواء`}
+function spark(){const g=GB[gi];if(g[3]){fire.style.bottom=bal.style.bottom;fire.style.display='block';bal.style.display='none';SFX.boom();bo.innerHTML='🔥 اشتعل الهيدروجين! لهذا نفضّل الهيليوم الآمن.'}else{SFX.click();bo.innerHTML=`✔ لم يحدث شيء: ${g[0]} لا يشتعل`+(gi==1?' — الهيليوم غاز نبيل آمن 💚':'')}}
+resetB();
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>
