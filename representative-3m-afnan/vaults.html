@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>غرفة الهروب: خزائن العائلات 🔐</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.start{text-align:center}.start h1{font-size:30px;color:var(--old);margin:6px 0}
+.name{font:inherit;font-size:16px;padding:9px;border-radius:14px;border:2px solid #E6DDC0;width:100%;max-width:260px;text-align:center}
+.hint{font-size:13.5px;color:#6b6f50;line-height:1.8}
+.hud{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.hud .b{background:#fff;border:2px solid #E6DDC0;border-radius:16px;padding:5px 12px;font-weight:900;font-size:16px}
+.hud .clock{background:#1d1f4f;color:#ffe58a;border:none;font-family:Arial,sans-serif;letter-spacing:1px}
+.hud .clock.low{background:#c0392b;color:#fff;animation:bounce 1s infinite}
+.keys{display:flex;gap:3px;direction:ltr}.keys i{font-style:normal;font-size:20px;filter:grayscale(1);opacity:.3;transition:.4s}.keys i.on{filter:none;opacity:1;transform:scale(1.15)}
+/* الغرفة */
+.room{border-radius:24px;padding:14px;background:linear-gradient(180deg,#2b2350,#4a3470 60%,#6b4a3a);border:4px solid #c9a227;box-shadow:inset 0 0 40px #0007}
+.vaults{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;direction:ltr}
+.vault{position:relative;border:none;border-radius:18px;padding:10px 6px 8px;background:linear-gradient(160deg,#cfd6e0,#8b96a8);box-shadow:inset 0 -6px 0 #0003,0 6px 0 #0004;cursor:pointer;font:inherit;transition:.2s}
+.vault:active{transform:scale(.96)}
+.vault .door{width:74px;height:74px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,var(--c) 19% 62%,#333 63% 66%,var(--c) 67%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #fff6;transition:transform .8s}
+.vault .door b{font-size:22px;color:#222;font-family:Arial,sans-serif}
+.vault .nm{display:block;margin-top:6px;font-weight:900;font-size:13.5px;color:#1d1f4f;direction:rtl;line-height:1.4;min-height:38px}
+.vault .lk{position:absolute;top:6px;right:8px;font-size:20px}
+.vault.open{background:linear-gradient(160deg,#fff3b0,#e0b84a);box-shadow:0 0 24px #ffd84a,inset 0 -6px 0 #0002}
+.vault.open .door{transform:rotate(360deg) scale(.9)}
+.chest{display:block;margin:14px auto 0;border:none;background:none;text-align:center;font:inherit;color:#fff;font-weight:900;font-size:16px}
+.chest img{width:120px;filter:drop-shadow(0 6px 10px #0008);transition:.3s}
+.chest.locked img{filter:grayscale(.8) brightness(.7)}
+.chest.ready img{animation:bounce 1.2s infinite;filter:drop-shadow(0 0 22px #ffd84a)}
+@media(max-width:560px){.vaults{grid-template-columns:repeat(2,1fr)}}
+/* نافذة التحدي */
+.ov{position:fixed;inset:0;z-index:60;background:#0009;display:flex;align-items:center;justify-content:center;padding:12px}
+.pan{background:#fffdf5;border-radius:24px;width:min(620px,100%);max-height:94vh;overflow:auto;padding:16px;border:5px solid var(--c,#c9a227);animation:pin .35s;text-align:center}
+@keyframes pin{from{transform:scale(.7);opacity:0}}
+.pan h2{margin:0 0 4px;color:var(--c)}.pan .st{font-size:13px;color:#8a6d1d;margin-bottom:8px}
+.pan .q{font-size:19px;font-weight:900;color:var(--old);line-height:1.7;margin:8px 0}
+.ops{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ops button{border:3px solid #E6DDC0;background:#fff;border-radius:16px;padding:10px;font:inherit;font-weight:900;font-size:16px;color:var(--old);min-height:70px}
+.ops button .s{display:block;font-size:30px;font-family:Arial,sans-serif;color:var(--c)}
+.ops button.ok{border-color:var(--ok);background:#e6f7ec}.ops button.bad{border-color:var(--no);background:#fdeceb;animation:shk .4s}
+@keyframes shk{25%,75%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+.tf{display:flex;gap:12px;justify-content:center;margin-top:8px}
+.tf button{font:inherit;font-weight:900;font-size:20px;border:none;border-radius:18px;padding:12px 30px;color:#fff}
+.tf .t{background:#2e9e5b;box-shadow:0 5px 0 #1d6b3c}.tf .f{background:#d64541;box-shadow:0 5px 0 #8f2a27}
+.stmt{font-size:19px;font-weight:900;background:#FFF5D6;border-radius:16px;padding:14px;line-height:1.7;color:var(--old)}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.card3{height:84px;border-radius:14px;border:none;font:inherit;font-weight:900;font-size:16px;position:relative;perspective:600px;background:none;padding:0}
+.card3 .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.card3.f .in,.card3.m .in{transform:rotateY(180deg)}
+.card3 .fr,.card3 .bk{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;padding:4px}
+.card3 .fr{background:linear-gradient(145deg,var(--c),#333);color:#fff;font-size:30px}
+.card3 .bk{background:#fff;border:3px solid var(--c);transform:rotateY(180deg);color:var(--old)}
+.card3 .bk.sym{font-family:Arial,sans-serif;font-size:30px;color:var(--c)}
+.card3.m .bk{background:#e6f7ec;border-color:var(--ok)}
+.prog{display:flex;gap:6px;justify-content:center;margin-bottom:6px}.prog i{width:34px;height:8px;border-radius:5px;background:#e6ddc0}.prog i.on{background:var(--c)}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin:10px 0;direction:ltr}
+.pad button{height:56px;border-radius:14px;border:none;background:#1d1f4f;color:#ffe58a;font-size:24px;font-weight:900;font-family:Arial,sans-serif;box-shadow:0 4px 0 #000}
+.code{display:flex;gap:8px;justify-content:center;direction:ltr}.code span{width:50px;height:60px;border-radius:12px;background:#1d1f4f;color:#ffe58a;font:900 34px Arial;display:flex;align-items:center;justify-content:center}
+.code.bad{animation:shk .4s}
+.clue{font-size:16px;line-height:1.9;background:#FFF5D6;border-radius:14px;padding:10px;color:var(--old);text-align:right}
+.cert h1{font-size:28px;color:var(--old)}.badge{font-size:80px;animation:bounce 1.4s infinite}
+</style>
+</head>
+<body data-decor="Na,He,Cl,Si">
+<div class="bgimg" style="background-image:url(assets/img/bg_peach.webp)"></div>
+<script>header('غرفة الهروب: خزائن العائلات 🔐','افتحي الخزائن الثماني واجمعي المفاتيح قبل نهاية الوقت • العناصر الممثلة')</script>
+<div class="wrap">
+
+<div id="scrStart" class="card start">
+ <div class="lv-head"><img src="assets/stk2/vault.webp" alt=""><img src="assets/stk2/key.webp" alt=""><img src="assets/stk2/chest.webp" alt=""></div>
+ <h1>غرفة الهروب: خزائن العائلات 🔐</h1>
+ <p style="font-size:17px;line-height:1.9">أُغلق عليكِ باب مختبر الجدول الدوري! 😱<br>في الغرفة <b>8 خزائن</b>، لكل عائلة من العناصر الممثلة خزانة.<br>حلّي تحدّيات كل خزانة لتحصلي على <b>مفتاحها 🗝</b>، ثم اكتشفي <b>الرمز السري</b> للصندوق الكبير… قبل نفاد الوقت ⏳</p>
+ <input id="nm" class="name" placeholder="اكتبي اسمك ✎"><br><br>
+ <button class="btn g" style="font-size:19px;padding:14px 34px" onclick="startGame()">ادخلي الغرفة 🚪</button>
+ <p class="hint">⏳ 10 دقائق • كل خطأ يخصم 15 ثانية • تحدّيات متنوعة: الدخيل 🕵️‍♀️ • صح أم خطأ ⚖ • بطاقات الذاكرة 🃏 • العنصر الغامض ❓</p>
+</div>
+
+<div id="scrGame" style="display:none">
+ <div class="card">
+  <div class="hud"><span class="b clock" id="clk">10:00</span><span class="keys" id="keys"></span><span class="b">⭐ <span id="sc">0</span></span></div>
+  <div class="room"><div class="vaults" id="vaults"></div>
+   <button class="chest locked" id="chest" onclick="openChest()"><img src="assets/stk2/chest.webp" alt=""><br><span id="chT">🔒 الصندوق الكبير: اجمعي 8 مفاتيح</span></button></div>
+ </div>
+</div>
+
+<div id="scrEnd" class="card start" style="display:none">
+ <div class="cert"><div class="lv-head"><img src="assets/stk2/girl_trophy.webp" alt=""><img src="assets/stk2/trophy.webp" alt=""><img src="assets/stk2/stars.webp" alt=""></div>
+ <div class="badge" id="bdg">🏆</div><h1 id="endT"></h1><p id="endP" style="font-size:17px;line-height:1.9"></p></div>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" onclick="location.reload()">↻ العبي مرة أخرى</button><a class="btn w" href="index.html" style="text-decoration:none">⌂ الحزمة</a></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+const FAM={
+ 1:{n:'الفلزات القلوية',c:'#e8533f',tf:[['فلزات لينة يمكن قطعها بالسكين',1],['لكل ذرة إلكترون واحد في مستوى الطاقة الخارجي',1],['لا تتفاعل مع الماء أبدًا',0],['تُحفظ تحت الزيت لنشاطها الشديد',1]]},
+ 2:{n:'الفلزات القلوية الأرضية',c:'#f08a24',tf:[['لكل ذرة إلكترونان في مستوى الطاقة الخارجي',1],['الكالسيوم منها ويوجد في العظام والأسنان',1],['أكثر نشاطًا من الفلزات القلوية',0],['الماغنسيوم منها ويوجد في الكلوروفيل',1]]},
+ 13:{n:'عائلة البورون',c:'#c9a227',tf:[['البورون شبه فلز',1],['الألومنيوم أكثر الفلزات وفرة في القشرة الأرضية',1],['جميع عناصرها لافلزات',0],['تُصنع علب المشروبات من الألومنيوم',1]]},
+ 14:{n:'مجموعة الكربون',c:'#4f8a3c',tf:[['السليكون شبه موصل يُستخدم في رقائق الحاسوب',1],['الكربون هو اللافلز الوحيد فيها',1],['الرصاص لافلز',0],['الألماس والجرافيت من أشكال الكربون',1]]},
+ 15:{n:'مجموعة النيتروجين',c:'#2f9e9a',tf:[['النيتروجين يكوّن معظم الهواء',1],['تُصنع الأمونيا والأسمدة من النيتروجين',1],['جميع عناصرها غازات',0],['الفوسفور من عناصرها',1]]},
+ 16:{n:'مجموعة الأكسجين',c:'#2f6fd6',tf:[['الأكسجين أكثر العناصر وفرة في القشرة الأرضية',1],['الأوزون شكل من أشكال الأكسجين',1],['الكبريت غاز عديم اللون',0],['يُستخدم الكبريت في صنع حمض الكبريتيك',1]]},
+ 17:{n:'الهالوجينات',c:'#8e44ad',tf:[['كلمة «الهالوجينات» تعني مكوّنات الأملاح',1],['الفلور أنشط الهالوجينات',1],['الهالوجينات خاملة لا تتفاعل',0],['يُستخدم الكلور في تعقيم ماء الشرب',1]]},
+ 18:{n:'الغازات النبيلة',c:'#d6417e',tf:[['مستوى طاقتها الخارجي ممتلئ',1],['يُملأ بالهيليوم بالونات الأرصاد والمناطيد',1],['تتفاعل بشدة مع الماء',0],['يتوهّج النيون في اللوحات الإعلانية',1]]}};
+const GR=[1,2,13,14,15,16,17,18];
+const EL=[['Li','الليثيوم',1],['Na','الصوديوم',1],['K','البوتاسيوم',1],['Rb','الروبيديوم',1],['Cs','السيزيوم',1],
+ ['Be','البيريليوم',2],['Mg','الماغنسيوم',2],['Ca','الكالسيوم',2],['Sr','السترونشيوم',2],['Ba','الباريوم',2],
+ ['B','البورون',13],['Al','الألومنيوم',13],['Ga','الجاليوم',13],['In','الإنديوم',13],
+ ['C','الكربون',14],['Si','السليكون',14],['Ge','الجرمانيوم',14],['Sn','القصدير',14],['Pb','الرصاص',14],
+ ['N','النيتروجين',15],['P','الفوسفور',15],['As','الزرنيخ',15],['Sb','الأنتيمون',15],
+ ['O','الأكسجين',16],['S','الكبريت',16],['Se','السيلينيوم',16],['Te','التيلوريوم',16],
+ ['F','الفلور',17],['Cl','الكلور',17],['Br','البروم',17],['I','اليود',17],
+ ['He','الهيليوم',18],['Ne','النيون',18],['Ar','الأرجون',18],['Kr','الكريبتون',18],['Xe','الزينون',18]];
+const MYST={1:['Na',['فلز لين لامع يُقطع بالسكين','أتحد مع الكلور فأكوّن ملح الطعام']],2:['Ca',['لي إلكترونان في المستوى الخارجي','أوجد في عظامك وأسنانك']],
+ 13:['Al',['أكثر الفلزات وفرة في القشرة الأرضية','تُصنع مني علب المشروبات']],14:['Si',['أنا شبه موصل للكهرباء','تُصنع مني رقائق الحاسوب']],
+ 15:['N',['أكوّن معظم الهواء','تُصنع مني الأمونيا والأسمدة']],16:['O',['أكثر العناصر وفرة في القشرة الأرضية','شكلي الآخر الأوزون']],
+ 17:['Cl',['غاز أصفر مخضر','أعقّم ماء الشرب وبرك السباحة']],18:['He',['غاز خامل أخف من الهواء','أملأ بالونات الأرصاد والمناطيد']]};
+const $=id=>document.getElementById(id);
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const of=g=>EL.filter(e=>e[2]==g);
+let tLeft=600,clkH=null,score=0,opened={},errs=0,vErr=0,cur=null,steps=[],si=0;
+
+function startGame(){ac();SFX.win();$('scrStart').style.display='none';$('scrGame').style.display='block';
+ $('keys').innerHTML=GR.map(g=>`<i id="k${g}">🗝</i>`).join('');
+ $('vaults').innerHTML=GR.map(g=>`<button class="vault" id="v${g}" style="--c:${FAM[g].c}" onclick="enter(${g})"><span class="lk">🔒</span><div class="door"><b>${g}</b></div><span class="nm">${FAM[g].n}</span></button>`).join('');
+ say('ابدئي بأي خزانة تحبينها! 🔐');clkH=setInterval(tick,1000)}
+function tick(){tLeft--;showClk();if(tLeft<=30&&tLeft>0)SFX.tick();if(tLeft<=0){clearInterval(clkH);finish(false)}}
+function showClk(){const t=Math.max(0,tLeft);$('clk').textContent=`${String(t/60|0).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;$('clk').classList.toggle('low',t<=60)}
+function penalty(){errs++;vErr++;tLeft=Math.max(0,tLeft-15);showClk();SFX.no();toast('✗ −15 ثانية ⏳',1200)}
+
+function enter(g){if(opened[g])return toast('🗝 هذه الخزانة مفتوحة!');ac();SFX.click();cur=g;vErr=0;si=0;
+ const types=sh(['odd','tf','mem','myst']).slice(0,3);steps=types;panel()}
+function panel(){document.querySelector('.ov')?.remove();const g=cur,F=FAM[g];const o=document.createElement('div');o.className='ov';o.style.setProperty('--c',F.c);
+ const t=steps[si];const prog=steps.map((x,i)=>`<i class="${i<si?'on':''}"></i>`).join('');
+ const T={odd:'🕵️‍♀️ اكتشفي الدخيل',tf:'⚖ صح أم خطأ؟',mem:'🃏 بطاقات الذاكرة',myst:'❓ العنصر الغامض'}[t];
+ o.innerHTML=`<div class="pan"><div class="prog">${prog}</div><h2>🔐 خزانة ${F.n} (${g})</h2><div class="st">التحدّي ${si+1} من ${steps.length}: ${T}</div><div id="body"></div><br><button class="btn w" onclick="this.closest('.ov').remove()">↩ الغرفة</button></div>`;
+ document.body.appendChild(o);({odd,tf,mem,myst})[t](g,$('body'))}
+function done(){SFX.ok();si++;if(si<steps.length)setTimeout(panel,700);else setTimeout(unlock,700)}
+
+function odd(g,b){const m=sh(of(g)).slice(0,3);const others=EL.filter(e=>e[2]!=g);const x=others[Math.random()*others.length|0];const ops=sh([...m,x]);
+ b.innerHTML=`<div class="q">ثلاثة عناصر من عائلة <b>${FAM[g].n}</b>… وواحد دخيل! من هو؟</div><div class="ops">${ops.map((e,i)=>`<button data-i="${i}"><span class="s">${e[0]}</span>${e[1]}</button>`).join('')}</div>`;
+ b.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{const e=ops[bt.dataset.i];if(e===x){bt.classList.add('ok');toast(`✓ ${e[1]} من ${FAM[e[2]].n}`,1500);b.querySelectorAll('button').forEach(z=>z.disabled=true);done()}else{bt.classList.add('bad');penalty()}})}
+function tf(g,b){const L=sh([...FAM[g].tf]).slice(0,3);let k=0;
+ const show=()=>{if(k>=L.length)return done();b.innerHTML=`<div class="q">العبارة ${k+1} من ${L.length}</div><div class="stmt">${L[k][0]}</div><div class="tf"><button class="t">✓ صح</button><button class="f">✗ خطأ</button></div>`;
+  b.querySelector('.t').onclick=()=>ans(1);b.querySelector('.f').onclick=()=>ans(0)};
+ const ans=v=>{if(v===L[k][1]){SFX.coin();toast('✓ إجابة صحيحة',900);k++;setTimeout(show,500)}else penalty()};show()}
+function mem(g,b){const m=sh(of(g)).slice(0,3);const cards=sh(m.flatMap(e=>[{e,t:e[0],s:1},{e,t:e[1],s:0}]));let a=null,lock=false,got=0;
+ b.innerHTML=`<div class="q">طابقي كل رمز مع اسم عنصره 🃏</div><div class="mem">${cards.map((c,i)=>`<button class="card3" data-i="${i}"><div class="in"><div class="fr">${g}</div><div class="bk ${c.s?'sym':''}">${c.t}</div></div></button>`).join('')}</div>`;
+ b.querySelectorAll('.card3').forEach(el=>el.onclick=()=>{if(lock||el.classList.contains('f')||el.classList.contains('m'))return;SFX.pop();el.classList.add('f');const c=cards[el.dataset.i];
+  if(!a){a=[el,c];return}const [ea,ca]=a;a=null;
+  if(ca.e===c.e){ea.classList.add('m');el.classList.add('m');SFX.coin();if(++got==3)done()}
+  else{lock=true;setTimeout(()=>{ea.classList.remove('f');el.classList.remove('f');lock=false},800);tLeft=Math.max(0,tLeft-5);showClk()}})}
+function myst(g,b){const [s,cl]=MYST[g];const e=EL.find(x=>x[0]==s);const ops=sh([e,...sh(of(g).filter(x=>x!==e)).slice(0,1),...sh(EL.filter(x=>x[2]!=g)).slice(0,2)]);
+ b.innerHTML=`<div class="q">من أنا؟ 🤔</div><div class="clue">${cl.map((c,i)=>`${i+1}) ${c}`).join('<br>')}</div><br><div class="ops">${ops.map((x,i)=>`<button data-i="${i}"><span class="s">${x[0]}</span>${x[1]}</button>`).join('')}</div>`;
+ b.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{const x=ops[bt.dataset.i];if(x===e){bt.classList.add('ok');b.querySelectorAll('button').forEach(z=>z.disabled=true);done()}else{bt.classList.add('bad');penalty()}})}
+
+function unlock(){document.querySelector('.ov')?.remove();const g=cur;opened[g]=1;const pts=vErr==0?30:vErr<=2?20:10;score+=pts;$('sc').textContent=score;
+ const v=$('v'+g);v.classList.add('open');v.querySelector('.lk').textContent='🔓';$('k'+g).classList.add('on');SFX.win();LIVE.pop&&LIVE.pop('key');LIVE.pose&&LIVE.pose('girl_cheer',1500);
+ toast(`🗝 حصلتِ على مفتاح ${FAM[g].n}! +${pts}`,2000);
+ if(Object.keys(opened).length==8){const c=$('chest');c.classList.remove('locked');c.classList.add('ready');$('chT').textContent='✨ افتحي الصندوق الكبير!';confetti(80);say('جمعتِ المفاتيح كلها! افتحي الصندوق 🎁')}}
+
+let code='';
+function openChest(){if(Object.keys(opened).length<8){SFX.no();return toast('🔒 تحتاجين 8 مفاتيح أولًا')}ac();code='';
+ const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="pan" style="--c:#c9a227"><h2>🎁 الرمز السري للصندوق</h2>
+ <div class="clue">الرمز من 4 أرقام: <b>عدد إلكترونات مستوى الطاقة الخارجي</b> لذرّات هذه العائلات بالترتيب:<br>① الفلزات القلوية ② الفلزات القلوية الأرضية ③ الهالوجينات ④ الغازات النبيلة (عدا الهيليوم)</div>
+ <div class="code" id="cd"><span></span><span></span><span></span><span></span></div>
+ <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="digit(${n})">${n}</button>`).join('')}<button onclick="digit(-1)">⌫</button><button onclick="digit(0)">0</button><button onclick="digit(-2)">✓</button></div>
+ <button class="btn w" onclick="this.closest('.ov').remove()">↩ الغرفة</button></div>`;document.body.appendChild(o)}
+function digit(n){const cd=$('cd');if(n===-1)code=code.slice(0,-1);else if(n===-2){if(code==='1278'){clearInterval(clkH);document.querySelector('.ov').remove();finish(true);return}
+ cd.classList.remove('bad');void cd.offsetWidth;cd.classList.add('bad');penalty();code=''}else if(code.length<4){code+=n;SFX.tick()}
+ cd.querySelectorAll('span').forEach((s,i)=>s.textContent=code[i]||'')}
+
+function finish(win){$('scrGame').style.display='none';$('scrEnd').style.display='block';document.querySelector('.ov')?.remove();
+ const nm=$('nm').value.trim()||'عالمتنا الصغيرة';const k=Object.keys(opened).length;
+ if(win){score+=Math.floor(tLeft/10);SFX.win();confetti(220);LIVE.rain&&LIVE.rain(['stars','key','trophy'],18);const s=errs<=3?3:errs<=8?2:1;$('bdg').textContent=['','🥉','🥈','🥇'][s];
+  $('endT').textContent='نجحتِ في الهروب! 🚪✨ '+'⭐'.repeat(s);
+  $('endP').innerHTML=`شهادة «خبيرة عائلات العناصر» تُمنح لـ <b>${nm}</b><br>فتحت الخزائن الثماني والصندوق الكبير وبقي من الوقت <b>${String(tLeft/60|0)}:${String(tLeft%60).padStart(2,'0')}</b><br>النقاط: <b>${score}</b> ⭐`}
+ else{SFX.alarm();$('bdg').textContent='⏰';$('endT').textContent='انتهى الوقت!';$('endP').innerHTML=`أحسنتِ يا <b>${nm}</b> — فتحتِ <b>${k}</b> من 8 خزائن وجمعتِ <b>${score}</b> نقطة.<br>حاولي مرة أخرى لتهربي من المختبر! 💪`}}
+</script>
+</body>
+</html>
