@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المختبر الافتراضي ⚡ المجال الكهربائي</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.tabs button{border:3px solid #D9D2F0;background:#fff;border-radius:16px;padding:9px 14px;font-weight:900;font-size:15px;color:var(--old)}
+.tabs button.on{border-color:var(--gd);background:#FFF5D6}
+.pane{display:none}.pane.on{display:block}
+.bench{background:radial-gradient(circle at 50% 40%,#2c3a7a,#141b45 75%);border-radius:20px;border:3px solid var(--gd);overflow:hidden;position:relative}
+canvas{display:block;touch-action:none}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.ctl label{background:#fff;border:2px solid #D9D2F0;border-radius:14px;padding:8px 10px;font-weight:800;font-size:14.5px;color:var(--old)}
+.ctl input[type=range]{width:100%;accent-color:#6A3FB5}
+.ctl b{direction:ltr;unicode-bidi:isolate;display:inline-block;color:#6A3FB5}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.read div{background:#1F2A5C;color:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:900;border:2px solid var(--gd)}
+.read div span{display:block;font-size:12px;opacity:.85;font-weight:400}
+.read div b{direction:ltr;unicode-bidi:isolate;font-size:19px;color:#FFD43B;font-family:Tahoma,Arial}
+table.data{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;background:#fff}
+table.data th{background:#6A3FB5;color:#fff;padding:7px}table.data td{border:1px solid #D9D2F0;padding:6px;text-align:center;font-weight:700;direction:ltr}
+.tblwrap{overflow-x:auto}
+.obs{font-weight:900;font-size:16px;text-align:center;margin-top:8px;color:var(--old);min-height:26px;line-height:1.7}
+.tool{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.tool button{border:3px solid #D9D2F0;background:#fff;border-radius:14px;padding:8px 12px;font-weight:900;font-size:14.5px;color:var(--old)}
+.tool button.on{border-color:var(--gd);background:#FFF5D6}
+.task{background:#FFF8E1;border:2px dashed var(--gd);border-radius:14px;padding:8px 12px;margin-top:8px;font-size:14.5px;line-height:1.8}
+</style>
+</head>
+<body data-decor="meter,hand_plus,field_minus,plates">
+<div class="bgimg" style="background-image:url(assets/img/bg_blue.webp)"></div>
+<script>header('المختبر الافتراضي ⚡ المجال الكهربائي','قيسي المجال • ارسمي خطوط المجال • وازني كرة البيلسان')</script>
+<div class="wrap">
+<div class="card"><div class="tabs" id="tabs"><button data-p="0" class="on">① قياس المجال بشحنة اختبار</button><button data-p="1">② خطوط المجال</button><button data-p="2">③ كرة البيلسان المعلّقة</button></div>
+
+<div class="pane on" id="p0">
+ <div class="bench"><canvas id="c0"></canvas></div>
+ <div class="ctl">
+  <label>الشحنة المولِّدة q: <b id="vq">+4.0 µC</b><input type="range" id="sq" min="-8" max="8" step="1" value="4"></label>
+  <label>شحنة الاختبار q′: <b id="vt">1.0 µC</b><input type="range" id="st" min="0.5" max="4" step="0.5" value="1"></label>
+  <label>البعد r: <b id="vr">0.30 m</b><input type="range" id="sr" min="0.1" max="1" step="0.05" value="0.3"></label>
+ </div>
+ <div class="read"><div><span>القوة F = Kqq′/r²</span><b id="rF"></b></div><div><span>شدة المجال E = F/q′</span><b id="rE"></b></div><div><span>اتجاه المجال عند q′</span><b id="rD" style="font-family:inherit;direction:rtl"></b></div></div>
+ <div class="tool"><button onclick="rec()">📝 سجّلي القراءة</button><button onclick="clr()">🗑 امسحي الجدول</button></div>
+ <div class="tblwrap"><table class="data"><thead><tr><th>q (µC)</th><th>q′ (µC)</th><th>r (m)</th><th>F (N)</th><th>E (N/C)</th></tr></thead><tbody id="tb0"></tbody></table></div>
+ <div class="task">🎯 <b>مهمتك:</b> ثبّتي q و r، وغيّري q′ ثلاث مرات وسجّلي القراءات. ماذا تلاحظين على F؟ وعلى E؟<br>ثم ثبّتي q′ وضاعفي r … كم يصبح المجال؟</div>
+ <div class="obs" id="o0"></div>
+</div>
+
+<div class="pane" id="p1">
+ <div class="bench"><canvas id="c1"></canvas></div>
+ <div class="tool"><button data-m="p" class="on">➕ أضيفي شحنة موجبة</button><button data-m="n">➖ أضيفي شحنة سالبة</button><button data-m="t">🧪 شحنة اختبار (اضغطي في أي مكان)</button><button onclick="preset(0)">موجبة وسالبة</button><button onclick="preset(1)">موجبتان</button><button onclick="preset(2)">لوحان</button><button onclick="Q=[];probe=null;draw1()">🗑 مسح</button></div>
+ <div class="obs" id="o1">اضغطي على المنضدة لتضعي شحنات، واسحبيها لتغيّري مكانها 👆</div>
+ <div class="task">🎯 <b>لاحظي:</b> من أين تخرج الخطوط؟ وأين تدخل؟ هل تتقاطع؟ وأين تكون متقاربة؟</div>
+</div>
+
+<div class="pane" id="p2">
+ <div class="bench"><canvas id="c2"></canvas></div>
+ <div class="ctl"><label>شحنة الكرة q: <b id="vb">0.0×10⁻⁸ C</b><input type="range" id="sb" min="-6" max="6" step="0.1" value="0"></label></div>
+ <div class="read"><div><span>الوزن W</span><b>2.1×10⁻³ N ↓</b></div><div><span>المجال E</span><b>6.5×10⁴ N/C ↓</b></div><div><span>القوة الكهربائية qE</span><b id="rB"></b></div></div>
+ <div class="task">🎯 <b>مسألة 4 ص 265:</b> كرة بيلسان وزنها 2.1×10⁻³ N في مجال 6.5×10⁴ N/C يتجه إلى أسفل. اضبطي شحنة الكرة حتى تبقى معلّقة في مكانها!</div>
+ <div class="obs" id="o2"></div>
+</div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+const K=9e9,SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sci(x,sig=2){if(!isFinite(x)||x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));let m=x/Math.pow(10,e);m=+m.toFixed(sig-1);let ee=e;if(Math.abs(m)>=10){m/=10;ee++}return m.toFixed(sig-1)+'×10'+String(ee).split('').map(c=>SUP[c]).join('')}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.p));SFX.click();setTimeout(()=>{draw0();if(b.dataset.p==1&&!Q.length)preset(0);draw1();draw2()},30)});
+const H=()=>Math.min(340,Math.max(240,innerHeight*.42));
+function arrow(x,a,b,c,d,col,w=4){x.strokeStyle=x.fillStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();const t=Math.atan2(d-b,c-a),s=10+w;x.beginPath();x.moveTo(c,d);x.lineTo(c-s*Math.cos(t-.4),d-s*Math.sin(t-.4));x.lineTo(c-s*Math.cos(t+.4),d-s*Math.sin(t+.4));x.closePath();x.fill()}
+function charge(x,px,py,r,pos,lab){const g=x.createRadialGradient(px-r/3,py-r/3,2,px,py,r);g.addColorStop(0,pos?'#ff8a8a':'#8ab4ff');g.addColorStop(1,pos?'#c0262d':'#1f4fc4');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();x.fillStyle='#fff';x.font=`900 ${r*1.1}px Tahoma`;x.textAlign='center';x.textBaseline='middle';x.fillText(pos?'+':'−',px,py+1);if(lab){x.font='800 14px Almarai,Tahoma';x.fillText(lab,px,py+r+14)}}
+// ---------- pane 0
+let last={};
+function draw0(){const cv=document.getElementById('c0');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,H());x.clearRect(0,0,w,h);
+ const q=+sq.value*1e-6,t=+st.value*1e-6,r=+sr.value;vq.textContent=(q>0?'+':'')+(q*1e6).toFixed(1)+' µC';vt.textContent=(t*1e6).toFixed(1)+' µC';vr.textContent=r.toFixed(2)+' m';
+ const sx=w*.82,sy=h/2,scale=(w*.68)/1.0,tx=sx-r*scale;
+ // field lines background
+ x.globalAlpha=.25;for(let i=0;i<16;i++){const a=i/16*Math.PI*2;if(q===0)break;arrow(x,sx+Math.cos(a)*30*(q>0?1:4.5),sy+Math.sin(a)*30*(q>0?1:4.5),sx+Math.cos(a)*30*(q>0?4.5:1.2),sy+Math.sin(a)*30*(q>0?4.5:1.2),'#c9b8ff',2)}x.globalAlpha=1;
+ // ruler
+ x.strokeStyle='#FFD43B';x.setLineDash([6,6]);x.lineWidth=2;x.beginPath();x.moveTo(tx,sy+46);x.lineTo(sx,sy+46);x.stroke();x.setLineDash([]);x.fillStyle='#FFD43B';x.font='800 14px Tahoma';x.textAlign='center';x.fillText('r = '+r.toFixed(2)+' m',(tx+sx)/2,sy+64);
+ if(q!==0)charge(x,sx,sy,Math.min(34,14+Math.abs(q)*1e6*2.5),q>0,'q');else{x.fillStyle='#ccc';x.beginPath();x.arc(sx,sy,18,0,7);x.fill()}
+ charge(x,tx,sy,10+t*1e6*2,true,'q′');
+ const F=K*Math.abs(q)*t/(r*r),E=F/t;
+ if(q!==0){const L=Math.min(w*.3,18+Math.log10(F*1e3+1)*40);const dirAway=q>0;arrow(x,tx,sy,tx+(dirAway?-L:L),sy,'#51cf66',5);x.fillStyle='#51cf66';x.font='900 15px Tahoma';x.fillText('F',tx+(dirAway?-L:L)/2*1.0+(dirAway?0:0),sy-14)}
+ rF.textContent=q?sci(F)+' N':'0';rE.textContent=q?sci(E)+' N/C':'0';rD.textContent=q===0?'لا مجال':q>0?'مبتعدًا عن q ⟵':'نحو q ⟶';last={q,t,r,F,E}}
+['sq','st','sr'].forEach(i=>document.getElementById(i).oninput=()=>{draw0();SFX.tick&&SFX.tick()});
+function rec(){const {q,t,r,F,E}=last;tb0.insertAdjacentHTML('beforeend',`<tr><td>${(q*1e6).toFixed(1)}</td><td>${(t*1e6).toFixed(1)}</td><td>${r.toFixed(2)}</td><td>${sci(F)}</td><td>${sci(E)}</td></tr>`);SFX.ok();
+ const rows=[...tb0.rows].map(r=>[...r.cells].map(c=>c.textContent));if(rows.length>=3){const same=rows.slice(-3).every(x=>x[0]===rows.at(-1)[0]&&x[2]===rows.at(-1)[2]);const diffT=new Set(rows.slice(-3).map(x=>x[1])).size===3;
+  if(same&&diffT){o0.innerHTML='✨ أحسنتِ! القوة تغيّرت مع شحنة الاختبار، لكن شدة المجال <b>بقيت ثابتة</b>… فالمجال خاصية للموقع لا لشحنة الاختبار.';confetti(80);SFX.win()}}}
+function clr(){tb0.innerHTML='';o0.textContent=''}
+// ---------- pane 1 field lines
+let Q=[],mode='p',drag=null,probe=null;
+document.querySelectorAll('#p1 .tool button[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#p1 .tool button[data-m]').forEach(z=>z.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;SFX.click()});
+function preset(k){const cv=document.getElementById('c1');const w=cv.clientWidth,h=cv.clientHeight;probe=null;
+ Q=k===0?[{x:w*.32,y:h/2,q:1},{x:w*.68,y:h/2,q:-1}]:k===1?[{x:w*.32,y:h/2,q:1},{x:w*.68,y:h/2,q:1}]:[...Array(7)].map((_,i)=>({x:w*.2+i*w*.1,y:h*.25,q:.6})).concat([...Array(7)].map((_,i)=>({x:w*.2+i*w*.1,y:h*.75,q:-.6})));draw1();SFX.pop()}
+function Ef(px,py){let ex=0,ey=0;for(const c of Q){const dx=px-c.x,dy=py-c.y,r2=dx*dx+dy*dy+1,r=Math.sqrt(r2);ex+=c.q*dx/(r2*r);ey+=c.q*dy/(r2*r)}return [ex,ey]}
+function draw1(){const cv=document.getElementById('c1');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,H());x.clearRect(0,0,w,h);
+ x.strokeStyle='rgba(200,184,255,.85)';x.lineWidth=1.6;
+ for(const c of Q){if(c.q<=0&&Q.some(z=>z.q>0))continue;const n=Math.round(14*Math.abs(c.q));const sgn=c.q>0?1:-1;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let px=c.x+Math.cos(a)*16,py=c.y+Math.sin(a)*16;x.beginPath();x.moveTo(px,py);let steps=0,mid=null;
+   for(;steps<900;steps++){const [ex,ey]=Ef(px,py);const m=Math.hypot(ex,ey);if(m<1e-12)break;px+=sgn*ex/m*3;py+=sgn*ey/m*3;x.lineTo(px,py);if(steps===60)mid=[px,py,sgn*ex/m,sgn*ey/m];
+    if(px<-20||py<-20||px>w+20||py>h+20)break;if(Q.some(z=>z!==c&&Math.hypot(px-z.x,py-z.y)<12))break}
+   x.stroke();if(mid){const [mx,my,ux,uy]=mid;arrow(x,mx-ux*6,my-uy*6,mx+ux*2,my+uy*2,'rgba(220,210,255,.95)',1.6)}}}
+ for(const c of Q)charge(x,c.x,c.y,13,c.q>0);
+ if(probe){const [ex,ey]=Ef(probe.x,probe.y);const m=Math.hypot(ex,ey)||1;const L=Math.min(80,8+Math.sqrt(m)*900);charge(x,probe.x,probe.y,7,true);arrow(x,probe.x,probe.y,probe.x+ex/m*L,probe.y+ey/m*L,'#51cf66',4)}}
+(function(){const cv=document.getElementById('c1');const pos=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+ cv.onpointerdown=e=>{const p=pos(e);const hit=Q.find(c=>Math.hypot(c.x-p.x,c.y-p.y)<18);if(hit){drag=hit;cv.setPointerCapture(e.pointerId);return}
+  if(mode==='t'){probe=p;SFX.click();const [ex,ey]=Ef(p.x,p.y);o1.innerHTML=Q.length?'السهم الأخضر = اتجاه القوة على شحنة الاختبار الموجبة = اتجاه المجال عندها، وطوله يدل على شدته.':'أضيفي شحنات أولًا 👆'}
+  else if(Q.length<8){Q.push({x:p.x,y:p.y,q:mode==='p'?1:-1});SFX.pop();o1.textContent=Q.length===1?'لاحظي الخطوط الشعاعية… أضيفي شحنة أخرى!':'الخطوط تخرج من الموجبة وتدخل في السالبة، ولا تتقاطع أبدًا ✨'}draw1()};
+ cv.onpointermove=e=>{if(!drag)return;const p=pos(e);drag.x=p.x;drag.y=p.y;draw1()};cv.onpointerup=()=>drag=null})();
+// ---------- pane 2 pith ball
+let by=0,vy=0,anim=null;
+function draw2(){const cv=document.getElementById('c2');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,H());x.clearRect(0,0,w,h);
+ const q=+sb.value*1e-8;vb.textContent=(q<0?'−':q>0?'+':'')+Math.abs(+sb.value).toFixed(1)+'×10⁻⁸ C';
+ for(let i=0;i<9;i++){const xx=w*.1+i*w*.1;arrow(x,xx,10,xx,h-10,'rgba(200,184,255,.35)',2)}
+ x.fillStyle='#FFD43B';x.font='800 14px Tahoma';x.textAlign='left';x.fillText('E ↓',8,22);
+ const W=2.1e-3,E=6.5e4,Fe=-q*E; // upward positive
+ const net=Fe-W; rB.textContent=sci(Math.abs(q*E))+' N '+(q<0?'↑':q>0?'↓':'');
+ const cy=h/2+by,cx=w/2;x.strokeStyle='#ddd';x.lineWidth=1.5;x.beginPath();x.moveTo(cx,0);x.lineTo(cx,cy-16);x.stroke();
+ const g=x.createRadialGradient(cx-5,cy-5,2,cx,cy,16);g.addColorStop(0,'#fff');g.addColorStop(1,'#bfc6d6');x.fillStyle=g;x.beginPath();x.arc(cx,cy,16,0,7);x.fill();
+ if(q!==0){x.fillStyle=q<0?'#1f4fc4':'#c0262d';x.font='900 18px Tahoma';x.textAlign='center';x.textBaseline='middle';x.fillText(q<0?'−':'+',cx,cy+1)}
+ arrow(x,cx+40,cy,cx+40,cy+30+W*1.2e4,'#ffa94d',4);x.fillStyle='#ffa94d';x.font='800 13px Tahoma';x.fillText('W',cx+58,cy+20);
+ if(q){const L=Math.abs(q*E)*1.2e4;arrow(x,cx-40,cy,cx-40,cy+(q<0?-1:1)*(10+L),'#51cf66',4);x.fillStyle='#51cf66';x.fillText('qE',cx-62,cy+(q<0?-20:20))}
+ return net}
+sb.oninput=()=>{const net=draw2();const q=+sb.value*1e-8;cancelAnimationFrame(anim);by=0;
+ if(Math.abs(q+3.2e-8)<0.06e-8){o2.innerHTML='🎉 ممتاز! q = −3.2×10⁻⁸ C : القوة الكهربائية إلى أعلى تساوي الوزن، فالكرة معلّقة في اتزان. (سالبة لأن القوة عكس المجال)';confetti(120);SFX.win();return}
+ o2.textContent=net>0?'الكرة ترتفع… القوة الكهربائية أكبر من الوزن ⬆':'الكرة تهبط… القوة الكهربائية أصغر من الوزن أو في اتجاهه ⬇';
+ const dir=net>0?-1:1;let t=0;const step=()=>{t++;by=dir*Math.min(90,t*1.8);draw2();if(t<50)anim=requestAnimationFrame(step)};step()};
+addEventListener('resize',()=>{draw0();draw1();draw2()});
+setTimeout(()=>{draw0()},60);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

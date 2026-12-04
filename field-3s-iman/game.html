@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>تحدّي المجال الكهربائي ⚡</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.hud{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.hud .b{background:#fff;border:2px solid #D9D2F0;border-radius:16px;padding:6px 12px;font-weight:900;font-size:15px}
+.tbar{height:10px;background:#E9E4F7;border-radius:10px;overflow:hidden;margin:6px 0 10px}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#6A3FB5,var(--gd),var(--ol));transition:width .25s linear}
+.q{font-size:19px;font-weight:900;line-height:1.7;color:var(--old);margin:4px 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{border:3px solid #D9D2F0;background:#fff;border-radius:18px;padding:14px 10px;font-weight:800;font-size:16px;color:var(--old);min-height:64px;line-height:1.5;transition:.15s}
+.opts button.ok{border-color:var(--ok);background:#e6f7ec}.opts button.bad{border-color:var(--no);background:#fdeceb}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.start{text-align:center}.start h1{font-size:30px;color:var(--old);margin:6px 0}
+.start .big{font-size:70px;animation:bounce 1.6s infinite}
+.lvcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.lvcards button{border:3px solid #D9D2F0;border-radius:20px;background:#fff;padding:14px 6px;font-weight:900;font-size:15px;color:var(--old);line-height:1.6}
+.lvcards button.on{border-color:var(--gd);background:#FFF5D6;transform:scale(1.04)}
+.lvcards span{display:block;font-size:34px}
+.name{font:inherit;font-size:17px;padding:10px;border-radius:14px;border:2px solid #D9D2F0;width:100%;max-width:320px;text-align:center}
+.badge{font-size:84px;animation:bounce 1.4s infinite}
+.hint{font-size:13.5px;color:#5b5f7a;margin-top:6px}
+.stage{display:flex;justify-content:center;align-items:center;gap:18px;background:radial-gradient(circle at 50% 40%,#3a4a6e,#1b2547 70%);border-radius:20px;border:3px solid var(--gd);padding:18px;margin-bottom:12px;min-height:150px;position:relative;overflow:hidden}
+.tile{width:110px;height:120px;border-radius:16px;background:linear-gradient(145deg,#6b84a6,#4B6584);color:#fff;text-align:center;border:3px solid var(--gd);box-shadow:0 6px 16px #0006;display:flex;flex-direction:column;justify-content:center}
+.tile .z{font-size:14px;opacity:.9}.tile .s{font-size:44px;font-weight:900;line-height:1.05}.tile .n{font-size:14px;font-weight:800}
+.mag{font-size:64px;transition:transform .5s}
+.mag.pull{transform:translateX(40px)}
+.tile.fizz{animation:fizz .6s 2}@keyframes fizz{0%,100%{transform:translate(0)}20%{transform:translate(-6px,-3px) rotate(-4deg)}40%{transform:translate(6px,2px) rotate(4deg)}60%{transform:translate(-4px,3px)}80%{transform:translate(4px,-2px)}}
+.boom{position:absolute;font-size:46px;animation:pop .6s}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.tile.pull{animation:pullT .6s forwards}@keyframes pullT{to{transform:translateX(-60px) rotate(-6deg)}}
+.cert{border:6px double var(--gd);border-radius:24px;padding:20px;background:#FFFBEA}
+</style>
+</head>
+<body data-decor="plus,minus,field_plus,dipole,bolt_y,vdg" data-winstart="1">
+<div class="bgimg" style="background-image:url(assets/img/bg_peach.webp)"></div>
+<script>header('لعبة «تحدّي المجال الكهربائي» ⚡','المجال الكهربائي • شحنة الاختبار • E = F/q′ • E = Kq/r² • خطوط المجال')</script>
+<div class="wrap">
+<div id="scrStart" class="card start">
+ <div class="lv-head"><img src="assets/stk2/plus.webp" alt=""><img src="assets/stk2/field_plus.webp" alt=""><img src="assets/stk2/dipole.webp" alt=""><img src="assets/stk2/minus.webp" alt=""></div>
+ <h1>تحدّي المجال الكهربائي</h1>
+ <p>أهلًا يا فيزيائية! حدّدي اتجاه المجال، واحسبي شدّته، واقرئي خطوط المجال… واجمعي النجوم ⭐</p>
+ <input id="nm" class="name" placeholder="اكتبي اسمك هنا ✎" style="margin-top:12px">
+ <div class="lvcards" id="lvc">
+  <button data-l="1" class="on"><span>🌱</span>بذرة<br><small>أبدأ بهدوء</small></button>
+  <button data-l="2"><span>🌿</span>غصن<br><small>أتحدّى نفسي</small></button>
+  <button data-l="3"><span>🌳</span>شجرة<br><small>أنا فيزيائية!</small></button>
+ </div>
+ <button class="btn g" style="font-size:19px;padding:14px 34px" onclick="startGame()">ابدئي اللعب ▶</button>
+ <p class="hint">10 جولات • 3 قلوب ❤ • كل إجابة صحيحة = 10 نقاط + مكافأة سرعة</p>
+</div>
+<div id="scrGame" class="card" style="display:none">
+ <div class="hud"><span class="b">الجولة <span id="rd">1</span>/10</span><span class="b">⭐ <span id="sc">0</span></span><span class="b" id="hp">❤❤❤</span><span class="b">🔥 <span id="st">0</span></span></div>
+ <div class="tbar"><i id="tb"></i></div>
+ <div class="q" id="qt"></div>
+ <div id="area"></div>
+</div>
+<div id="scrEnd" class="card start" style="display:none">
+ <div class="cert"><div class="lv-head"><img src="assets/stk2/girl_trophy.webp" alt=""><img src="assets/stk2/stars.webp" alt=""></div><div class="badge" id="bdg">🏅</div><h1 id="endT"></h1><p id="endP"></p></div>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" onclick="location.reload()">↻ العبي مرة أخرى</button><a class="btn w" href="index.html" style="text-decoration:none">⌂ الحزمة</a></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<style>.stage img.big{height:120px;filter:drop-shadow(0 6px 10px #0008)}.pt{font-size:30px;font-weight:900;color:#FFD43B;text-shadow:0 2px 6px #000}.opts button{unicode-bidi:plaintext}.eq{direction:ltr;unicode-bidi:isolate;font-family:Tahoma,Arial;font-weight:700}</style>
+<script>
+let LV=1,round=0,score=0,lives=3,streak=0,timer=null,tLeft=0,T=30,locked=false;
+document.querySelectorAll('#lvc button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lvc button').forEach(x=>x.classList.remove('on'));b.classList.add('on');LV=+b.dataset.l;SFX.click()});
+const rq=a=>a[Math.random()*a.length|0];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sci(x,sig=2){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));let m=x/Math.pow(10,e);m=+m.toFixed(sig-1);let ee=e;if(Math.abs(m)>=10){m/=10;ee++}
+ if(ee>=-1&&ee<=3)return String(+x.toPrecision(sig));return m.toFixed(sig-1)+'×10'+String(ee).split('').map(c=>SUP[c]).join('')}
+const eq=t=>`<span class="eq">${t}</span>`;
+const MCQ=[
+ {q:'من العالِم الذي اقترح فكرة المجال الكهربائي؟',o:['مايكل فاراداي','كولوم','نيوتن','فان دي جراف'],a:0},
+ {q:'وحدة قياس شدة المجال الكهربائي هي:',o:['N/C','C/N','N·m','J'],a:0},
+ {q:'يجب أن تكون شحنة الاختبار…',o:['موجبة وصغيرة جدًّا','سالبة وكبيرة','موجبة وكبيرة','متعادلة'],a:0},
+ {q:'اتجاه المجال الكهربائي عند نقطة هو اتجاه القوة المؤثرة في…',o:['شحنة اختبار موجبة','شحنة سالبة','إلكترون حر','أي جسم متعادل'],a:0},
+ {q:'إذا تضاعفت شحنة الاختبار عند النقطة نفسها، فإن شدة المجال…',o:['لا تتغير','تتضاعف','تقل إلى النصف','تصبح أربعة أمثال'],a:0},
+ {q:'خطوط المجال الكهربائي…',o:['لا تتقاطع أبدًا','تتقاطع عند الشحنات','تخرج من السالبة','حقيقية ومرئية'],a:0},
+ {q:'تقارب خطوط المجال في منطقة يدل على أن المجال فيها…',o:['أقوى','أضعف','منعدم','منتظم دائمًا'],a:0},
+ {q:'إذا تضاعف البعد عن شحنة نقطية فإن المجال…',o:['يقل إلى الربع','يقل إلى النصف','يتضاعف','لا يتغير'],a:0},
+ {q:'الجهاز الذي ينقل الشحنات بحزام متحرك إلى قبّة فلزية:',o:['مولد فان دي جراف','الكشّاف الكهربائي','الأميتر','المكثف'],a:0},
+ {q:'تُظهر بذور الأعشاب في الزيت شكل…',o:['خطوط المجال الكهربائي','الشحنات الموجبة فقط','التيار الكهربائي','الجاذبية'],a:0},
+ {q:'القوة المؤثرة في شحنة سالبة موضوعة في مجال كهربائي تكون…',o:['عكس اتجاه المجال','في اتجاه المجال','عمودية على المجال','صفرًا'],a:0},
+ {q:'العلاقة الصحيحة لمجال شحنة نقطية:',o:['E = Kq / r²','E = Kq r²','E = q / K r','E = F q′'],a:0},
+ {q:'لماذا يتنافر شعر من يلمس قبة مولد فان دي جراف؟',o:['لأنه يُشحن بشحنات متشابهة','لأن الشعر يفقد كتلته','بسبب المغناطيسية','بسبب الحرارة'],a:0},
+ {q:'شدة المجال اللازمة لحدوث شرارة في الهواء تقريبًا:',o:['3×10⁶ N/C','3 N/C','3×10² N/C','3×10¹⁸ N/C'],a:0}
+];
+const PAT=[['field_plus','شحنة موجبة منفردة'],['field_minus','شحنة سالبة منفردة'],['dipole','شحنتان مختلفتان'],['plates','لوحان متوازيان مختلفا الشحنة']];
+function plan(){return LV===1?['d','q','l','c','d','q','l','q','c','d']:LV===2?['d','c','q','k','l','c','q','d','k','q']:['c','k','f','q','k','c','f','l','k','q']}
+let PL=[],usedM=[];
+function startGame(){ac();SFX.win();scrStart.style.display='none';scrGame.style.display='block';PL=plan();usedM=shuffle([...MCQ.keys()]);say('هيا نكشف المجالات! ⚡');next()}
+function hud(){rd.textContent=round;sc.textContent=score;hp.textContent='❤'.repeat(lives)+'🤍'.repeat(3-lives);st.textContent=streak}
+function startTimer(){clearInterval(timer);T=LV===1?45:LV===2?35:28;tLeft=T;tb.style.width='100%';timer=setInterval(()=>{tLeft-=.25;tb.style.width=(tLeft/T*100)+'%';if(tLeft<=5&&Math.abs(tLeft-Math.round(tLeft))<.01)SFX.tick();if(tLeft<=0){clearInterval(timer);wrong('⏰ انتهى الوقت!')}},250)}
+function next(){if(lives<=0||round>=10)return end();round++;locked=false;hud();({d:dir,c:calc,k:point,q:mcq,l:lines,f:force})[PL[round-1]]();startTimer()}
+function right(){if(locked)return;locked=true;clearInterval(timer);streak++;score+=10+Math.round(tLeft/T*5)+(streak>=3?5:0);SFX.ok();confetti(60);toast(rq(['أحسنتِ يا فيزيائية! 🌟','رائعة! ⚡','عبقرية! 💡','ممتاز! 🎉'])+(streak>=3?' 🔥 سلسلة!':''));hud();setTimeout(next,1500)}
+function wrong(msg){if(locked)return;locked=true;clearInterval(timer);streak=0;lives--;SFX.no();scrGame.classList.add('shake');setTimeout(()=>scrGame.classList.remove('shake'),500);toast(msg||'لا بأس… حاولي في الجولة القادمة 💪',3000);hud();setTimeout(next,3000)}
+function stage(img,extra=''){return `<div class="stage"><img class="big" src="assets/stk2/${img}.webp" alt="">${extra}</div>`}
+function dir(){const pos=Math.random()<.5;qt.innerHTML=`نقطة <b>P</b> قرب شحنة ${pos?'موجبة':'سالبة'}… ما اتجاه المجال الكهربائي عند P؟`;
+ area.innerHTML=stage(pos?'plus':'minus','<span class="pt">• P</span>');renderOpts(['مبتعدًا عن الشحنة','نحو الشحنة'],pos?'مبتعدًا عن الشحنة':'نحو الشحنة',pos?'المجال يخرج من الشحنة الموجبة':'المجال يتجه نحو الشحنة السالبة')}
+function force(){const pos=Math.random()<.5;qt.innerHTML=`مجال كهربائي يتجه نحو <b>الشرق</b>. ما اتجاه القوة المؤثرة في شحنة ${pos?'موجبة':'سالبة'} موضوعة فيه؟`;
+ area.innerHTML=stage(pos?'hand_plus':'hand_minus');renderOpts(['الشرق','الغرب','الشمال','لا قوة'],pos?'الشرق':'الغرب',pos?'القوة على الموجبة في اتجاه المجال':'القوة على السالبة عكس اتجاه المجال')}
+function lines(){const p=rq(PAT);qt.innerHTML='ماذا يمثّل نمط خطوط المجال في الصورة؟';area.innerHTML=stage(p[0]);renderOpts(shuffle(PAT.map(x=>x[1])),p[1],'النمط يمثّل: '+p[1])}
+function calc(){const qm=rq([1,2,3,4,5]),qe=-6,E=rq([2,3,4,5,6,8])*Math.pow(10,rq([3,4,5]));const q=qm*Math.pow(10,qe),F=E*q;
+ qt.innerHTML=`شحنة اختبار ${eq(sci(q)+' C')} تأثرت بقوة ${eq(sci(F)+' N')}. ما شدة المجال؟`;area.innerHTML=stage('meter');
+ const good=sci(E)+' N/C';renderOpts(shuffle([good,sci(F*q)+' N/C',sci(q/F)+' N/C',sci(E*10)+' N/C']),good,'E = F ÷ q′ = '+good)}
+function point(){const qv=rq([1,2,3,4,6,8])*1e-6,r=rq([0.1,0.2,0.3,0.5,1,2]);const E=9e9*qv/(r*r);
+ qt.innerHTML=`ما شدة المجال على بعد ${eq(r+' m')} من شحنة نقطية ${eq('+'+sci(qv)+' C')}؟ ${eq('(K = 9.0×10⁹)')}`;area.innerHTML=stage('field_plus');
+ const good=sci(E)+' N/C';renderOpts(shuffle([good,sci(9e9*qv/r)+' N/C',sci(9e9*qv*r*r)+' N/C',sci(E/4)+' N/C']),good,'E = Kq ÷ r² = '+good)}
+function mcq(){const m=MCQ[usedM.pop()];qt.innerHTML=m.q;area.innerHTML='';renderOpts(shuffle(m.o.slice()),m.o[m.a],'الإجابة الصحيحة: '+m.o[m.a])}
+function renderOpts(list,good,explain){list=[...new Set(list)];const box=document.createElement('div');box.className='opts';box.innerHTML=list.map(o=>`<button>${o}</button>`).join('');area.appendChild(box);
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(locked)return;if(b.textContent===good){b.classList.add('ok');right()}else{b.classList.add('bad');box.querySelectorAll('button').forEach(x=>{if(x.textContent===good)x.classList.add('ok')});wrong('✗ '+explain)}})}
+function end(){clearInterval(timer);scrGame.style.display='none';scrEnd.style.display='block';const n=(nm.value||'').trim()||'يا بطلة';
+ const b=score>=120?['🏆','وسام فيزيائية المجالات']:score>=80?['🥇','وسام خبيرة شحنة الاختبار']:score>=40?['🥈','وسام المستكشفة']:['🌱','وسام البداية الواعدة'];
+ bdg.textContent=b[0];endT.textContent=`شهادة شكر: ${b[1]}`;endP.innerHTML=`تُمنح للطالبة <b>${n}</b><br>مجموع نقاطها: <b>${score}</b> ⭐ • القلوب المتبقية: ${'❤'.repeat(Math.max(0,lives))||'—'}<br>المعلمة: ${SCHOOL.teacher}<br>صوّري الشاشة وأريها معلمتك 📸`;SFX.win();confetti(220)}
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آية البرق – تلاوة وتأمّل</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.ayah{font-family:'Amiri','Traditional Arabic','Sakkal Majalla',serif;font-size:clamp(24px,4vw,40px);line-height:2.1;text-align:center;color:#1F2A5C}
+.sura{text-align:center;color:#9C7712;font-weight:900;margin-top:6px}
+.play{display:block;margin:16px auto 0;font-size:22px;padding:14px 40px}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.refl div{background:#fff;border:2px solid #D9D2F0;border-radius:18px;padding:12px;line-height:1.8}
+.refl b{color:#B8651B;display:block;font-size:18px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/bg_arch.webp)"></div>
+<script>header('🕌 آية نتدبّرها: سورة الرعد','الربط بالدين • المجال الكهربائي')</script>
+<div class="wrap">
+<div class="card">
+<p class="ayah">﴿ هُوَ الَّذِي يُرِيكُمُ الْبَرْقَ خَوْفًا وَطَمَعًا وَيُنشِئُ السَّحَابَ الثِّقَالَ ﴾</p>
+<p class="sura">سورة الرعد: 12</p>
+<audio id="au" src="assets/audio/013012.mp3" preload="auto"></audio>
+<button class="btn g play" id="pb" onclick="const a=document.getElementById('au');if(a.paused){a.play();this.textContent='⏸ إيقاف التلاوة'}else{a.pause();this.textContent='▶ استمعي إلى التلاوة'}">▶ استمعي إلى التلاوة</button>
+</div>
+<div class="card"><h2>🤲 تأمّلي</h2><div class="refl">
+<div><b>﴿ يُرِيكُمُ الْبَرْقَ ﴾</b>البرق شرارة هائلة تحدث عندما يصبح المجال الكهربائي بين الغيمة والأرض كبيرًا جدًّا (نحو 3×10⁶ N/C) فيتأيّن الهواء ويصبح موصلًا.</div>
+<div><b>﴿ خَوْفًا وَطَمَعًا ﴾</b>نخاف الصواعق فنحمي مبانينا بمانعات صواعق مؤرَّضة، ونطمع في المطر الذي يصحب السحاب.</div>
+<div><b>﴿ السَّحَابَ الثِّقَالَ ﴾</b>تتراكم الشحنات في السحاب الثقال فتولّد مجالات كهربائية عظيمة… سبحان مَن قدّرها بحكمة.</div>
+</div></div>
+</div>
+<script>document.getElementById('au').onended=()=>document.getElementById('pb').textContent='▶ استمعي إلى التلاوة';footer()</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>
