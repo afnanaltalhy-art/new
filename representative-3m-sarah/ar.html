@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الواقع المعزز – العناصر الممثلة ⚗</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-winstart="1">
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا لترَي العناصر الممثلة في فصلك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>الواقع المعزز ⚗ العناصر الممثلة<small>العلوم • ثالث متوسط • المعلمة: أ. سارة الهويمل</small></b><a href="index.html">⌂</a></div>
+<div class="artabs" id="artabs"></div>
+<div class="chips" id="chips"></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">🔄</button><button onclick="snap()">📸</button></div>
+<div class="arcard" id="arcard"></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="lv-head"><img src="assets/stk2/Na.webp" alt=""><img src="assets/stk2/Mg.webp" alt=""><img src="assets/stk2/He.webp" alt=""><img src="assets/stk2/Ne.webp" alt=""><img src="assets/stk2/Cl.webp" alt=""></div><h1>جولة في عائلات العناصر الممثلة</h1><p>وجّهي الكاميرا إلى مكتبك أو سبّورة الفصل…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الجولة ▶</button></div>
+<script type="module">
+import {THREE,root,glow,label,setUpdater,clock} from './assets/arcore.js';
+import {arUI} from './assets/arui.js';
+const metal=(c,r=.25)=>new THREE.MeshPhysicalMaterial({color:c,metalness:1,roughness:r,clearcoat:.6});
+const ball=(c,r)=>new THREE.Mesh(new THREE.SphereGeometry(r,40,28),new THREE.MeshPhysicalMaterial({color:c,roughness:.3,clearcoat:1}));
+const ALK=[['Li الليثيوم',0x9aa7b4,1],['Na الصوديوم',0xc9ced4,2],['K البوتاسيوم',0xb0b8c2,3],['Mg الماغنسيوم',0x7f8c8d,0],['C الكربون',0x333333,0]];
+const GASES=[['He الهيليوم',0xffe066,'أصفر'],['Ne النيون',0xff6b35,'برتقالي مائل إلى الأحمر'],['Ar الأرجون',0x9775fa,'أزرق بنفسجي'],['Kr الكريبتون',0xf1f3f5,'أبيض'],['Xe الزينون',0x74c0fc,'أزرق']];
+const SCENES=[
+{tab:'① القلويات والماء',title:'💧 أسقطي الفلز في حوض الماء',text:'اختاري عنصرًا ثم اضغطي «أسقطيه». الفلزات القلوية (المجموعة 1) تتفاعل بشدة مع الماء، ويزداد نشاطها كلما اتجهنا إلى أسفل المجموعة: Li ثم Na ثم K.',
+ quiz:{q:'أيّ هذه الفلزات أشدّ تفاعلًا مع الماء؟',o:['البوتاسيوم','الليثيوم','الماغنسيوم'],a:0,why:'البوتاسيوم أسفل الليثيوم في المجموعة 1.'},
+ build(api){let pc=null,lv=0,state=0,t0=0;const tank=new THREE.Mesh(new THREE.BoxGeometry(6,2.4,3),new THREE.MeshPhysicalMaterial({color:0x4dabf7,transmission:.6,transparent:true,opacity:.55,roughness:.1}));tank.position.y=-1.4;root.add(tank);
+  const gl=glow(0xffb020,1,0);root.add(gl);
+  const pick=i=>{if(pc)root.remove(pc);const [nm,c,l]=ALK[i];lv=l;state=0;pc=new THREE.Mesh(new THREE.BoxGeometry(.7,.45,.7),metal(c,.35));pc.position.set(0,2.6,0);root.add(pc);gl.material.opacity=0;
+   api.setText(`<b>${nm}</b>: ${l?'فلز قلوي ✔ سيتفاعل مع الماء'+(l===3?' بعنف!':l===2?' بشدة.':'.'):'ليس فلزًّا قلويًّا ✘ فلا يتفاعل بشدة مع الماء البارد.'}`)};
+  api.chipSet(ALK.map(x=>x[0]),pick,1);pick(1);window._drop=()=>{if(state)return;state=1;t0=clock.t;SFX.click()};window._again=()=>{state=0;if(pc){pc.position.set(0,2.6,0);pc.rotation.set(0,0,0)}gl.material.opacity=0};
+  setUpdater((dt,t)=>{if(!pc)return;if(state===0){pc.rotation.y+=dt*.6;return}
+   if(state===1){pc.position.y-=dt*4;if(pc.position.y<=-.15){pc.position.y=-.15;state=2;t0=t;if(lv){SFX[lv===3?'boom':'zap']();api.flash()}else SFX.pop()}}
+   if(state===2&&lv){const sp=lv*2.2;pc.position.x=Math.sin((t-t0)*sp)*2.2;pc.position.z=Math.cos((t-t0)*sp*.7)*.8;pc.rotation.y+=dt*lv*6;gl.position.copy(pc.position);gl.material.opacity=lv===3?.9:lv===2?.45:.15;gl.scale.setScalar(1+lv*1.6+Math.sin(t*25)*.3)}})},
+ actions:[{l:'⬇ أسقطيه',c:'g',f(){window._drop&&_drop()}},{l:'↺ من جديد',f(){window._again&&_again()}}]},
+{tab:'② الغازات النبيلة',title:'💡 مرّري التيار في أنبوب الغاز',text:'اختاري الغاز ثم اضغطي «شغّلي التيار». تتوهّج الغازات النبيلة بألوان مختلفة؛ لذلك تُستخدم في اللوحات الإعلانية، وهي غير نشطة فلا تتفاعل داخل الأنبوب.',
+ quiz:{q:'بأيّ لون يتوهّج النيون؟',o:['برتقالي مائل إلى الأحمر','أخضر','أسود'],a:0},
+ build(api){root.clear();const tm=new THREE.MeshStandardMaterial({color:0xdde3ea,emissive:0xffffff,emissiveIntensity:0,transparent:true,opacity:.6});
+  const tube=new THREE.Mesh(new THREE.CapsuleGeometry(.55,5,8,32),tm);tube.rotation.z=Math.PI/2;root.add(tube);
+  [-1,1].forEach(s=>{const e=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.6,24),metal(0x999999));e.rotation.z=Math.PI/2;e.position.x=s*3.35;root.add(e)});
+  const gl=glow(0xffffff,1,0);root.add(gl);let on=0,lvl=0,col=0xffe066,lab=null;
+  const pick=i=>{const [nm,c,cn]=GASES[i];col=c;tm.emissive.setHex(c);gl.material.color.setHex(c);if(lab)root.remove(lab);lab=label(nm,'#fff','rgba(14,22,48,.75)',.85);lab.position.set(0,1.6,0);root.add(lab);api.setText(`<b>${nm}</b> يتوهّج باللون ${cn} عند مرور التيار الكهربائي.`)};
+  api.chipSet(GASES.map(g=>g[0]),pick,1);pick(1);window._on=()=>{on=1;SFX.hum();api.flash()};window._off=()=>{on=0;SFX.click()};
+  setUpdater((dt,t)=>{lvl+=(on-lvl)*dt*3;tm.emissiveIntensity=lvl*2.4;gl.material.opacity=lvl*.7;gl.scale.set(6.5*lvl+.01,1.8*lvl+.01,1)})},
+ actions:[{l:'⚡ شغّلي التيار',c:'g',f(){window._on&&_on()}},{l:'⏻ أطفئيه',f(){window._off&&_off()}}]},
+{tab:'③ الجدول الدوري',title:'📋 أين تقع العناصر الممثلة؟',text:'هذا مجسّم للجدول الدوري. اختاري الفئة لترتفع عناصرها: <b>الممثلة</b> (1–2 و13–18)، و<b>الانتقالية</b> (3–12)، و<b>الداخلية</b> (اللانثانيدات والأكتينيدات).',
+ quiz:{q:'العناصر الممثلة تقع في المجموعات:',o:['1–2 و13–18','3–12','اللانثانيدات فقط'],a:0},
+ build(api){root.clear();const cells=[];const g=new THREE.Group();root.add(g);const geo=new THREE.BoxGeometry(.42,.42,.3);
+  const add=(x,y,k)=>{const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0xdee2e6,roughness:.4,clearcoat:.5}));m.position.set(x,y,0);m.userData.k=k;g.add(m);cells.push(m)};
+  for(let r=1;r<=7;r++)for(let c=1;c<=18;c++){if(r===1&&c!==1&&c!==18)continue;if((r===2||r===3)&&c>=3&&c<=12)continue;add((9.5-c)*.46,(4-r)*.46,c>=3&&c<=12?'tr':'rep')}
+  for(let i=0;i<14;i++)for(let j=0;j<2;j++)add((6.5-i)*.46,(-4.3-j)*.46,'in');g.scale.setScalar(.85);
+  const COL={rep:0x51cf66,tr:0x4dabf7,in:0xfcc419};let sel='rep';
+  const pick=i=>{sel=['rep','tr','in'][i];api.setText(['<b>العناصر الممثلة</b>: المجموعتان 1 و2 (يمينًا) والمجموعات 13–18 (يسارًا)؛ فيها فلزات ولافلزات وأشباه فلزات، صلبة وسائلة وغازية.','<b>العناصر الانتقالية</b>: المجموعات 3–12 في وسط الجدول، وجميعها فلزات.','<b>العناصر الانتقالية الداخلية</b>: اللانثانيدات والأكتينيدات أسفل الجدول.'][i])};
+  api.chipSet(['الممثلة','الانتقالية','الداخلية'],pick,0);pick(0);
+  setUpdater((dt,t)=>{cells.forEach(m=>{const on=m.userData.k===sel;m.position.z+=((on?.5+Math.sin(t*3+m.position.x)*.08:0)-m.position.z)*dt*4;m.material.color.lerp(new THREE.Color(on?COL[m.userData.k]:0xdee2e6),dt*5)})})}},
+{tab:'④ تكوين الملح',title:'🧂 فلز قلوي + هالوجين = ملح',text:'تقترب ذرة الصوديوم (فلز قلوي) من ذرة الكلور (هالوجين)، فيتحدان بتفاعل شديد ويتكوّن <b>كلوريد الصوديوم</b>: ملح الطعام. اضغطي «اتّحدي!» وشاهدي بلورة الملح.',
+ quiz:{q:'ماذا ينتج عن اتحاد الهالوجينات مع الفلزات القلوية؟',o:['الأملاح','الغازات النبيلة','أشباه الموصلات'],a:0},
+ build(api){root.clear();let a=ball(0xb197fc,1.1),b=ball(0x69db7c,1.25),crys=null,t0=0,state=0;a.position.x=-4;b.position.x=4;root.add(a,b);
+  const la=label('Na','#fff','rgba(112,72,232,.9)',.8),lb=label('Cl','#fff','rgba(47,158,68,.9)',.8);a.add(la);b.add(lb);la.position.y=1.7;lb.position.y=1.8;
+  let lab=label('صوديوم + كلور','#fff','rgba(14,22,48,.75)',.85);lab.position.set(0,3,0);root.add(lab);
+  const setL=(s,bg)=>{root.remove(lab);lab=label(s,'#fff',bg,.85);lab.position.set(0,3,0);root.add(lab)};
+  window._fire=()=>{if(state)return;state=1;t0=clock.t;SFX.zap()};
+  window._reset=()=>{state=0;if(crys)root.remove(crys);crys=null;a.visible=b.visible=true;a.position.x=-4;b.position.x=4;setL('صوديوم + كلور','rgba(14,22,48,.75)')};
+  setUpdater((dt,t)=>{a.rotation.y+=dt;b.rotation.y-=dt;if(state===1){const k=Math.min(1,(t-t0)/1.1);a.position.x=-4+k*3;b.position.x=4-k*3;if(k>=1){state=2;api.flash();SFX.boom();a.visible=b.visible=false;
+    crys=new THREE.Group();for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){const na=(x+y+z+3)%2===0;const s=ball(na?0xb197fc:0x69db7c,na?.32:.42);s.position.set(x*.95,y*.95,z*.95);crys.add(s)}
+    root.add(crys);setL('✨ NaCl ملح الطعام','rgba(46,158,91,.9)');confetti(80)}}
+   if(state===2&&crys){crys.rotation.y+=dt*.6;crys.rotation.x=Math.sin(t*.5)*.3}})},
+ actions:[{l:'⚡ اتّحدي!',c:'r',f(){window._fire&&_fire()}},{l:'↺ إعادة',f(){window._reset&&_reset()}}]}
+];
+arUI(SCENES);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>
