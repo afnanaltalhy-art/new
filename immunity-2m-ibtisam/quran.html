@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>﴿ فَهُوَ يَشْفِينِ ﴾ – تلاوة وتأمّل</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.ayah{font-family:'Amiri','Traditional Arabic','Sakkal Majalla',serif;font-size:clamp(24px,4vw,40px);line-height:2.1;text-align:center;color:#3B4A17}
+.sura{text-align:center;color:#9C7712;font-weight:900;margin-top:6px}
+.play{display:block;margin:16px auto 0;font-size:22px;padding:14px 40px}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.refl div{background:#fff;border:2px solid #E6DDC0;border-radius:18px;padding:12px;line-height:1.8}
+.refl b{color:#B8651B;display:block;font-size:18px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/im_f2.webp)"></div>
+<script>header('🕌 آية نتدبّرها: سورة الشعراء','الربط بالدين • المناعة والمرض')</script>
+<div class="wrap">
+<div class="card">
+<p class="ayah">﴿ وَالَّذِي هُوَ يُطْعِمُنِي وَيَسْقِينِ ۝ وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ ﴾</p>
+<p class="sura">سورة الشعراء: 79 – 80</p>
+<audio id="au" src="assets/audio/026080.mp3" preload="auto"></audio>
+<button class="btn g play" id="pb" onclick="const a=document.getElementById('au');if(a.paused){a.play();this.textContent='⏸ إيقاف التلاوة'}else{a.pause();this.textContent='▶ استمعي إلى التلاوة'}">▶ استمعي إلى التلاوة</button>
+</div>
+<div class="card"><h2>🤲 تأمّلي</h2><div class="refl">
+<div><b>﴿ فَهُوَ يَشْفِينِ ﴾</b>الشافي هو الله سبحانه؛ ونحن نأخذ بالأسباب: الدواء والتطعيم وزيارة الطبيب، كما خلق الله في أجسامنا جهاز مناعة يدافع عنا.</div>
+<div><b>﴿ يُطْعِمُنِي وَيَسْقِينِ ﴾</b>الغذاء المتوازن والماء النظيف من أسباب قوة المناعة، والبسترة تحفظ لنا الحليب من البكتيريا الضارة.</div>
+<div><b>الحجر الصحي</b>قال ﷺ: «إذا سمعتم بالطاعون بأرض فلا تدخلوها، وإذا وقع بأرض وأنتم بها فلا تخرجوا منها» (متفق عليه)؛ وهذه قاعدة لمنع انتشار الأمراض المعدية.</div>
+<div><b>الطهارة</b>الوضوء وغسل اليدين والنظافة عبادة تحمينا من انتقال مسببات المرض، وهي الفكرة التي أثبتها ليستر في المستشفيات.</div>
+</div></div>
+</div>
+<script>document.getElementById('au').onended=()=>document.getElementById('pb').textContent='▶ استمعي إلى التلاوة';footer()</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

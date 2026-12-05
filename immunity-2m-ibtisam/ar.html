@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الواقع المعزز – المناعة والمرض 🛡</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-winstart="1">
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا لترَي مسببات المرض وجهاز المناعة في فصلك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>الواقع المعزز 🛡 المناعة والمرض<small>العلوم • ثاني متوسط • المعلمة: أ. ابتسام الزهراني</small></b><a href="index.html">⌂</a></div>
+<div class="artabs" id="artabs"></div>
+<div class="chips" id="chips"></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">🔄</button><button onclick="snap()">📸</button></div>
+<div class="arcard" id="arcard"></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="lv-head"><img src="assets/stk2/im_virus_r.webp" alt=""><img src="assets/stk2/im_antibody.webp" alt=""><img src="assets/stk2/im_shield_ab.webp" alt=""><img src="assets/stk2/im_bacteria_g.webp" alt=""><img src="assets/stk2/im_soap.webp" alt=""></div><h1>جولة في عالم المناعة والمرض</h1><p>وجّهي الكاميرا إلى مكتبك أو سبّورة الفصل…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الجولة ▶</button></div>
+<script type="module">
+import {THREE,root,glow,label,setUpdater,clock} from './assets/arcore.js';
+import {arUI} from './assets/arui.js';
+const mat=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.35,clearcoat:.8},o));
+function virus(c=0xd6336c,r=1){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(r,40,28),mat(c)));
+ const ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<34;i++){const y=1-(i+.5)/34*2,rr=Math.sqrt(1-y*y),t=i*ga;const d=new THREE.Vector3(Math.cos(t)*rr,y,Math.sin(t)*rr);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(.04*r,.04*r,.35*r,8),mat(0xffc9de));st.position.copy(d.clone().multiplyScalar(r*1.12));st.lookAt(d.clone().multiplyScalar(5));st.rotateX(Math.PI/2);g.add(st);
+  const k=new THREE.Mesh(new THREE.SphereGeometry(.09*r,12,8),mat(0xff8fab));k.position.copy(d.clone().multiplyScalar(r*1.32));g.add(k)}return g}
+function bacterium(c=0x82c91e){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CapsuleGeometry(.6,1.8,10,24),mat(c));b.rotation.z=Math.PI/2;g.add(b);
+ for(let i=0;i<5;i++){const cu=new THREE.CatmullRomCurve3([new THREE.Vector3(-1.4,0,0),new THREE.Vector3(-2.1,Math.sin(i)*.6,Math.cos(i)*.5),new THREE.Vector3(-2.8,Math.cos(i)*.4,Math.sin(i)*.6)]);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(cu,20,.03,6),mat(0x5c940d)))}return g}
+function protist(){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(1.1,40,28),mat(0xb197fc,{transmission:.4,transparent:true,opacity:.85}));m.scale.set(1.3,.8,1);g.add(m);
+ const n=new THREE.Mesh(new THREE.SphereGeometry(.4,24,16),mat(0x5f3dc4));n.position.x=.3;g.add(n);return g}
+function fungus(){const g=new THREE.Group();for(let i=0;i<7;i++){const st=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1.6,10),mat(0xffe8a1));const a=i/7*Math.PI*2;st.position.set(Math.cos(a)*.6,-.2,Math.sin(a)*.6);st.rotation.z=Math.cos(a)*.3;g.add(st);
+ const hd=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),mat(0xf08c00));hd.position.set(Math.cos(a)*.75,.65,Math.sin(a)*.75);g.add(hd)}return g}
+function antibody(c=0x4dabf7){const g=new THREE.Group();const m=mat(c);const s=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1,10),m);s.position.y=-.5;g.add(s);
+ [-1,1].forEach(k=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1,10),m);a.position.set(k*.35,.35,0);a.rotation.z=-k*.7;g.add(a);const t=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.3,10),mat(0xffd43b));t.position.set(k*.62,.7,0);t.rotation.z=-k*.7;g.add(t)});return g}
+function cell(c=0xe5dbff,r=1.6){return new THREE.Mesh(new THREE.SphereGeometry(r,48,32),mat(c,{transmission:.35,transparent:true,opacity:.8}))}
+const PATH=[['🦠 الفيروسات',()=>virus(),'<b>الفيروسات</b>: تهاجم الخلايا المضيفة وتتضاعف داخلها ثم تحطمها. منها: الرشح، الإنفلونزا، الإيدز، النكاف، شلل الأطفال، الجدري.'],
+ ['🧫 البكتيريا',()=>bacterium(),'<b>البكتيريا</b>: تقلل نمو خلايا الجسم ووظائفه، وبعضها ينتج مواد سامة. منها: التيتانوس، السل، التيفوئيد، التهاب الحلق، الطاعون.'],
+ ['🔬 الأوليات',()=>protist(),'<b>الأوليات</b>: تدمّر الأنسجة وخلايا الدم. منها: الملاريا، مرض النوم.'],
+ ['🍄 الفطريات',()=>fungus(),'<b>الفطريات</b>: تسبب مرض القدم الرياضي والقوباء الحلقية، وتؤخر التئام الجروح.']];
+const SCENES=[
+{tab:'① مسببات المرض',title:'🦠 تعرّفي على مسببات المرض',text:'اختاري المسبب لتشاهديه مكبّرًا، ودوّريه بإصبعك.',
+ quiz:{q:'أيّ مسبب تنتج عنه الملاريا؟',o:['الأوليات','الفيروسات','الفطريات'],a:0,why:'الأوليات تدمّر خلايا الدم.'},
+ build(api){root.clear();let m=null;const pick=i=>{if(m)root.remove(m);m=PATH[i][1]();m.scale.setScalar(1.3);root.add(m);api.setText(PATH[i][2])};
+  api.chipSet(PATH.map(p=>p[0]),pick,0);pick(0);setUpdater((dt,t)=>{if(m){m.rotation.y+=dt*.5;m.position.y=Math.sin(t*1.5)*.15}})}},
+{tab:'② الأجسام المضادة',title:'🛡 أطلقي الأجسام المضادة!',text:'الفيروس <b>مولّد ضد</b> غريب. اضغطي «أطلقي الأجسام المضادة» لترتبط به وتجعله غير فعّال.',
+ quiz:{q:'أيّ الخلايا تنتج الأجسام المضادة؟',o:['الخلايا البائية','خلايا الدم الحمراء','الخلايا العصبية'],a:0},
+ build(api){root.clear();api.chipSet(['🦠 مولّد الضد'],()=>{},0);const v=virus(0xd6336c,1.1);root.add(v);const abs=[];let st=0,t0=0;
+  for(let i=0;i<10;i++){const a=antibody();const ang=i/10*Math.PI*2;a.userData.home=new THREE.Vector3(Math.cos(ang)*5.5,Math.sin(ang)*3.2,0);a.userData.tgt=new THREE.Vector3(Math.cos(ang)*1.75,Math.sin(ang)*1.75,0);a.position.copy(a.userData.home);a.lookAt(0,0,0);a.rotateX(Math.PI/2);a.visible=false;root.add(a);abs.push(a)}
+  window._fire=()=>{st=1;t0=clock.t;abs.forEach(a=>{a.visible=true;a.position.copy(a.userData.home)});SFX.zap();api.setText('تنطلق الأجسام المضادة نحو مولّد الضد…')};
+  window._rst=()=>{st=0;abs.forEach(a=>a.visible=false);v.scale.setScalar(1);v.children[0].material.color.setHex(0xd6336c);api.setText('الفيروس <b>مولّد ضد</b> غريب.')};
+  setUpdater((dt,t)=>{v.rotation.y+=dt*.4;if(st===1){const k=Math.min(1,(t-t0)/1.4);abs.forEach(a=>a.position.lerpVectors(a.userData.home,a.userData.tgt,k));if(k>=1){st=2;api.flash();SFX.ok();confetti(60);api.setText('✔ ارتبطت الأجسام المضادة بمولّد الضد فأصبح <b>غير فعّال</b>، وتبقى خلايا الذاكرة لمواجهة أي هجوم جديد.')}}
+   if(st===2){v.children[0].material.color.lerp(new THREE.Color(0x868e96),dt*2);root.rotation.y+=dt*.3}})},
+ actions:[{l:'🛡 أطلقي الأجسام المضادة',c:'g',f(){window._fire&&_fire()}},{l:'↺ من جديد',f(){window._rst&&_rst()}}]},
+{tab:'③ الفيروس والخلية',title:'🧬 كيف يهاجم الفيروس الخلية المضيفة؟',text:'اضغطي «هاجمي» وشاهدي: يدخل الفيروس الخلية، يتضاعف داخلها، ثم تتحطم فتخرج فيروسات جديدة.',
+ quiz:{q:'أين يتضاعف الفيروس؟',o:['داخل الخلية المضيفة','في الهواء','في الماء'],a:0},
+ build(api){root.clear();api.chipSet(['🧫 خلية مضيفة'],()=>{},0);const c=cell();root.add(c);const v=virus(0xd6336c,.45);v.position.set(-5,1,0);root.add(v);const kids=[];let st=0,t0=0;
+  for(let i=0;i<12;i++){const k=virus(0xd6336c,.3);k.visible=false;k.userData.d=new THREE.Vector3().randomDirection();root.add(k);kids.push(k)}
+  window._go=()=>{st=1;t0=clock.t;SFX.click()};window._rst=()=>{st=0;c.visible=true;c.scale.setScalar(1);v.visible=true;v.position.set(-5,1,0);kids.forEach(k=>{k.visible=false;k.position.set(0,0,0)});api.setText('اضغطي «هاجمي».')};
+  setUpdater((dt,t)=>{const e=t-t0;c.rotation.y+=dt*.2;
+   if(st===1){v.position.lerp(new THREE.Vector3(0,0,0),dt*1.5);if(v.position.length()<.3){st=2;t0=t;v.visible=false;api.setText('① دخل الفيروس الخلية… ② يتضاعف داخلها مستعملًا مكوّناتها')}}
+   if(st===2){const n=Math.min(12,Math.floor(e*4));kids.forEach((k,i)=>{k.visible=i<n;k.position.copy(k.userData.d).multiplyScalar(.9)});c.scale.setScalar(1+e*.05);if(e>3.2){st=3;t0=t;api.flash();SFX.boom();c.visible=false;api.setText('③ تحطمت الخلية فخرجت فيروسات جديدة تهاجم خلايا أخرى!')}}
+   if(st===3){kids.forEach(k=>{k.position.addScaledVector(k.userData.d,dt*2.2);k.rotation.y+=dt})}})},
+ actions:[{l:'🦠 هاجمي',c:'r',f(){window._go&&_go()}},{l:'↺ من جديد',f(){window._rst&&_rst()}}]},
+{tab:'④ درع الوقاية',title:'🧼 فعّلي درع الوقاية',text:'مسببات المرض تحاول الوصول إلى الجسم. فعّلي العادات الصحية لترتدّ عنه!',
+ quiz:{q:'ما الخطوة الأولى عند الإصابة بجرح صغير؟',o:['غسله بالماء والصابون','تركه مكشوفًا','لمسه باليد'],a:0},
+ build(api){root.clear();const body=new THREE.Group();const m=mat(0x74c0fc,{transmission:.5,transparent:true,opacity:.85});
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(.5,24,16),m);hd.position.y=1.5;body.add(hd);const tr=new THREE.Mesh(new THREE.CapsuleGeometry(.55,1.2,8,16),m);tr.position.y=.2;body.add(tr);root.add(body);
+  const sh=new THREE.Mesh(new THREE.SphereGeometry(2.4,48,32),new THREE.MeshPhysicalMaterial({color:0x63e6be,transparent:true,opacity:0,transmission:.6,roughness:.1}));root.add(sh);
+  const g=[];for(let i=0;i<14;i++){const v=i%2?virus(0xd6336c,.28):bacterium(0x82c91e);v.scale.setScalar(i%2?1:.35);v.userData.a=Math.random()*7;v.userData.r=4+Math.random()*1.5;v.userData.s=.4+Math.random()*.5;root.add(v);g.push(v)}
+  let lvl=0;const H=['🧼 غسل اليدين','💉 التطعيم','🥗 الغذاء والنوم'];const on=new Set();
+  api.chipSet(H,i=>{on.has(i)?on.delete(i):on.add(i);lvl=on.size;SFX.coin();api.setText(lvl?`الدرع مفعّل بـ ${[...on].map(k=>H[k]).join(' + ')} ✔ مسببات المرض ترتدّ!`:'اختاري عادة صحية لتفعيل الدرع.')},-1);
+  setUpdater((dt,t)=>{sh.material.opacity+=((lvl?.15+lvl*.08:0)-sh.material.opacity)*dt*3;body.rotation.y+=dt*.3;
+   g.forEach(v=>{v.userData.a+=dt*v.userData.s;const R=lvl?Math.max(2.9,v.userData.r):v.userData.r*(.6+.4*Math.sin(t*.8+v.userData.a));v.position.set(Math.cos(v.userData.a)*R,Math.sin(v.userData.a*1.3)*1.6,Math.sin(v.userData.a)*R*.6);v.rotation.y+=dt})})}}
+];
+arUI(SCENES);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

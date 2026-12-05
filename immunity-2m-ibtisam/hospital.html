@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مستشفى المسببات 🏥 – لعبة تحدٍّ</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.start{text-align:center}.start h1{font-size:30px;color:var(--old);margin:6px 0}
+.modes,.lvls{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px auto;max-width:560px}
+.lvls{grid-template-columns:repeat(3,1fr)}
+.modes button,.lvls button{border:3px solid #E6DDC0;border-radius:20px;background:#fff;padding:12px 6px;font-weight:900;font-size:16px;color:var(--old);line-height:1.6;transition:.15s}
+.modes button.on,.lvls button.on{border-color:var(--gd);background:#FFF5D6;transform:scale(1.04)}
+.modes span,.lvls span{display:block;font-size:34px}
+.name{font:inherit;font-size:16px;padding:9px;border-radius:14px;border:2px solid #E6DDC0;width:100%;max-width:240px;text-align:center;margin:4px}
+.hint{font-size:13.5px;color:#6b6f50;margin-top:6px;line-height:1.8}
+.hud{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.hud .b{background:#fff;border:2px solid #E6DDC0;border-radius:16px;padding:5px 11px;font-weight:900;font-size:15px}
+.hud .combo{background:linear-gradient(90deg,#ff9a3c,#ff4f6d);color:#fff;border:none;transform:scale(1);transition:.2s}
+.hud .combo.big{transform:scale(1.25)}
+.pw{border:2px solid #E6DDC0;background:#fff;border-radius:14px;padding:5px 10px;font-weight:900;font-size:14px}
+.pw:disabled{opacity:.35}
+.teams{display:flex;gap:8px;margin-bottom:8px}
+.team{flex:1;border-radius:16px;padding:6px 10px;font-weight:900;color:#fff;text-align:center;opacity:.55;transition:.25s;font-size:15px}
+.team.on{opacity:1;transform:scale(1.03);box-shadow:0 0 0 4px #fff,0 0 18px currentColor}
+.team b{font-size:22px;display:block}
+.tA{background:linear-gradient(135deg,#7b4fd6,#b06ae8);color:#b06ae8}.tA *{color:#fff}
+.tB{background:linear-gradient(135deg,#1f8a70,#3cc49a);color:#3cc49a}.tB *{color:#fff}
+/* السماء */
+.sky{position:relative;height:230px;border-radius:22px;overflow:hidden;border:3px solid var(--gd);
+ background:radial-gradient(ellipse at 50% 120%,#ffb36b 0,#ff7a8a 22%,#6a5acd 55%,#1d1f4f 100%)}
+.sky .st{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2s infinite alternate}
+@keyframes tw{to{opacity:.2}}
+.sky .ground{position:absolute;bottom:0;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,#ffd76a 0 14px,#ffb347 14px 28px);opacity:.9}
+.cap{position:absolute;left:50%;top:-150px;transform:translateX(-50%);width:min(88%,430px);text-align:center;z-index:3}
+.cap .chute{font-size:34px;line-height:1;filter:drop-shadow(0 3px 3px #0005)}
+.cap .box{background:#fff;border-radius:20px;padding:10px 14px;box-shadow:0 8px 0 #0002,0 0 0 4px #ffe58a;font-weight:900;color:var(--old)}
+.cap .tile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:100px;border-radius:16px;color:#fff;background:linear-gradient(145deg,#5f7fd6,#3a4fa0);box-shadow:inset 0 -6px 0 #0003;vertical-align:middle}
+.cap .tile small{font-size:13px;opacity:.9}.cap .tile b{font-size:40px;line-height:1;font-family:Arial,sans-serif}.cap .tile i{font-style:normal;font-size:14px}
+.cap .el-stk{width:84px;height:84px;object-fit:contain;vertical-align:middle;margin-inline-start:8px}
+.cap .txt{font-size:18px;line-height:1.7}
+.cap .ask{font-size:14px;color:#8a6d1d;margin-top:4px}
+.cap .clues div{font-size:16.5px;line-height:1.7;padding:3px 8px;border-radius:10px;margin:3px 0;background:#FFF5D6;animation:pin .4s}
+.cap .clues div.h{visibility:hidden}
+@keyframes pin{from{transform:scale(.6);opacity:0}}
+.cap.shake{animation:shk .45s}
+@keyframes shk{20%,60%{margin-left:-14px}40%,80%{margin-left:14px}}
+.tag{display:inline-block;background:#1d1f4f;color:#ffe58a;border-radius:10px;padding:1px 10px;font-size:13px;margin-bottom:4px}
+/* المدينة */
+.city{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px;direction:ltr}
+.house{position:relative;border:none;background:none;padding:0;cursor:pointer;transition:transform .15s,opacity .2s;font:inherit}
+.house:active{transform:scale(.95)}
+.house .roof{height:34px;clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--c);filter:brightness(.8)}
+.house .body{background:var(--c);border-radius:0 0 12px 12px;padding:4px 2px 6px;color:#fff;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:inset 0 -6px 0 #0002}
+.house .g{font-size:21px;font-weight:900;font-family:Arial,sans-serif;background:#fff3;border-radius:8px;padding:0 7px}
+.house .body,.house .body *{color:#fff!important}
+.house .n{text-shadow:0 1px 2px #0005;font-size:13px;font-weight:900;line-height:1.35;direction:rtl;text-align:center}
+.house .win{display:flex;gap:3px}
+.house .win i{width:13px;height:13px;border-radius:3px;background:#0003;border:1.5px solid #fff8}
+.house .win i.on{background:#ffe58a;box-shadow:0 0 8px #ffe58a}
+.house.ok .body,.house.ok .roof{animation:glow .8s}
+@keyframes glow{50%{filter:brightness(1.5);transform:translateY(-8px)}}
+.house.right{animation:flash .5s 3}
+@keyframes flash{50%{filter:drop-shadow(0 0 12px #fff) brightness(1.4)}}
+.house.dim{opacity:.18;pointer-events:none}
+.house.full .roof::after{content:''}
+.house .crown{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:20px;display:none}
+.house.full .crown{display:block;animation:pin .5s}
+@media(max-width:640px){.city{grid-template-columns:repeat(3,1fr)}.house .body{min-height:92px}.sky{height:250px}}
+@media (orientation:landscape) and (max-height:520px){.sky{height:190px}.house .body{min-height:80px}.house .roof{height:22px}}
+.fly{position:fixed;z-index:50;font-size:30px;font-weight:900;color:#fff;background:#3a4fa0;border-radius:12px;padding:4px 10px;transition:all .55s cubic-bezier(.5,-.4,.6,1.2);pointer-events:none;font-family:Arial,sans-serif}
+.fact{position:fixed;inset:0;z-index:60;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px}
+.fact .in{background:#fff;border-radius:24px;max-width:460px;padding:18px;text-align:center;border:4px solid var(--gd);animation:pin .4s}
+.fact h2{margin:4px 0;color:var(--old)}.fact p{font-size:17px;line-height:1.8}
+.cert h1{font-size:28px;color:var(--old)}.badge{font-size:80px;animation:bounce 1.4s infinite}
+.coll{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;direction:ltr}
+.coll span{border-radius:10px;padding:4px 9px;color:#fff;font-weight:900;font-size:14px}
+</style>
+</head>
+<body data-decor="im_virus_r,im_bacteria_g,im_petri,im_cells">
+<div class="bgimg" style="background-image:url(assets/img/im_f3.webp)"></div>
+<script>header('لعبة «مستشفى المسببات» 🏥','صنّفي الأمراض الهابطة وأوصليها إلى قسم مسببها • المناعة والمرض')</script>
+<div class="wrap">
+
+<div id="scrStart" class="card start">
+ <div class="lv-head"><img src="assets/stk2/im_bacteria_g.webp" alt=""><img src="assets/stk2/im_virus_r.webp" alt=""><img src="assets/stk2/im_cells.webp" alt=""><img src="assets/stk2/im_petri.webp" alt=""><img src="assets/stk2/im_heart.webp" alt=""></div>
+ <h1>مستشفى المسببات 🏥</h1>
+ <p style="font-size:17px;line-height:1.8">أمراضٌ تهبط بالمظلّات 🪂 على المستشفى!<br>اضغطي على <b>قسم المسبب الصحيح</b> قبل أن تلمس الأرض… واجمعي سلسلة الإجابات 🔥 لتضاعفي نقاطك!</p>
+ <div class="modes" id="modes">
+  <button data-m="solo" class="on"><span>🧑‍🔬</span>تحدٍّ فردي<br><small>3 قلوب ❤ • سرعة متزايدة</small></button>
+  <button data-m="team"><span>👭</span>تحدّي الفريقين<br><small>على السبورة • بالتناوب</small></button>
+ </div>
+ <div id="nmSolo"><input id="nm" class="name" placeholder="اكتبي اسمك ✎"></div>
+ <div id="nmTeam" style="display:none"><input id="tA" class="name" value="فريق المجرّات 💜"><input id="tB" class="name" value="فريق النجوم 💚"></div>
+ <div class="lvls" id="lvls">
+  <button data-l="1" class="on"><span>🌱</span>مبتدئة<br><small>أسماء الأمراض</small></button>
+  <button data-l="2"><span>⚡</span>متمكّنة<br><small>+ بطاقات الخصائص</small></button>
+  <button data-l="3"><span>👑</span>عبقرية<br><small>+ المرض الغامض</small></button>
+ </div>
+ <button class="btn g" style="font-size:19px;padding:14px 34px" onclick="startGame()">انطلقي ▶</button>
+ <p class="hint">🔥 كل 3 إجابات متتالية تضاعف النقاط حتى ×3 • 🔍 تلميح يُخفي قسمين خاطئين • ❄ تجميد يوقف الهبوط 5 ثوانٍ<br>👑 المرض الغامض: كلما أجبتِ من تلميحات أقل، زادت النقاط • اكتمال 3 أمراض في قسم = تاج القسم!</p>
+</div>
+
+<div id="scrGame" class="card" style="display:none">
+ <div class="teams" id="teams" style="display:none"><div class="team tA" id="tAb"><span id="tAn"></span><b id="tAs">0</b></div><div class="team tB" id="tBb"><span id="tBn"></span><b id="tBs">0</b></div></div>
+ <div class="hud">
+  <span class="b">الجولة <span id="rd">1</span>/<span id="rdN">15</span></span>
+  <span class="b" id="scB">⭐ <span id="sc">0</span></span>
+  <span class="b" id="hp">❤❤❤</span>
+  <span class="b combo" id="cb">🔥 ×1</span>
+  <span><button class="pw" id="pwH" onclick="powHint()">🔍 تلميح</button> <button class="pw" id="pwF" onclick="powFreeze()">❄ تجميد</button></span>
+ </div>
+ <div class="sky" id="sky"><div class="ground"></div><div class="cap" id="cap"></div></div>
+ <div class="city" id="city"></div>
+</div>
+
+<div id="scrEnd" class="card start" style="display:none">
+ <div class="cert"><div class="lv-head"><img src="assets/stk2/girl_trophy.webp" alt=""><img src="assets/stk2/trophy.webp" alt=""><img src="assets/stk2/stars.webp" alt=""></div>
+ <div class="badge" id="bdg">🏆</div><h1 id="endT"></h1><p id="endP" style="font-size:17px;line-height:1.9"></p><div class="coll" id="coll"></div></div>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" onclick="location.reload()">↻ العبي مرة أخرى</button><a class="btn w" href="index.html" style="text-decoration:none">⌂ الحزمة</a></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+// ===== العائلات (ترتيب الجدول الدوري من اليسار) =====
+const FAM={
+ b:{n:'قسم البكتيريا',c:'#4f8a3c',ic:'🦠',f:'البكتيريا تقلل نمو خلايا الجسم ووظائفه، وبعضها ينتج مواد سامة؛ وتعالج بعض أمراضها بالمضادات الحيوية.'},
+ v:{n:'قسم الفيروسات',c:'#d6417e',ic:'🦠',f:'الفيروسات تهاجم الخلايا المضيفة وتتضاعف داخلها ثم تحطمها لتهاجم خلايا أخرى.'},
+ p:{n:'قسم الأوليات',c:'#8e44ad',ic:'🦠',f:'الأوليات الضارة—ومنها المسببة للملاريا—تدمّر الأنسجة وخلايا الدم.'},
+ f:{n:'قسم الفطريات',c:'#c9a227',ic:'🍄',f:'الفطريات تسبب مرض القدم الرياضي، وتؤخر التئام الجروح.'},
+ n:{n:'قسم الأمراض غير المعدية',c:'#2f6fd6',ic:'❤',f:'لا تنتقل من شخص إلى آخر، مثل السكري والسرطان وأمراض القلب والحساسية.'}};
+const GR=['b','v','p','f','n'];
+const EL=[['🦠','التيتانوس','','b'],['🦠','السل','','b'],['🦠','التيفوئيد','','b'],['🦠','التهاب الحلق','','b'],['🦠','التهاب الرئة البكتيري','','b'],['🦠','الطاعون','','b'],
+ ['🦠','الرشح','','v'],['🦠','الإنفلونزا','','v'],['🦠','الإيدز','','v'],['🦠','النكاف','','v'],['🦠','شلل الأطفال','','v'],['🦠','الجدري','','v'],
+ ['🦠','الملاريا','','p'],['🦠','مرض النوم','','p'],['🍄','القدم الرياضي','','f'],['🍄','القوباء الحلقية','','f'],
+ ['❤','السكري','','n'],['❤','السرطان','','n'],['❤','أمراض القلب','','n'],['❤','الحساسية','','n']];
+const CLUE=[['تُعالج بعض أمراضها بالمضادات الحيوية',''+'b'],['تنتج بعض أنواعها مواد سامة تقتل الخلايا','b'],['منها مسبب التيتانوس الموجود في التربة','b'],
+ ['تتضاعف داخل الخلية المضيفة ثم تحطمها','v'],['لا تعالجها المضادات الحيوية، ومنها مسبب الرشح','v'],['منها HIV الذي يهاجم الخلايا التائية','v'],
+ ['منها مسبب الملاريا الذي يدمر خلايا الدم','p'],['تسبب مرض النوم','p'],['تؤخر التئام الجروح','f'],['تسبب مرض القدم الرياضي','f'],
+ ['لا تنتقل من شخص إلى آخر','n'],['منها مرض ينتج عن خلل في مستويات الإنسولين','n'],['منها تفاعل شديد لجهاز المناعة ضد مواد غريبة','n']];
+const MYST=[['الملاريا',['أدمّر الأنسجة وخلايا الدم','يسببني مخلوق من الأوليات','أشهر الأمراض المرتبطة بالبعوض']],
+ ['الإنفلونزا',['أصيب الجهاز التنفسي','لا تعالجني المضادات الحيوية','يقلّ خطري بالراحة والتغذية الجيدة']],
+ ['السل',['أصيب الرئتين','تسببني البكتيريا','تُعالجني المضادات الحيوية']],
+ ['السكري',['لا أنتقل بالعدوى','من أعراضي العطش والتبول المتكرر','أنتج عن خلل في الإنسولين']],
+ ['الإيدز',['أهاجم جهاز المناعة نفسه','قد لا تظهر أعراضي عدة سنوات','يسببني فيروس HIV']],
+ ['القدم الرياضي',['أصيب الجلد بين أصابع القدم','أكثر في الأماكن الرطبة','تسببني الفطريات']],
+ ['الحساسية',['من مثيراتي حبوب اللقاح والغبار','يفرز الجسم معي الهستامين','لست مرضًا معديًا']]];
+const ELM=Object.fromEntries(EL.map(e=>[e[1],e]));
+
+let MODE='solo',LV=1,N=15,round=0,lives=3,streak=0,locked=true,cur=null,fallT=0,t0=0,raf=0,frozen=0,elapsed=0,clueStep=0;
+let team=0,TS=[0,0],ST=[0,0],score=0,PW={h:[1,1],f:[1,1]},fill={},usedE=[],usedC=[],usedM=[],ok=0;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function pick(arr,used){if(used.length>=arr.length)used.length=0;let i;do{i=Math.random()*arr.length|0}while(used.includes(i));used.push(i);return arr[i]}
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#modes button').forEach(x=>x.classList.remove('on'));b.classList.add('on');MODE=b.dataset.m;$('nmSolo').style.display=MODE=='solo'?'':'none';$('nmTeam').style.display=MODE=='team'?'':'none';SFX.click()});
+document.querySelectorAll('#lvls button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lvls button').forEach(x=>x.classList.remove('on'));b.classList.add('on');LV=+b.dataset.l;SFX.click()});
+
+// نجوم السماء
+(()=>{const s=$('sky');for(let i=0;i<40;i++){const d=document.createElement('i');d.className='st';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*70+'%';d.style.animationDelay=Math.random()*2+'s';s.appendChild(d)}})();
+
+function buildCity(){const c=$('city');c.innerHTML='';GR.forEach(g=>{fill[g]=0;const h=document.createElement('button');h.className='house';h.id='h'+g;h.style.setProperty('--c',FAM[g].c);
+ h.innerHTML=`<span class="crown">👑</span><div class="roof"></div><div class="body"><span class="g">${FAM[g].ic}</span><span class="n">${FAM[g].n}</span><span class="win"><i></i><i></i><i></i></span></div>`;h.onclick=()=>answer(g,h);c.appendChild(h)})}
+
+function startGame(){ac();SFX.win();$('scrStart').style.display='none';$('scrGame').style.display='block';
+ N=MODE=='team'?16:15;$('rdN').textContent=N;
+ if(MODE=='team'){$('teams').style.display='flex';$('hp').style.display='none';$('scB').style.display='none';$('tAn').textContent=$('tA').value;$('tBn').textContent=$('tB').value}
+ buildCity();say('الأمراض تهبط! أوصليها لأقسامها 🪂');setTimeout(next,900)}
+
+function kindFor(r){const L=LV==1?['e']:LV==2?['e','c','e','c']:['e','c','m','c','m'];return L[r%L.length]}
+function speed(){let s=MODE=='team'?16:Math.max(7,15-round*.5);if(LV==3)s+=2;return s}
+function next(){if(round>=N||(MODE=='solo'&&lives<=0))return end();round++;$('rd').textContent=round;locked=false;clueStep=0;
+ document.querySelectorAll('.house').forEach(h=>h.classList.remove('dim','right','ok'));
+ if(MODE=='team'){team=(round-1)%2;$('tAb').classList.toggle('on',team==0);$('tBb').classList.toggle('on',team==1);say('دور '+(team?$('tB').value:$('tA').value))}
+ updPw();updCombo();
+ const k=kindFor(round-1);const cap=$('cap');let html='';
+ if(k=='e'){const e=pick(EL,usedE);cur={g:e[3],k,e};html=`<div class="tag">🪂 مريضة تحتاج قسمها</div><div class="txt" style="font-size:26px">${e[0]} ${e[1]}</div><div class="ask">إلى أي قسم تذهب؟ (ما مسبب المرض؟)</div>`}
+ else if(k=='c'){const c=pick(CLUE,usedC);cur={g:c[1],k};html=`<div class="tag">📜 بطاقة صفة</div><div class="txt">«${c[0]}»</div><div class="ask">أيّ قسم هذا؟</div>`}
+ else{const m=pick(MYST,usedM);const e=ELM[m[0]];cur={g:e[3],k,e,cl:m[1]};html=`<div class="tag">👑 المرض الغامض ❓</div><div class="clues">${m[1].map((t,i)=>`<div class="${i?'h':''}">${i+1}) ${t}</div>`).join('')}</div><div class="ask">التلميح الأول = 30 نقطة • الثاني = 20 • الثالث = 10</div>`}
+ cap.innerHTML=`<div class="chute">🪂</div><div class="box">${html}</div>`;cap.classList.remove('shake');
+ fallT=speed()*1000;elapsed=0;t0=performance.now();frozen=0;SFX.pop();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+
+let lastTick=0;
+function tick(now){if(locked)return;const dt=now-t0;t0=now;if(frozen>0){frozen-=dt}else elapsed+=dt;
+ const p=Math.min(1,elapsed/fallT),sky=$('sky'),cap=$('cap');const H=sky.clientHeight-cap.offsetHeight-16;cap.style.top=(-cap.offsetHeight*.15+p*(H+cap.offsetHeight*.15))+'px';
+ if(cur.k=='m'){const st=p<1/3?0:p<2/3?1:2;if(st>clueStep){clueStep=st;const d=cap.querySelectorAll('.clues div')[st];if(d){d.classList.remove('h');SFX.coin()}}}
+ if(p>.75&&Math.floor(now/500)!==lastTick){lastTick=Math.floor(now/500);SFX.tick()}
+ if(p>=1){return miss(null)}raf=requestAnimationFrame(tick)}
+
+function pts(){let b=cur.k=='m'?[30,20,10][clueStep]:cur.k=='c'?15:10;const speedB=Math.round(5*(1-elapsed/fallT));const st=MODE=='team'?ST[team]:streak;const mul=Math.min(3,1+Math.floor(st/3));return {v:(b+Math.max(0,speedB))*mul,mul}}
+function answer(g,h){if(locked)return;ac();
+ if(g===cur.g){locked=true;cancelAnimationFrame(raf);const st=MODE=='team'?++ST[team]:++streak;const P=pts();
+  if(MODE=='team'){TS[team]+=P.v;$(team?'tBs':'tAs').textContent=TS[team]}else{score+=P.v;$('sc').textContent=score}ok++;
+  flyTo(h,cur.e?cur.e[0]:'✓');SFX.ok();setTimeout(()=>SFX.coin(),250);LIVE.pose&&LIVE.pose('girl_cheer',1400);
+  h.classList.add('ok');fill[g]=Math.min(3,fill[g]+1);h.querySelectorAll('.win i').forEach((w,i)=>w.classList.toggle('on',i<fill[g]));
+  updCombo(true);
+  let msg=`✓ أحسنتِ! +${P.v}${P.mul>1?' (🔥×'+P.mul+')':''}`;if(cur.e)msg+=` • ${cur.e[1]} ← ${FAM[g].n}`;toast(msg,1700);
+  if(fill[g]==3&&!h.classList.contains('full')){h.classList.add('full');setTimeout(()=>showFact(g),700)}else setTimeout(next,1500)}
+ else{h.style.animation='shk .4s';setTimeout(()=>h.style.animation='',400);miss(h)}}
+function miss(h){locked=true;cancelAnimationFrame(raf);SFX.no();$('cap').classList.add('shake');
+ if(MODE=='team')ST[team]=0;else{streak=0;lives--;$('hp').textContent='❤'.repeat(Math.max(0,lives))+'🤍'.repeat(3-Math.max(0,lives))}
+ updCombo();const r=$('h'+cur.g);r.classList.add('right');
+ toast(`${h?'✗ ليس هذا القسم':'⏰ لمس الأرض!'} • الصحيح: ${cur.e?cur.e[1]+' ← ':''}${FAM[cur.g].n} `,2600);
+ LIVE.pose&&LIVE.pose('girl_think',1800);setTimeout(next,2700)}
+function flyTo(h,txt){const c=$('cap').getBoundingClientRect(),r=h.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.textContent=txt;f.style.left=(c.left+c.width/2-25)+'px';f.style.top=(c.top+40)+'px';document.body.appendChild(f);
+ requestAnimationFrame(()=>{f.style.left=(r.left+r.width/2-20)+'px';f.style.top=(r.top+30)+'px';f.style.transform='scale(.5)';f.style.opacity='.2'});setTimeout(()=>f.remove(),650);$('cap').style.top='-400px'}
+function showFact(g){SFX.win();confetti(90);LIVE.rain&&LIVE.rain(['stars'],10);const d=document.createElement('div');d.className='fact';
+ d.innerHTML=`<div class="in"><div style="font-size:54px">👑</div><h2 style="color:${FAM[g].c}">اكتمل ${FAM[g].n}!</h2><p>${FAM[g].f}</p><button class="btn g">تابعي ▶</button></div>`;
+ d.querySelector('button').onclick=()=>{d.remove();SFX.click();next()};document.body.appendChild(d)}
+function updCombo(bump){const st=MODE=='team'?ST[team]:streak;const m=Math.min(3,1+Math.floor(st/3));const c=$('cb');c.textContent=`🔥 ×${m}`;c.title=st;if(bump){c.classList.add('big');setTimeout(()=>c.classList.remove('big'),250)}}
+function updPw(){const i=MODE=='team'?team:0;$('pwH').disabled=!PW.h[i];$('pwF').disabled=!PW.f[i]}
+function powHint(){const i=MODE=='team'?team:0;if(locked||!PW.h[i])return;PW.h[i]=0;updPw();SFX.zap();const w=shuffle(GR.filter(g=>g!==cur.g)).slice(0,2);w.forEach(g=>$('h'+g).classList.add('dim'))}
+function powFreeze(){const i=MODE=='team'?team:0;if(locked||!PW.f[i])return;PW.f[i]=0;updPw();SFX.hum();frozen=5000;toast('❄ تجمّد الهبوط 5 ثوانٍ!',1500)}
+
+function end(){locked=true;cancelAnimationFrame(raf);$('scrGame').style.display='none';$('scrEnd').style.display='block';SFX.win();confetti(200);
+ const full=GR.filter(g=>fill[g]>=3);$('coll').innerHTML=GR.map(g=>`<span style="background:${FAM[g].c};opacity:${fill[g]>=3?1:.3}">${fill[g]>=3?'👑 ':''}${FAM[g].n}</span>`).join('');
+ if(MODE=='team'){const w=TS[0]==TS[1]?-1:TS[0]>TS[1]?0:1;const nA=$('tA').value,nB=$('tB').value;
+  $('endT').textContent=w<0?'تعادل رائع! 🤝 كلا الفريقين بطل':'🏆 الفائز: '+(w?nB:nA);
+  $('endP').innerHTML=`${nA}: <b>${TS[0]}</b> نقطة &nbsp;•&nbsp; ${nB}: <b>${TS[1]}</b> نقطة<br>الأقسام المتوَّجة: ${full.length} من 5`}
+ else{const nm=$('nm').value.trim()||'عالمتنا الصغيرة';const s=ok>=13?3:ok>=9?2:1;$('bdg').textContent=['','🥉','🥈','🥇'][s];
+  $('endT').textContent='شهادة «طبيبة المسببات الماهرة» '+'⭐'.repeat(s);
+  $('endP').innerHTML=`يشهد مستشفى المسببات أن <b>${nm}</b><br>صنّفت <b>${ok}</b> مرضًا من ${round} وجمعت <b>${score}</b> نقطة<br>الأقسام المتوَّجة: ${full.length} من 5`}}
+</script>
+</body>
+</html>
