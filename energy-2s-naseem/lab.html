@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المختبر الافتراضي ⚡ الأشكال المتعددة للطاقة</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.tabs button{border:3px solid #CFDDF7;background:#fff;border-radius:16px;padding:9px 14px;font-weight:900;font-size:15px;color:var(--old)}
+.tabs button.on{border-color:var(--gd);background:#FFF5D6}
+.pane{display:none}.pane.on{display:block}
+.bench{background:linear-gradient(180deg,#dbe9ff,#f4f8ff 70%,#e9dcc2 70.5%,#d9c6a0);border-radius:20px;border:3px solid var(--gd);overflow:hidden;position:relative}
+canvas{display:block;touch-action:none;width:100%}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.ctl label{background:#fff;border:2px solid #CFDDF7;border-radius:14px;padding:8px 10px;font-weight:800;font-size:14.5px;color:var(--old)}
+.ctl input[type=range]{width:100%;accent-color:#2F6FD6}
+.ctl select{width:100%;font-family:inherit;font-size:14.5px;padding:5px;border-radius:10px;border:2px solid #CFDDF7;margin-top:4px}
+.ctl b,.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;color:#2F6FD6}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.read div{background:#1F2A5C;color:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:900;border:2px solid var(--gd)}
+.read div span{display:block;font-size:12px;opacity:.85;font-weight:400}
+.read div b{direction:ltr;unicode-bidi:isolate;font-size:19px;color:#FFD43B;font-family:Tahoma,Arial}
+table.data{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;background:#fff}
+table.data th{background:#2F6FD6;color:#fff;padding:7px}table.data td{border:1px solid #CFDDF7;padding:6px;text-align:center;font-weight:700;direction:ltr}
+.tblwrap{overflow-x:auto}
+.obs{font-weight:900;font-size:16px;text-align:center;margin-top:8px;color:var(--old);min-height:26px;line-height:1.7}
+.tool{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.tool button{border:3px solid #CFDDF7;background:#fff;border-radius:14px;padding:8px 14px;font-weight:900;font-size:14.5px;color:var(--old)}
+.tool button.g{background:#2F6FD6;color:#fff;border-color:var(--gd)}
+.task{background:#FFF8E1;border:2px dashed var(--gd);border-radius:14px;padding:8px 12px;margin-top:8px;font-size:14.5px;line-height:1.8}
+</style>
+</head>
+<body data-decor="gauge,car,basketball,spring">
+<div class="bgimg" style="background-image:url(assets/img/bg_blue.webp)"></div>
+<script>header('المختبر الافتراضي ⚡ الأشكال المتعددة للطاقة','الطاقة الحركية • الكرة المقذوفة والأعمدة البيانية • مستوى الإسناد • القاذف النابضي')</script>
+<div class="wrap">
+<div class="card"><div class="tabs" id="tabs"><button data-p="0" class="on">① الطاقة الحركية</button><button data-p="1">② الكرة المقذوفة</button><button data-p="2">③ مستوى الإسناد</button><button data-p="3">④ القاذف النابضي</button></div>
+
+<div class="pane on" id="p0">
+<div class="bench"><canvas id="c0"></canvas></div>
+<div class="ctl"><label>الكتلة m = <b id="m0v"></b><input type="range" id="m0" min="0.5" max="20" step="0.5" value="1"></label>
+<label>السرعة v = <b id="v0v"></b><input type="range" id="v0" min="0" max="30" step="1" value="2"></label></div>
+<div class="read"><div><span>الطاقة الحركية KE = ½ m v²</span><b id="ke0"></b></div><div><span>مقارنة بالحالة الأولى</span><b id="r0"></b></div></div>
+<div class="tool"><button class="g" onclick="rec0()">➕ سجّلي القراءة</button><button onclick="base0()">📌 اجعليها الحالة الأولى</button><button onclick="clr0()">🔄 مسح الجدول</button></div>
+<div class="tblwrap"><table class="data"><thead><tr><th>#</th><th>m (kg)</th><th>v (m/s)</th><th>KE (J)</th></tr></thead><tbody id="t0"></tbody></table></div>
+<div class="task">🎯 <b>مهمتك:</b> ثبّتي الكتلة، وسجّلي KE عند v = 2 ثم 4 ثم 6 m/s. ماذا يحدث للطاقة عندما تتضاعف السرعة؟ ثم ثبّتي السرعة وضاعفي الكتلة… ماذا تلاحظين؟</div>
+</div>
+
+<div class="pane" id="p1">
+<div class="bench"><canvas id="c1"></canvas></div>
+<div class="ctl"><label>سرعة القذف v₀ = <b id="u1v"></b><input type="range" id="u1" min="2" max="14" step="1" value="8"></label>
+<label>كتلة الكرة m = <b id="m1v"></b><input type="range" id="m1" min="0.2" max="2" step="0.1" value="0.6"></label>
+<label>مستوى الإسناد<select id="ref1"><option value="hand">يد اللاعبة</option><option value="ground">سطح الأرض (1.5 m تحت اليد)</option><option value="top">أقصى ارتفاع للكرة</option></select></label></div>
+<div class="read"><div><span>الارتفاع h</span><b id="h1"></b></div><div><span>KE</span><b id="k1"></b></div><div><span>PE</span><b id="p1v"></b></div><div><span>المجموع E</span><b id="e1"></b></div></div>
+<div class="tool"><button class="g" onclick="throw1()">🏀 اقذفي الكرة</button><button onclick="pause1()">⏸ إيقاف / متابعة</button></div>
+<div class="obs" id="o1"></div>
+<div class="task">🎯 <b>مهمتك:</b> أوقفي الكرة عند القمة: كم KE؟ ثم غيّري مستوى الإسناد إلى «أقصى ارتفاع»… ماذا حدث لقيمة PE والمجموع؟ وهل بقي المجموع ثابتًا في أثناء الحركة؟</div>
+</div>
+
+<div class="pane" id="p2">
+<div class="bench"><canvas id="c2"></canvas></div>
+<div class="ctl"><label>الجسم<select id="obj2"><option value="7.30">كرة بولنج 7.30 kg</option><option value="2.2">كتاب 2.2 kg</option><option value="10.0">صندوق 10.0 kg</option></select></label>
+<label>من<select id="from2"></select></label><label>إلى<select id="to2"></select></label><label>مستوى الإسناد<select id="ref2"></select></label></div>
+<div class="read"><div><span>PE في البداية</span><b id="pa2"></b></div><div><span>PE في النهاية</span><b id="pb2"></b></div><div><span>التغير ΔPE</span><b id="d2"></b></div><div><span>شغل الجاذبية Wg</span><b id="w2"></b></div></div>
+<div class="obs" id="o2"></div>
+<div class="task">🎯 <b>مهمتك (مثال 1 ص 137):</b> اختاري كرة البولنج من «سلة الكرات» إلى «الكتف»، وغيّري مستوى الإسناد بين الأرض والسلة. هل تغيّرت قيم PE؟ وهل تغيّر ΔPE؟</div>
+</div>
+
+<div class="pane" id="p3">
+<div class="bench"><canvas id="c3"></canvas></div>
+<div class="ctl"><label>عدد ضغطات النابض n = <b id="n3v"></b><input type="range" id="n3" min="1" max="5" step="1" value="2"></label>
+<label>كتلة الكرة m = <b id="m3v"></b><input type="range" id="m3" min="0.05" max="0.25" step="0.05" value="0.1"></label></div>
+<div class="read"><div><span>الطاقة المرونية المختزنة</span><b id="s3"></b></div><div><span>أقصى ارتفاع h = E / mg</span><b id="h3"></b></div><div><span>المرحلة</span><b id="st3" style="font-family:Almarai;font-size:15px"></b></div></div>
+<div class="tool"><button class="g" onclick="fire3()">🚀 أطلقي الكرة</button></div>
+<div class="tblwrap"><table class="data"><thead><tr><th>n</th><th>m (kg)</th><th>E (J)</th><th>h (m)</th></tr></thead><tbody id="t3"></tbody></table></div>
+<div class="task">🎯 <b>مهمتك:</b> ضاعفي ضغط النابض: كم مرة زادت الطاقة المختزنة؟ وكم مرة زاد الارتفاع؟ ثم ضاعفي الكتلة بالضغط نفسه… ماذا يحدث للارتفاع؟ (الطاقة المرونية في هذا القاذف = 0.20 n² J)</div>
+</div>
+</div></div>
+<script>girl();footer()</script>
+<script>
+const G=9.80;const IM=n=>{const i=new Image();i.src='assets/stk2/'+n+'.webp';return i};const CAR=IM('car'),BALL=IM('basketball'),BOWL=IM('basketball'),SPR=IM('spring'),BK=IM('books'),BOX=IM('checklist');
+const fmt=(x,d=1)=>{if(Math.abs(x)>=1e4)return x.toExponential(2).replace('e+','×10^');return (+x.toFixed(d)).toString()};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));document.getElementById('p'+b.dataset.p).classList.add('on');SFX.click();resize()});
+function bars(x,cx,X,Y,H,list,maxv){const w=28,g=10;const zero=Y-H*(list.some(l=>l[1]<0)?.45:0);x.strokeStyle='#1F2A5C';x.lineWidth=2;x.beginPath();x.moveTo(X-6,zero);x.lineTo(X+list.length*(w+g),zero);x.stroke();
+ list.forEach(([lab,v,col],i)=>{const h=Math.max(-H*.45,Math.min(H*(list.some(l=>l[1]<0)?.55:1),v/maxv*H*(list.some(l=>l[1]<0)?.55:1)));const xx=X+i*(w+g);x.fillStyle=col;x.fillRect(xx,zero-Math.max(h,0),w,Math.abs(h));x.strokeRect(xx,zero-Math.max(h,0),w,Math.abs(h));x.fillStyle='#1F2A5C';x.font='900 13px Almarai';x.textAlign='center';x.fillText(lab,xx+w/2,Y+16);})}
+let C=[];function resize(){C=[0,1,2,3].map(i=>{const cv=document.getElementById('c'+i);return fitCanvas(cv,Math.min(340,Math.max(240,innerWidth*.42)))})}
+addEventListener('resize',resize);resize();
+/* ---------- 1: KE ---------- */
+let base=null,carx=0,rows0=0;const m0=document.getElementById('m0'),v0=document.getElementById('v0');
+function ke0(){return .5*m0.value*v0.value*v0.value}
+function upd0(){document.getElementById('m0v').textContent=m0.value+' kg';document.getElementById('v0v').textContent=v0.value+' m/s';document.getElementById('ke0').textContent=fmt(ke0())+' J';if(!base)base={ke:ke0()||1};document.getElementById('r0').textContent=base.ke?'× '+fmt(ke0()/base.ke,2):'—'}
+[m0,v0].forEach(e=>e.oninput=()=>{upd0();SFX.tick()});upd0();
+function rec0(){rows0++;document.getElementById('t0').insertAdjacentHTML('beforeend',`<tr><td>${rows0}</td><td>${m0.value}</td><td>${v0.value}</td><td>${fmt(ke0())}</td></tr>`);SFX.coin()}
+function base0(){base={ke:ke0()||1};upd0();toast('📌 أصبحت هذه الحالة الأولى للمقارنة')}
+function clr0(){document.getElementById('t0').innerHTML='';rows0=0}
+/* ---------- 2: thrown ball ---------- */
+let t1=0,run1=false,last=0;const u1=document.getElementById('u1'),m1=document.getElementById('m1'),ref1=document.getElementById('ref1');
+function st1(){const v=+u1.value,m=+m1.value,T=2*v/G;let t=Math.min(t1,T);const y=v*t-.5*G*t*t,vy=v-G*t,H=v*v/(2*G);let off=ref1.value==='hand'?0:ref1.value==='ground'?1.5:-H;const h=y+off;const KE=.5*m*vy*vy,PE=m*G*h;return {v,m,T,y,vy,H,h,KE,PE,E:KE+PE,off}}
+function throw1(){t1=0;run1=true;SFX.pop();document.getElementById('o1').textContent=''}
+function pause1(){run1=!run1}
+[u1,m1,ref1].forEach(e=>e.oninput=()=>{document.getElementById('u1v').textContent=u1.value+' m/s';document.getElementById('m1v').textContent=m1.value+' kg'});u1.oninput();
+/* ---------- 3: reference ---------- */
+const LV=[['الأرض',0],['سلة الكرات',0.610],['الطاولة',0.80],['الكتف',1.12],['رف الكتب',2.10]];
+['from2','to2','ref2'].forEach((id,k)=>{document.getElementById(id).innerHTML=LV.map((l,i)=>`<option value="${i}" ${[1,3,0][k]===i?'selected':''}>${l[0]} (${l[1]} m)</option>`).join('');document.getElementById(id).onchange=()=>{upd2();SFX.click()}});document.getElementById('obj2').onchange=()=>{upd2();SFX.click()};
+function upd2(){const m=+document.getElementById('obj2').value,a=LV[+document.getElementById('from2').value][1],b=LV[+document.getElementById('to2').value][1],r=LV[+document.getElementById('ref2').value][1];
+ const pa=m*G*(a-r),pb=m*G*(b-r),d=pb-pa;document.getElementById('pa2').textContent=fmt(pa)+' J';document.getElementById('pb2').textContent=fmt(pb)+' J';document.getElementById('d2').textContent=fmt(d)+' J';document.getElementById('w2').textContent=fmt(-d)+' J';
+ document.getElementById('o2').innerHTML=d>0?'رفعتِ الجسم: بذلتِ شغلًا موجبًا '+`<span class=ltr>${fmt(d)} J</span>`+' فزادت طاقة الوضع، وشغل الجاذبية سالب.':d<0?'أنزلتِ الجسم: نقصت طاقة الوضع، وشغل الجاذبية موجب.':'لا تغيّر في الارتفاع: ΔPE = 0'}
+upd2();
+/* ---------- 4: spring ---------- */
+let t3=-1;const n3=document.getElementById('n3'),m3=document.getElementById('m3');
+function E3(){return .2*n3.value*n3.value}function H3(){return E3()/(m3.value*G)}
+function upd3(){document.getElementById('n3v').textContent=n3.value;document.getElementById('m3v').textContent=(+m3.value).toFixed(2)+' kg';document.getElementById('s3').textContent=fmt(E3(),2)+' J';document.getElementById('h3').textContent=fmt(H3(),2)+' m'}
+[n3,m3].forEach(e=>e.oninput=()=>{upd3();t3=-1;SFX.tick()});upd3();
+function fire3(){t3=0;SFX.zap();document.getElementById('t3').insertAdjacentHTML('beforeend',`<tr><td>${n3.value}</td><td>${(+m3.value).toFixed(2)}</td><td>${fmt(E3(),2)}</td><td>${fmt(H3(),2)}</td></tr>`)}
+/* ---------- draw loop ---------- */
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+ // 0
+ {const {x,w,h}=C[0];x.clearRect(0,0,w,h);const road=h*.72;x.fillStyle='#4a5568';x.fillRect(0,road,w,h*.12);x.strokeStyle='#fff';x.setLineDash([24,18]);x.lineWidth=3;x.beginPath();x.moveTo(0,road+h*.06);x.lineTo(w,road+h*.06);x.stroke();x.setLineDash([]);
+  carx-=v0.value*dt*18;if(carx<-140)carx=w+20;const cw=Math.min(170,w*.25)*(.8+m0.value/50),ch=cw*CAR.height/(CAR.width||1);if(CAR.complete)x.drawImage(CAR,carx,road-ch+8,cw,ch);
+  const K=ke0(),B=base?base.ke:K;bars(x,null,w-120,h*.62,h*.5,[['الأولى',B,'#9fb6e6'],['الآن',K,'#2F6FD6']],Math.max(K,B,1)*1.15);x.fillStyle='#1F2A5C';x.font='900 15px Tahoma';x.textAlign='center';x.fillText('KE = '+fmt(K)+' J',w-90,h*.08)}
+ // 1
+ {const {x,w,h}=C[1];x.clearRect(0,0,w,h);const s=st1();if(run1){t1+=dt;if(t1>=s.T){t1=s.T;run1=false;SFX.ok();document.getElementById('o1').textContent='التقطت اللاعبة الكرة: عادت الطاقة كلها حركية، والمجموع بقي ثابتًا ✓'}}
+  const s2=st1();const top=h*.1,hand=h*.78,sc=(hand-top)/Math.max(s2.H,1);const gx=w*.62;
+  x.fillStyle='#d9c6a0';x.fillRect(0,h*.92,w,h*.08);
+  const refY=hand-(-s2.off)*sc*(ref1.value==='ground'?0:1)+(ref1.value==='ground'?1.5*sc:0);
+  const ry=ref1.value==='hand'?hand:ref1.value==='ground'?Math.min(h-4,hand+1.5*sc):hand-s2.H*sc;
+  x.strokeStyle='#E07A2E';x.setLineDash([8,6]);x.lineWidth=2;x.beginPath();x.moveTo(0,ry);x.lineTo(w,ry);x.stroke();x.setLineDash([]);x.fillStyle='#E07A2E';x.font='900 13px Almarai';x.textAlign='left';x.fillText('h = 0 (مستوى الإسناد)',8,ry-6);
+  x.fillStyle='#1F2A5C';x.fillRect(gx-30,hand+8,60,8);const by=hand-s2.y*sc,br=22;if(BALL.complete)x.drawImage(BALL,gx-br,by-br,2*br,2*br);
+  const mx=s2.m*G*Math.max(s2.H,1)+.5*s2.m*s2.v*s2.v;bars(x,null,24,h*.55,h*.42,[['KE',s2.KE,'#2F6FD6'],['PE',s2.PE,'#D4A72C'],['E',s2.E,'#1F2A5C']],mx);
+  ['h1','k1','p1v','e1'].forEach((id,i)=>document.getElementById(id).textContent=[fmt(s2.h,2)+' m',fmt(s2.KE)+' J',fmt(s2.PE)+' J',fmt(s2.E)+' J'][i])}
+ // 2
+ {const {x,w,h}=C[2];x.clearRect(0,0,w,h);const sc=(h*.8)/2.3,base=h*.9;const r=LV[+document.getElementById('ref2').value][1];
+  LV.forEach(([n,y],i)=>{const yy=base-y*sc;x.strokeStyle='#9aa9c8';x.lineWidth=1.5;x.beginPath();x.moveTo(w*.35,yy);x.lineTo(w*.95,yy);x.stroke();x.fillStyle='#1F2A5C';x.font='800 13px Almarai';x.textAlign='left';x.fillText(n+'  '+y+' m',w*.36,yy-4)});
+  const ry=base-r*sc;x.strokeStyle='#E07A2E';x.setLineDash([8,6]);x.lineWidth=3;x.beginPath();x.moveTo(w*.3,ry);x.lineTo(w,ry);x.stroke();x.setLineDash([]);x.fillStyle='#E07A2E';x.font='900 13px Almarai';x.textAlign='right';x.fillText('h = 0',w*.29,ry+4);
+  const a=LV[+document.getElementById('from2').value][1],b=LV[+document.getElementById('to2').value][1];const ob=document.getElementById('obj2').value;const im=ob==='7.30'?BOWL:ob==='2.2'?BK:BOX;
+  x.globalAlpha=.35;if(im.complete)x.drawImage(im,w*.75,base-a*sc-38,38,38);x.globalAlpha=1;if(im.complete)x.drawImage(im,w*.82,base-b*sc-44,44,44);
+  x.strokeStyle='#2F6FD6';x.lineWidth=3;x.beginPath();x.moveTo(w*.79,base-a*sc-20);x.lineTo(w*.84,base-b*sc-22);x.stroke();
+  const m=+ob,pa=m*G*(a-r),pb=m*G*(b-r);bars(x,null,20,h*.6,h*.45,[['PE₁',pa,'#9fb6e6'],['PE₂',pb,'#D4A72C']],m*G*2.3)}
+ // 3
+ {const {x,w,h}=C[3];x.clearRect(0,0,w,h);const base=h*.86,gx=w*.55;const Hm=H3();const sc=(base-h*.08)/Math.max(Hm,6.5);
+  let y=0,ph='جاهز: طاقة مرونية مختزنة';if(t3>=0){const v=Math.sqrt(2*G*Hm),T=2*v/G;t3+=dt;const t=Math.min(t3,T);y=v*t-.5*G*t*t;ph=t<.08?'الإطلاق: مرونية ⟵ حركية':Math.abs(v-G*t)<.6?'القمة: طاقة وضع جاذبية':(v-G*t)>0?'الصعود: حركية ⟵ جاذبية':'الهبوط: جاذبية ⟵ حركية';if(t3>T){t3=-1}}
+  document.getElementById('st3').textContent=ph;
+  const sh=60-(t3<0?n3.value*7:0);if(SPR.complete)x.drawImage(SPR,gx-26,base-sh,52,sh);x.fillStyle='#1F2A5C';x.fillRect(gx-40,base,80,8);
+  const by=base-sh-y*sc;if(BALL.complete)x.drawImage(BALL,gx-14,by-28,28,28);
+  x.strokeStyle='#9aa9c8';x.setLineDash([5,5]);x.beginPath();x.moveTo(gx+30,base-sh-Hm*sc-14);x.lineTo(w,base-sh-Hm*sc-14);x.stroke();x.setLineDash([]);x.fillStyle='#1F2A5C';x.font='800 13px Tahoma';x.textAlign='left';x.fillText('h max = '+fmt(Hm,2)+' m',gx+36,base-sh-Hm*sc-18);
+  const E=E3(),m=+m3.value,yy=Math.max(0,y),pe=m*G*yy,ke=t3<0?0:Math.max(0,E-pe),epe=t3<0?E:0;bars(x,null,20,h*.6,h*.45,[['EPE',epe,'#1E9E8F'],['KE',ke,'#2F6FD6'],['PE',pe,'#D4A72C']],5.2)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

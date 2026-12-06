@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حرّاس الطاقة 🏀 – الأشكال المتعددة للطاقة</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.hud div{background:#1F2A5C;color:#fff;border:2px solid var(--gd);border-radius:14px;padding:6px 14px;font-weight:900}
+.hud b{color:#FFD43B;font-family:Tahoma}
+.steps{display:flex;gap:6px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
+.steps span{background:#fff;border:3px solid #CFDDF7;border-radius:30px;padding:6px 14px;font-weight:900;color:#8a97b8}
+.steps span.on{border-color:var(--gd);background:#FFF5D6;color:var(--old)}.steps span.done{background:#E3F6EA;border-color:#2E9E5B;color:#1d6b3d}
+.scr{display:none}.scr.on{display:block;animation:pop .4s ease both}
+h2.rt{text-align:center;color:var(--old);font-size:24px;margin:4px 0 6px}
+p.lead{text-align:center;line-height:1.9;font-size:15.5px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:10px 0}
+.it{background:#fff;border:3px solid #CFDDF7;border-radius:18px;padding:8px 4px;text-align:center;font-weight:900;font-size:13.5px;color:var(--old);cursor:pointer;transition:.2s;user-select:none}
+.it img{height:62px;max-width:100%;object-fit:contain;display:block;margin:0 auto 4px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.it.sel{border-color:var(--gd);transform:translateY(-4px) scale(1.04);box-shadow:0 6px 0 var(--gd)}
+.it.gone{opacity:.25;pointer-events:none;transform:scale(.9)}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.bk button{border:3px dashed var(--gd);background:linear-gradient(180deg,#fff,#EAF1FF);border-radius:18px;padding:10px 6px;font-weight:900;font-size:15px;color:var(--old);min-height:84px}
+.bk button img{height:40px;display:block;margin:0 auto 2px}
+.bk button small{display:block;font-weight:700;color:#2F6FD6;font-size:12px}
+.court{position:relative;border-radius:20px;border:3px solid var(--gd);overflow:hidden;background:linear-gradient(180deg,#bcd6ff,#eef5ff 62%,#c9a77b 62.5%,#b88f5e)}
+.court canvas{display:block;width:100%}
+.q{background:#fff;border:3px solid #CFDDF7;border-radius:18px;padding:12px;margin-top:10px}
+.q b{display:block;font-size:17px;line-height:1.8;color:var(--old)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts button{border:3px solid #CFDDF7;background:#F6F9FF;border-radius:14px;padding:10px;font-weight:800;font-size:15px;color:var(--old)}
+.opts button.ok{background:#E3F6EA;border-color:#2E9E5B}.opts button.bad{background:#FDECEC;border-color:#D9473B}
+.tm{height:10px;background:#E6ECF8;border-radius:10px;overflow:hidden;margin-top:8px}.tm i{display:block;height:100%;background:linear-gradient(90deg,#2E9E5B,#D4A72C,#D9473B);width:100%;transition:width 1s linear}
+.ref{display:grid;gap:10px}
+.ref .row{background:#fff;border:3px solid #CFDDF7;border-radius:16px;padding:10px;line-height:1.9;font-weight:700}
+.ref input{width:110px;font-family:Tahoma;font-size:17px;border:2px solid #9fb6e6;border-radius:10px;padding:4px;text-align:center;direction:ltr}
+.ref input.okk{border-color:#2E9E5B;background:#E3F6EA}.ref input.bad{border-color:#D9473B;background:#FDECEC}
+.cert{text-align:center;border:6px double var(--gd);border-radius:24px;padding:20px;background:linear-gradient(180deg,#fff,#F3F7FF)}
+.cert h2{color:var(--old);font-size:28px}.cert .stars{font-size:34px;margin:8px 0}
+.name{font-family:inherit;font-size:18px;border:3px solid #CFDDF7;border-radius:14px;padding:8px 12px;width:min(320px,90%);text-align:center}
+@media print{.top,.hud,.steps,.foot,.girlpop,.live-decor,#again{display:none!important}.scr{display:none!important}#s4{display:block!important}}
+</style>
+</head>
+<body data-decor="basketball,bow,spring,top,cliff,trophy">
+<div class="bgimg" style="background-image:url(assets/img/bg_models.webp)"></div>
+<script>header('حرّاس الطاقة 🏀','لعبة الدرس • الأشكال المتعددة للطاقة')</script>
+<div class="wrap"><div class="card">
+<div class="hud"><div>النقاط: <b id="pts">0</b></div><div>النجوم: <b id="st">0</b> ⭐</div></div>
+<div class="steps"><span id="k1">① صنّفي الطاقة</span><span id="k2">② سدّدي إلى السلة</span><span id="k3">③ تحدّي مستوى الإسناد</span></div>
+
+<div class="scr on" id="s0">
+<h2 class="rt">مرحبًا يا حارسة الطاقة 🏀</h2>
+<p class="lead">الطاقة لا تختفي… لكنها تتنكّر في أشكال كثيرة! مهمتك أن تكشفي أشكالها، وتسدّدي الكرات بالحساب الصحيح، وتتحدّي مستوى الإسناد.<br>ثلاث جولات • كل إجابة صحيحة = 10 نقاط • اجمعي النجوم واحصلي على شهادة حارسة الطاقة 🏆</p>
+<div style="text-align:center;margin-top:10px"><input class="name" id="nm" placeholder="اكتبي اسمك هنا"><br><button class="btn g" style="margin-top:12px;font-size:20px;padding:12px 40px" onclick="go(1)">ابدئي اللعب ▶</button></div>
+</div>
+
+<div class="scr" id="s1">
+<h2 class="rt">الجولة ①: صنّفي الطاقة</h2>
+<p class="lead">اضغطي الصورة، ثم اضغطي شكل الطاقة الأكبر فيها 👇</p>
+<div class="items" id="items"></div>
+<div class="bk" id="bk"></div>
+</div>
+
+<div class="scr" id="s2">
+<h2 class="rt">الجولة ②: سدّدي إلى السلة</h2>
+<div class="court"><canvas id="cv"></canvas></div>
+<div class="q"><b id="qq"></b><div class="opts" id="qo"></div><div class="tm"><i id="tm"></i></div></div>
+</div>
+
+<div class="scr" id="s3">
+<h2 class="rt">الجولة ③: تحدّي مستوى الإسناد</h2>
+<p class="lead">كرة بولنج كتلتها <span class="ltr" dir="ltr">7.30 kg</span> • سلة الكرات على ارتفاع <span dir="ltr">0.610 m</span> • الكتف على ارتفاع <span dir="ltr">1.12 m</span> • رف عالٍ على ارتفاع <span dir="ltr">2.00 m</span> • <span dir="ltr">g = 9.80 m/s²</span></p>
+<div class="ref" id="ref"></div>
+<div style="text-align:center;margin-top:10px"><button class="btn g" style="font-size:18px;padding:10px 30px" onclick="check3()">✔ تحقّقي</button></div>
+</div>
+
+<div class="scr" id="s4">
+<div class="cert"><img src="assets/stk2/trophy.webp" style="height:110px" alt=""><h2>شهادة حارسة الطاقة</h2>
+<p style="font-size:18px;line-height:2">تُمنح للطالبة <b id="cn">............</b><br>لإتمامها جولات «حرّاس الطاقة» في درس الأشكال المتعددة للطاقة<br>النقاط: <b id="cp" dir="ltr"></b></p>
+<div class="stars" id="cs"></div><p>المعلمة: <b><script>document.write(SCHOOL.teacher)</script></b> • <span id="cd"></span></p>
+<div style="margin-top:10px" id="again"><button class="btn g" onclick="print()">🖨 اطبعي الشهادة</button> <button class="btn" onclick="location.reload()">↻ العبي مرة أخرى</button></div></div>
+</div>
+</div></div>
+<script>girl();footer()</script>
+<script>
+let pts=0,stars=0;const $=id=>document.getElementById(id);
+function add(n){pts+=n;$('pts').textContent=pts;if(n>0&&pts%30===0){stars++;$('st').textContent=stars;confetti(60)}}
+function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('s'+n).classList.add('on');[1,2,3].forEach(k=>{$('k'+k).classList.toggle('on',k===n);$('k'+k).classList.toggle('done',k<n)});SFX.pop();scrollTo({top:0,behavior:'smooth'});if(n===1)r1();if(n===2)r2();if(n===3)r3();if(n===4)end()}
+/* ---- round 1 ---- */
+const IT=[['car','سيارة مسرعة',0],['top','بلبل يدور',0],['football','كرة تتدحرج',0],['cliff','صخرة أعلى التل',1],['rock_fall','حجر لحظة بدء سقوطه',1],['spring','نابض مضغوط',2],['bow','وتر قوس مشدود',2],['battery','بطارية',3],['plants','وقود محطة كهرباء',3]];
+const BK=[['الطاقة الحركية','KE = ½ m v²','car'],['طاقة الوضع الجاذبية','PE = mgh','cliff'],['طاقة الوضع المرونية','مختزنة في المرن','spring'],['الطاقة الكيميائية','مختزنة في المواد','battery']];
+let sel=null,left=0;
+function r1(){const L=IT.slice().sort(()=>Math.random()-.5);left=L.length;$('items').innerHTML=L.map(([s,n,k])=>`<div class="it" data-k="${k}" data-n="${n}"><img src="assets/stk2/${s}.webp" alt="">${n}</div>`).join('');
+ $('bk').innerHTML=BK.map(([n,f,s],i)=>`<button data-i="${i}"><img src="assets/stk2/${s}.webp" alt="">${n}<small dir="ltr">${f}</small></button>`).join('');
+ document.querySelectorAll('.it').forEach(e=>e.onclick=()=>{document.querySelectorAll('.it').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');sel=e;SFX.click()});
+ document.querySelectorAll('#bk button').forEach(b=>b.onclick=()=>{if(!sel){toast('اختاري صورة أولًا 👆');return}
+  if(+sel.dataset.k===+b.dataset.i){SFX.ok();add(10);toast('✅ أحسنتِ! '+sel.dataset.n+' ⟵ '+BK[+b.dataset.i][0]);sel.classList.add('gone');sel.classList.remove('sel');sel=null;left--;if(left===0){confetti(120);setTimeout(()=>go(2),1300)}}
+  else{SFX.no();toast('❌ فكّري مرة أخرى: أين تكمن طاقته؟');b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300})}})}
+/* ---- round 2 ---- */
+const QZ=[['كرة كتلتها 2.0 kg تتحرك بسرعة 3.0 m/s. طاقتها الحركية:',['3.0 J','6.0 J','9.0 J','18 J'],2],
+ ['إذا تضاعفت سرعة الكرة فإن طاقتها الحركية تصبح:',['ضعفين','أربعة أمثال','نصفها','كما هي'],1],
+ ['كرة 0.60 kg على ارتفاع 5.0 m فوق مستوى الإسناد. طاقة وضعها:',['3.0 J','29.4 J','2.94 J','8.3 J'],1],
+ ['عند أقصى ارتفاع لكرة مقذوفة رأسيًّا تكون طاقتها الحركية:',['أكبر ما يمكن','صفرًا','مساوية لطاقة الوضع','سالبة'],1],
+ ['شغل الجاذبية في أثناء صعود الكرة يكون:',['موجبًا','سالبًا','صفرًا','مساويًا لـ +mgh'],1],
+ ['الشغل الذي تبذلينه لإيقاف عربة 4.0 kg تتحرك بسرعة 5.0 m/s:',['+50 J','−50 J','−100 J','+20 J'],1]];
+let qi=0,tmr=null,tl=30,anim=null;const cv=$('cv');let G2;
+function r2(){G2=fitCanvas(cv,Math.min(300,Math.max(220,innerWidth*.36)));qi=0;ask()}
+function ask(){if(qi>=QZ.length){setTimeout(()=>go(3),900);return}const [q,o,a]=QZ[qi];$('qq').textContent=(qi+1)+') '+q;$('qo').innerHTML=o.map((t,k)=>`<button data-k="${k}">${t}</button>`).join('');
+ document.querySelectorAll('#qo button').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));tl=30;$('tm').style.width='100%';clearInterval(tmr);tmr=setInterval(()=>{tl--;$('tm').style.width=(tl/30*100)+'%';if(tl<=5&&tl>0)SFX.tick();if(tl<=0){clearInterval(tmr);answer(-1)}},1000);draw(0,false)}
+function answer(k,b){clearInterval(tmr);document.querySelectorAll('#qo button').forEach(x=>x.disabled=true);const ok=k===QZ[qi][2];if(b)b.classList.add(ok?'ok':'bad');document.querySelectorAll('#qo button')[QZ[qi][2]].classList.add('ok');
+ if(ok){add(10);SFX.pop()}else SFX.no();shoot(ok)}
+const BALL=new Image();BALL.src='assets/stk2/basketball.webp';
+function draw(t,ok){const {x,w,h}=G2;x.clearRect(0,0,w,h);const hx=w*.86,hy=h*.3;
+ x.fillStyle='#fff';x.fillRect(hx+18,hy-70,10,h);x.strokeStyle='#1F2A5C';x.lineWidth=3;x.strokeRect(hx+2,hy-70,46,56);x.strokeStyle='#E8590C';x.lineWidth=5;x.beginPath();x.moveTo(hx-34,hy);x.lineTo(hx+4,hy);x.stroke();
+ x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=1.5;for(let i=0;i<5;i++){x.beginPath();x.moveTo(hx-34+i*9,hy);x.lineTo(hx-26+i*6,hy+26);x.stroke()}
+ const sx=w*.12,sy=h*.6;const ex=ok?hx-15:hx-120,ey=ok?hy:h*.6;const peak=h*.06;
+ const px=sx+(ex-sx)*t;const py=(1-t)*(1-t)*sy+2*(1-t)*t*(peak-(ok?0:-h*.1))+t*t*ey;
+ const by=Math.min(py,h*.88);if(BALL.complete)x.drawImage(BALL,px-18,by-18,36,36);
+ const H=sy-peak,hh=Math.max(0,sy-by),pe=hh/H*100,tot=100,ke=Math.max(0,tot-pe);
+ const bw=22,X=14,Y=h*.92,M=h*.5;[['KE',ke,'#2F6FD6'],['PE',pe,'#D4A72C'],['E',tot,'#1F2A5C']].forEach(([l,v,c],i)=>{x.fillStyle=c;x.fillRect(X+i*(bw+8),Y-v/100*M,bw,v/100*M);x.fillStyle='#1F2A5C';x.font='900 12px Almarai';x.textAlign='center';x.fillText(l,X+i*(bw+8)+bw/2,Y+13)})}
+function shoot(ok){const t0=performance.now();cancelAnimationFrame(anim);(function f(n){const t=Math.min(1,(n-t0)/1100);draw(t,ok);if(t<1)anim=requestAnimationFrame(f);else{if(ok){SFX.ok();toast('🏀 سلة! +10')}else toast('الكرة لم تصل… الإجابة الصحيحة باللون الأخضر');qi++;setTimeout(ask,1300)}})(t0)}
+/* ---- round 3 ---- */
+const R3=[['PE للكرة على الكتف بالنسبة إلى <b>سطح الأرض</b> =',80.1,'J'],['PE للكرة على الكتف بالنسبة إلى <b>سلة الكرات</b> =',36.5,'J'],['PE للكرة على سطح الأرض بالنسبة إلى <b>سلة الكرات</b> =',-43.6,'J'],['التغير في PE عند رفعها من السلة إلى الرف العالي (2.00 m) =',99.4,'J'],['شغل الجاذبية عند رفعها من السلة إلى الكتف =',-36.5,'J']];
+function r3(){$('ref').innerHTML=R3.map(([q,a,u],i)=>`<div class="row">${i+1}) ${q} <input id="a${i}" inputmode="decimal"> ${u}</div>`).join('')}
+let tries=0;
+function check3(){let all=true;R3.forEach(([q,a],i)=>{const e=$('a'+i);const v=parseFloat(e.value.replace('−','-').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.'));const good=!isNaN(v)&&Math.abs(v-a)<=Math.max(.6,.02*Math.abs(a));
+ if(good&&!e.classList.contains('okk')){add(10)}e.classList.toggle('okk',good);e.classList.toggle('bad',!good);if(!good)all=false});tries++;
+ if(all){SFX.win();confetti(200);setTimeout(()=>go(4),1500)}else{SFX.no();toast(tries>=2?'💡 تذكّري: PE = mgh و h تُقاس من مستوى الإسناد (سالبة تحته)':'راجعي الإجابات الحمراء')}}
+function end(){$('cn').textContent=$('nm').value||'............';$('cp').textContent=pts+' / 200';const s=pts>=180?3:pts>=120?2:1;$('cs').textContent='⭐'.repeat(s);$('cd').textContent=new Date().toLocaleDateString('ar-SA');SFX.win();confetti(260)}
+addEventListener('resize',()=>{if($('s2').classList.contains('on')){G2=fitCanvas(cv,Math.min(300,Math.max(220,innerWidth*.36)));draw(0,false)}});
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>
