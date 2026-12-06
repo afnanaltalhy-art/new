@@ -2,12 +2,12 @@
 <title>عجلة الإجابة • أ. نسيم سفر القحطاني</title>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Almarai,sans-serif;background:linear-gradient(160deg,#FBF6E9,#F1E6C8);color:#1F2A5C;min-height:100vh}
-header{background:#3D4F9A;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+*{box-sizing:border-box}body{margin:0;font-family:Almarai,sans-serif;background:linear-gradient(160deg,#FBF6E9,#F1E6C8);color:#3F2E80;min-height:100vh}
+header{background:#7E5BC9;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
 header h1{margin:0;font-size:clamp(22px,3vw,34px)}header small{font-size:15px;opacity:.9}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
 .tabs button{border:0;color:#fff;font:800 clamp(16px,1.8vw,22px) Almarai;padding:10px 18px;cursor:pointer;opacity:.6;border-bottom:5px solid transparent}
-.tabs button.on{opacity:1;border-bottom-color:#1F2A5C;transform:translateY(-2px)}
+.tabs button.on{opacity:1;border-bottom-color:#3F2E80;transform:translateY(-2px)}
 main{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start;padding:0 14px 20px}
 .wrap{position:relative;width:min(80vh,92vw);max-width:640px}
 canvas{width:100%;height:auto;display:block}
@@ -19,7 +19,7 @@ canvas{width:100%;height:auto;display:block}
 .res b{display:block;font-size:clamp(28px,3.5vw,42px);margin-top:6px}
 label{font-size:17px;background:#fffc;padding:10px;display:flex;gap:8px;align-items:center;cursor:pointer}
 .done{background:#fff9;padding:10px;font-size:15px;max-height:170px;overflow:auto}
-.small{font:700 16px Almarai;background:#3D4F9A;color:#fff;border:0;padding:8px;cursor:pointer}
+.small{font:700 16px Almarai;background:#7E5BC9;color:#fff;border:0;padding:8px;cursor:pointer}
 footer{text-align:center;padding:10px;font-size:14px;opacity:.8}
 .pop{animation:pop .6s}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 </style></head><body class="pg-wheel" data-decor="timer_si,stars,trophy,girl_cheer">
@@ -32,7 +32,7 @@ footer{text-align:center;padding:10px;font-size:14px;opacity:.8}
 <div class="done" id="done">من أجابت: —</div><button class="small" id="reset">↺ إعادة العجلة كاملة</button><button class="small" id="names" style="background:#6A3FB5">✏ أسماء طالباتي</button></div></main>
 <footer>صُمّم بحب ♥ أ. نسيم سفر القحطاني</footer>
 <script>
-let G=[{"n": "الأولى", "c": "#E2463F", "s": ["طالبة 1", "طالبة 2"]}, {"n": "الثانية", "c": "#2F6FD6", "s": ["طالبة 3", "طالبة 4"]}, {"n": "الثالثة", "c": "#D4A72C", "s": ["طالبة 5", "طالبة 6"]}];
+let G=[{"n": "الأولى", "c": "#E2463F", "s": ["طالبة 1", "طالبة 2"]}, {"n": "الثانية", "c": "#7E5BC9", "s": ["طالبة 3", "طالبة 4"]}, {"n": "الثالثة", "c": "#D4A72C", "s": ["طالبة 5", "طالبة 6"]}];
 try{const sv=JSON.parse(localStorage.getItem('wheelNames')||'null');if(sv&&sv.length){G.forEach(g=>g.s=[]);sv.forEach((n,i)=>G[i%3].s.push(n))}}catch(e){}
 const KINDS=[{t:'كل الطالبات',c:'#8E44AD',items:()=>G.flatMap((g,i)=>g.s.map(n=>({n,c:g.c,g:i})))}]
  .concat(G.map((g,i)=>({t:'المجموعة '+g.n,c:g.c,items:()=>g.s.map((n,k)=>({n,c:k%2?shade(g.c):g.c,g:i}))})))
@@ -44,7 +44,7 @@ function load(k){kind=k;used[k]=used[k]||[];list=KINDS[k].items().filter(it=>!us
  document.getElementById('done').textContent='من أجابت: '+(used[k].join('، ')||'—');
  document.getElementById('res').innerHTML='العجلة: <b style="font-size:26px">'+KINDS[k].t+'</b>';}
 function draw(){const W=1000,c=W/2,r=W*.47;x.clearRect(0,0,W,W);const N=list.length;
- if(!N){x.fillStyle='#3D4F9A';x.font='800 50px Almarai';x.textAlign='center';x.fillText('انتهت الأسماء 🎉',c,c);return}
+ if(!N){x.fillStyle='#7E5BC9';x.font='800 50px Almarai';x.textAlign='center';x.fillText('انتهت الأسماء 🎉',c,c);return}
  const st=2*Math.PI/N;x.save();x.translate(c,c);x.rotate(rot);
  list.forEach((it,i)=>{const a0=-Math.PI/2+i*st;x.beginPath();x.moveTo(0,0);x.arc(0,0,r,a0,a0+st);x.closePath();x.fillStyle=it.c;x.fill();x.strokeStyle='#fff';x.lineWidth=N>20?3:6;x.stroke();
   x.save();const am=a0+st/2;x.rotate(am);let wa=((am+rot)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const lf=wa>Math.PI/2&&wa<3*Math.PI/2;if(lf)x.rotate(Math.PI);x.textAlign=lf?'left':'right';x.textBaseline='middle';x.fillStyle='#fff';

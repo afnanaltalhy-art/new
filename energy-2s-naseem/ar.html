@@ -27,23 +27,23 @@ import {arUI} from './assets/arui.js';
 const phys=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.35,clearcoat:.8},o));
 function ballMesh(r=.6){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),phys(0xe8590c,{roughness:.6}));g.add(m);
  const lm=new THREE.MeshBasicMaterial({color:0x2b1a10});for(const [rx,ry] of [[0,0],[Math.PI/2,0],[0,Math.PI/2]]){const t=new THREE.Mesh(new THREE.TorusGeometry(r*1.002,.018,8,64),lm);t.rotation.set(rx,ry,0);g.add(t)}return g}
-function barSet(names,cols,x0=3.2){const g=new THREE.Group();const B=names.map((n,i)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.55,1,.55),phys(cols[i],{transparent:true,opacity:.92}));b.position.x=x0+i*.8;g.add(b);const l=label(n,'#fff','rgba(14,22,48,.8)',.45);l.position.set(x0+i*.8,-.45,0);g.add(l);return b});
+function barSet(names,cols,x0=3.2){const g=new THREE.Group();const B=names.map((n,i)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.55,1,.55),phys(cols[i],{transparent:true,opacity:.92}));b.position.x=x0+i*.8;g.add(b);const l=label(n,'#fff','rgba(40,26,80,.8)',.45);l.position.set(x0+i*.8,-.45,0);g.add(l);return b});
  g.set=(vals,base=-3,H=5)=>{vals.forEach((v,i)=>{const h=Math.max(.02,v*H);B[i].scale.y=h;B[i].position.y=base+h/2})};g.position.y=0;return g}
-let valLab=null;function showVal(t,y=3.4){if(valLab)root.remove(valLab);valLab=label(t,'#fff','rgba(14,22,48,.82)',.55);valLab.position.set(0,y,0);root.add(valLab)}
+let valLab=null;function showVal(t,y=3.4){if(valLab)root.remove(valLab);valLab=label(t,'#fff','rgba(40,26,80,.82)',.55);valLab.position.set(0,y,0);root.add(valLab)}
 const SCENES=[
 {tab:'① الكرة المقذوفة',title:'🏀 تحولات طاقة الكرة المقذوفة',text:'تُقذف الكرة إلى أعلى ثم تعود. راقبي الأعمدة: <b>KE</b> (أزرق) تتحوّل إلى <b>PE</b> (ذهبي) في الصعود، وتعود في الهبوط… والمجموع <b>E</b> ثابت.',
  quiz:{q:'عند أقصى ارتفاع تكون الطاقة الحركية:',o:['صفرًا','أكبر ما يمكن','سالبة'],a:0,why:'السرعة صفر عند القمة.'},
- build(api){const b=ballMesh(.55);root.add(b);const floor=new THREE.Mesh(new THREE.BoxGeometry(5,.12,2.5),phys(0x2f6fd6,{transparent:true,opacity:.5}));floor.position.y=-3.1;root.add(floor);
-  const bars=barSet(['KE','PE','E'],[0x2f6fd6,0xd4a72c,0x1f2a5c]);root.add(bars);let sp=1;
+ build(api){const b=ballMesh(.55);root.add(b);const floor=new THREE.Mesh(new THREE.BoxGeometry(5,.12,2.5),phys(0x7e5bc9,{transparent:true,opacity:.5}));floor.position.y=-3.1;root.add(floor);
+  const bars=barSet(['KE','PE','E'],[0x7e5bc9,0xd4a72c,0x3f2e80]);root.add(bars);let sp=1;
   api.chipSet(['🐢 بطيء','🏃 عادي','⚡ سريع'],i=>{sp=[.5,1,1.6][i]},1);
   setUpdater((dt,t)=>{const ph=(t*sp*.5)%1;const y=4*ph*(1-ph);b.position.set(-1.2,-2.5+y*5,0);b.rotation.z-=dt*3;const pe=y,ke=1-y;bars.set([ke,pe,1]);
    api.setText(`الارتفاع ≈ <b>${(y*100|0)}%</b> من القمة • KE = <b>${(ke*100|0)}%</b> • PE = <b>${(pe*100|0)}%</b> • E = <b>100%</b>`)})}},
 {tab:'② البلبل الدوّار',title:'🌀 طاقة الحركة الدورانية',text:'البلبل يدور ومركز كتلته ثابت لم ينتقل… لكنه يمتلك <b>طاقة حركية دورانية</b> تعتمد على سرعته الزاوية ω وتوزيع كتلته. اختاري السرعة.',
  quiz:{q:'البلبل الذي يدور في مكانه:',o:['له طاقة حركية دورانية','ليس له طاقة','له طاقة وضع مرونية فقط'],a:0},
  build(api){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.ConeGeometry(1.4,1.8,48),phys(0xe03131));body.rotation.x=Math.PI;body.position.y=-.2;g.add(body);
-  const band=new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.42,.35,48),phys(0xf2c230));band.position.y=.7;g.add(band);const band2=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.35,.3,48),phys(0x2f6fd6));band2.position.y=1;g.add(band2);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.42,.35,48),phys(0xf2c230));band.position.y=.7;g.add(band);const band2=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.35,.3,48),phys(0x7e5bc9));band2.position.y=1;g.add(band2);
   const stem=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1,16),phys(0xc92a2a));stem.position.y=1.6;g.add(stem);g.position.y=-.5;root.add(g);
-  const bars=barSet(['KE دوراني'],[0x2f6fd6],2.6);root.add(bars);let w=4;
+  const bars=barSet(['KE دوراني'],[0x7e5bc9],2.6);root.add(bars);let w=4;
   api.chipSet(['ω صغيرة','ω متوسطة','ω كبيرة'],i=>{w=[2,4,8][i];SFX.click()},1);
   setUpdater((dt,t)=>{g.rotation.y+=w*dt;g.rotation.z=Math.sin(t*2)*.04;const k=(w*w)/64;bars.set([k]);showVal('ω = '+w+' rad/s',3.2);api.setText(`السرعة الزاوية <b>ω = ${w} rad/s</b> • تضاعف ω يجعل الطاقة الدورانية <b>أربعة أمثالها</b> (تتناسب مع ω²)`)})}},
 {tab:'③ الصخرة والإسناد',title:'🪨 طاقة الوضع ومستوى الإسناد',text:'صخرة كتلتها <b>50 kg</b> على قمة تل ارتفاعه <b>10 m</b>. اختاري مستوى الإسناد (المستوى البرتقالي h = 0) وراقبي قيمة PE = mgh.',
@@ -60,8 +60,8 @@ const SCENES=[
  quiz:{q:'الطاقة المختزنة في النابض المضغوط:',o:['وضع مرونية','حركية','وضع جاذبية'],a:0},
  build(api){const coil=new THREE.Group();const pts=[];for(let i=0;i<=240;i++){const a=i/240*Math.PI*16;pts.push(new THREE.Vector3(Math.cos(a)*.6,i/240,Math.sin(a)*.6))}
   const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),400,.07,8),phys(0xadb5bd,{metalness:.8,roughness:.25}));coil.add(tube);coil.position.y=-3;root.add(coil);
-  const base=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.2,32),phys(0x1f2a5c));base.position.y=-3.1;root.add(base);
-  const b=ballMesh(.45);root.add(b);const bars=barSet(['EPE','KE','PE'],[0x1e9e8f,0x2f6fd6,0xd4a72c]);root.add(bars);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.2,32),phys(0x3f2e80));base.position.y=-3.1;root.add(base);
+  const b=ballMesh(.45);root.add(b);const bars=barSet(['EPE','KE','PE'],[0x1e9e8f,0x7e5bc9,0xd4a72c]);root.add(bars);
   let L=2.4,state=0,t0=0;const setL=()=>{coil.scale.y=L;b.position.set(0,-3+L+.45,0)};setL();bars.set([0,0,0]);
   window._press=()=>{if(state)return;L=Math.max(.9,L-.5);setL();const e=(2.4-L)/1.5;bars.set([e,0,0]);SFX.click();api.setText('النابض مضغوط: طاقة وضع مرونية مختزنة = <b>'+Math.round(e*100)+'%</b>')};
   window._fire=()=>{if(state||L>=2.4)return;state=1;t0=0;SFX.zap()};

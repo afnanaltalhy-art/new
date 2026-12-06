@@ -45,7 +45,7 @@ window.toggleSpin=()=>{autoSpin=!autoSpin;window.SFX&&SFX.click()};
 // مواد وجسيمات
 export const MAT={
   P:new THREE.MeshPhysicalMaterial({color:0xe2463f,roughness:.25,clearcoat:1,clearcoatRoughness:.15,emissive:0x400000,emissiveIntensity:.35}),
-  N:new THREE.MeshPhysicalMaterial({color:0x2f6fd6,roughness:.25,clearcoat:1,clearcoatRoughness:.15,emissive:0x001040,emissiveIntensity:.35}),
+  N:new THREE.MeshPhysicalMaterial({color:0x7e5bc9,roughness:.25,clearcoat:1,clearcoatRoughness:.15,emissive:0x001040,emissiveIntensity:.35}),
   E:new THREE.MeshPhysicalMaterial({color:0xf2c230,roughness:.2,emissive:0xffb300,emissiveIntensity:1.2}),
   G:new THREE.MeshPhysicalMaterial({color:0xffe08a,roughness:.1,metalness:.2,emissive:0xffc400,emissiveIntensity:1.5})
 };
@@ -59,7 +59,7 @@ export function makeNucleus(P,N,{seed=3,glowColor=0x8fb4ff}={}){const g=new THRE
   const gl=glow(glowColor,.9*Math.cbrt(n)*2.6,.55);g.add(gl);g.userData={meshes,glow:gl};return g}
 export function electronCloud(count=900,R=3.4,color=0x6fb7ff){const geo=new THREE.BufferGeometry();const a=new Float32Array(count*3);for(let i=0;i<count;i++){const r=R*Math.pow(Math.random(),.6)+.8,t=Math.random()*6.283,u=Math.random()*2-1,s=Math.sqrt(1-u*u);a.set([r*s*Math.cos(t),r*u,r*s*Math.sin(t)],i*3)}geo.setAttribute('position',new THREE.BufferAttribute(a,3));return new THREE.Points(geo,new THREE.PointsMaterial({size:.09,color,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}))}
 export function dust(){const geo=new THREE.BufferGeometry(),n=500,a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([(Math.random()-.5)*30,(Math.random()-.5)*20,(Math.random()-.5)*20-4],i*3);geo.setAttribute('position',new THREE.BufferAttribute(a,3));const p=new THREE.Points(geo,new THREE.PointsMaterial({size:.06,color:0xfff3c4,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(p);return p}
-export function label(text,color='#fff',bg='rgba(14,22,48,.75)',scale=1){const c=document.createElement('canvas');const x=c.getContext('2d');x.font='800 44px Almarai';const w=x.measureText(text).width+40;c.width=w;c.height=72;x.font='800 44px Almarai';x.fillStyle=bg;x.beginPath();x.roundRect(0,0,w,72,30);x.fill();x.fillStyle=color;x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText(text,w/2,38);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(w/72*.62*scale,.62*scale,1);s.renderOrder=10;return s}
+export function label(text,color='#fff',bg='rgba(40,26,80,.75)',scale=1){const c=document.createElement('canvas');const x=c.getContext('2d');x.font='800 44px Almarai';const w=x.measureText(text).width+40;c.width=w;c.height=72;x.font='800 44px Almarai';x.fillStyle=bg;x.beginPath();x.roundRect(0,0,w,72,30);x.fill();x.fillStyle=color;x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText(text,w/2,38);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(w/72*.62*scale,.62*scale,1);s.renderOrder=10;return s}
 export function clearRoot(){while(root.children.length){const c=root.children.pop();c.traverse(o=>{if(o.material&&o.material.map&&o.isSprite&&o.material.map!==gtex)o.material.map.dispose()})}}
 
 // حلقة الرسم
