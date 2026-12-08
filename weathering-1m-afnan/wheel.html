@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عجلة الإجابة • أ. أفنان الطلحي</title>
+<title>عجلة الإجابة • د. أفنان الطلحي</title>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Almarai,sans-serif;background:linear-gradient(160deg,#FBF6E9,#F1E6C8);color:#3B4A17;min-height:100vh}
@@ -30,7 +30,7 @@ footer{text-align:center;padding:10px;font-size:14px;opacity:.8}
 <div class="res" id="res">اختاري نوع العجلة من الأعلى<br>ثم اضغطي «دوّري العجلة» 🎯</div>
 <label><input type="checkbox" id="rm" checked> لا تتكرر من أُجيبت (تُحذف بعد اختيارها)</label>
 <div class="done" id="done">من أجابت: —</div><button class="small" id="reset">↺ إعادة العجلة كاملة</button><button class="small" id="names" style="background:#B87333">✏ أسماء طالباتي</button></div></main>
-<footer>صُمّم بحب ♥ أ. أفنان الطلحي</footer>
+<footer>صُمّم بحب ♥ د. أفنان الطلحي</footer>
 <script>
 let G=[{"n": "الأولى", "c": "#E2463F", "s": ["طالبة 1", "طالبة 2"]}, {"n": "الثانية", "c": "#2F6FD6", "s": ["طالبة 3", "طالبة 4"]}, {"n": "الثالثة", "c": "#D4A72C", "s": ["طالبة 5", "طالبة 6"]}];
 try{const sv=JSON.parse(localStorage.getItem('wheelNames')||'null');if(sv&&sv.length){G.forEach(g=>g.s=[]);sv.forEach((n,i)=>G[i%3].s.push(n))}}catch(e){}

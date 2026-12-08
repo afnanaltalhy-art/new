@@ -1,5 +1,5 @@
 /* أدوات مشتركة: أصوات، احتفال، رسائل، رأس الصفحة */
-const SCHOOL={teacher:'أ. أفنان الطلحي',principal:'',school:'',subject:'العلوم • أول متوسط • الدرس 2: التجوية والتعرية وأثرهما'};
+const SCHOOL={teacher:'د. أفنان الطلحي',principal:'',school:'',subject:'العلوم • أول متوسط • الدرس 2: التجوية والتعرية وأثرهما'};
 let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
 function tone(f,d=.15,type='sine',v=.18,when=0,slide=0){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+when);if(slide)o.frequency.exponentialRampToValueAtTime(slide,a.currentTime+when+d);g.gain.setValueAtTime(v,a.currentTime+when);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+when+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+when);o.stop(a.currentTime+when+d+.02)}
 function noise(d=.3,v=.25,hp=800){const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=a.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
