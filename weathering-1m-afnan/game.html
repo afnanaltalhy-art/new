@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الجيولوجيات 🗺 التجوية والتعرية</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.map{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:3px solid #E6DDC0;box-shadow:0 6px 20px rgba(0,0,0,.18);background:url(assets/img/b6.webp) center/cover}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.st{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border:none;border-radius:50%;background:#fff;box-shadow:0 5px 0 #9C7712,0 8px 18px rgba(0,0,0,.3);padding:0;overflow:hidden;transition:.25s}
+.st img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.st b{position:absolute;top:-2px;right:-2px;background:var(--old);color:#fff;border-radius:50%;width:34%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,2vw,18px);border:2px solid #D4A72C}
+.st.lock{filter:grayscale(1) brightness(.75)}
+.st.done{box-shadow:0 5px 0 #2E9E5B,0 0 0 5px #2E9E5B}
+.st.done::after{content:'✔';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,5vw,46px);color:#fff;background:rgba(46,158,91,.55);border-radius:50%}
+.st.next{animation:stb 1.2s infinite}@keyframes stb{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-62%)}}
+.hiker{position:absolute;width:7%;transform:translate(-50%,-92%);transition:left 1.2s ease,top 1.2s ease;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none}
+.secret{display:flex;gap:8px;justify-content:center;flex-direction:row-reverse;margin:10px 0}
+.secret span{width:48px;height:56px;border-radius:12px;background:#EEE8D2;border:3px dashed #C9A227;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:var(--old)}
+.secret span.on{background:#FFF6D9;border-style:solid;animation:pop .4s}
+.modal{position:fixed;inset:0;background:rgba(30,35,15,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+.modal.on{display:flex}
+.mbox{background:#FFFDF5;border-radius:24px;max-width:620px;width:100%;padding:18px;border:4px solid #D4A72C;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:pop .35s}
+.mbox h3{font-size:20px;color:var(--old);display:flex;align-items:center;gap:10px}
+.mbox h3 img{height:64px;border-radius:50%}
+.mbox .q{font-size:18px;font-weight:800;margin:10px 0;line-height:1.8}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{border:3px solid #E6DDC0;background:#fff;border-radius:16px;padding:12px;font-size:16px;font-weight:800;color:var(--ink)}
+.opts button.ok{background:#E9F8EF;border-color:var(--ok)}.opts button.bad{background:#FDECEB;border-color:var(--no)}
+.info{font-size:15px;line-height:1.8;background:#EEF3E2;border-radius:14px;padding:10px;margin-top:10px;display:none}
+.teams{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.team{flex:1;max-width:220px;text-align:center;border-radius:16px;padding:8px;background:#fff;border:3px solid #E6DDC0;font-weight:900}
+.team.on{border-color:var(--gd);box-shadow:0 0 0 4px #FFF0B8}
+.team big{display:block;font-size:28px;color:var(--old)}
+.timer{font-size:22px;font-weight:900;color:var(--pr);text-align:center}
+@media(max-width:620px){.opts{grid-template-columns:1fr}.secret span{width:38px;height:46px;font-size:22px}}
+</style>
+</head>
+<body data-decor="rock,p_frost,p_mushroom,p_river">
+<div class="bgimg" style="background-image:url(assets/img/b2.webp)"></div>
+<script>header('رحلة الجيولوجيات 🗺','سبع محطات… في كل محطة حرف من الكلمة السرية • التجوية والتعرية وأثرهما')</script>
+<div class="wrap">
+<div class="card" id="intro" style="text-align:center">
+ <div class="lv-head"><img src="assets/stk2/girl_hike.webp" alt=""><img src="assets/stk2/girl_map.webp" alt=""><img src="assets/stk2/girl_mag.webp" alt=""></div>
+ <h2 style="justify-content:center">رحلة الجيولوجيات: سرّ الصخور 🗺</h2>
+ <p>انطلقي في رحلة ميدانية عبر سبع محطات جيولوجية. أجيبي عن سؤال كل محطة لتحصلي على حرف من <b>الكلمة السرية</b>، ثم اكتبيها في النهاية لتفوزي بوسام «الجيولوجية الماهرة» 🏅</p>
+ <div class="row" style="justify-content:center;margin-top:10px">
+  <button class="btn g" onclick="start(1)">🧭 لعب فردي</button>
+  <button class="btn" onclick="start(2)">👭 تحدّي فريقين</button>
+ </div>
+ <p style="font-size:13px;margin-top:8px">⏱ 30 ثانية لكل سؤال • الإجابة الصحيحة = 10 نقاط</p>
+</div>
+<div id="game" style="display:none">
+ <div class="card">
+  <div class="teams" id="teams"></div>
+  <div class="map" id="map"><svg viewBox="0 0 100 56.25" preserveAspectRatio="none"><path id="trail" d="" fill="none" stroke="#FFF6D9" stroke-width="1.3" stroke-dasharray="2 1.6" stroke-linecap="round"/></svg><img class="hiker" id="hiker" src="assets/stk2/girl_hike.webp" alt=""></div>
+  <h3 style="text-align:center;margin-top:10px;color:var(--old)">🔐 الكلمة السرية</h3>
+  <div class="secret" id="secret"></div>
+  <div class="row" id="final" style="justify-content:center;display:none"><input id="guess" class="box" style="width:180px" placeholder="اكتبي الكلمة"><button class="btn g" onclick="checkWord()">✔ افتحي الكنز</button></div>
+ </div>
+</div>
+</div>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mh"></h3><div class="timer" id="tm"></div><div class="q" id="mq"></div><div class="opts" id="mo"></div><div class="info" id="mi"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn w" id="mc" onclick="closeM()" style="display:none">متابعة الرحلة ⟵</button></div></div></div>
+<script>girl();footer()</script>
+<script>
+const WORD='التجوية';
+const ST=[
+ {n:'محطة الصدع الجليدي',img:'p_frost',x:86,y:72,q:'يتسرّب الماء إلى شقوق الصخر ثم يتجمّد. ماذا يحدث؟',o:['يقل حجمه فيلتئم الشق','يزداد حجمه فيوسّع الشق','يتبخر فورًا','يتحول إلى حمض'],a:1,i:'يزداد حجم الماء عند تجمّده فيضغط على جدران الشق، ومع تكرار التجمّد والانصهار ينكسر الصخر.'},
+ {n:'محطة الجذور العنيدة',img:'p_root',x:70,y:48,q:'جذور شجرة تنمو داخل شق صخري فتكسره. هذا مثال على:',o:['تجوية ميكانيكية','تجوية كيميائية','ترسيب','حركة كتل أرضية'],a:0,i:'الجذور تكسر الصخر دون أن تغيّر تركيبه الكيميائي، فهي تجوية ميكانيكية.'},
+ {n:'محطة الصخر المثقوب',img:'p_holes',x:52,y:70,q:'الماء + ثاني أكسيد الكربون يكوّنان حمضًا يذيب الحجر الجيري، هو:',o:['حمض الهيدروكلوريك','حمض التنيك','حمض الكربونيك','حمض الخليك'],a:2,i:'حمض الكربونيك ضعيف، لكنه يتفاعل مع كثير من الصخور كالحجر الجيري والرخام ويذيبها.'},
+ {n:'محطة قطاع التربة',img:'p_layers',x:36,y:42,q:'المادة القاتمة في الطبقة السطحية من التربة الناتجة عن تحلّل البقايا هي:',o:['الكاولين','الدبال','الغرين','الصدأ'],a:1,i:'الدبال يساعد التربة على حفظ الماء ويوفّر الغذاء للنبات.'},
+ {n:'محطة الجرف المنهار',img:'p_crack',x:22,y:68,q:'أسرع حركات الكتل الأرضية، وقد تزيد سرعته على 250 km/h:',o:['الزحف','الانزلاق الصخري','الجليديات','الجريان الصفائحي'],a:1,i:'في الانزلاق الصخري تنفصل طبقات الصخور وتنزلق بسرعة كبيرة دون سابق إنذار.'},
+ {n:'محطة الصخر الفطري',img:'p_mushroom',x:14,y:36,q:'الرياح المحمّلة بالرمال تنحت الصخور. تُسمّى هذه العملية:',o:['الحتّ (البَرْي)','الزحف','الأكسدة','التدفق الطيني'],a:0,i:'الحتّ (البَرْي) ينحت الصخور ويصقلها فتتكوّن أشكال مثل الصخور الفطرية.'},
+ {n:'محطة الدلتا',img:'p_river',x:30,y:14,q:'يرسّب النهر حمولته فتتكوّن الدلتا عندما:',o:['تزداد سرعته','تنخفض سرعته عند المصب','يتجمّد','يمرّ بجبل'],a:1,i:'عند المصبّ تنخفض سرعة النهر فيرسّب حمولته، مثل دلتا نهر النيل.'}];
+let mode=1,turn=0,score=[0,0],done=0,cur=-1,tmr=null,tleft=30,answered=false;
+function start(m){mode=m;ac();SFX.click();document.getElementById('intro').style.display='none';document.getElementById('game').style.display='block';build()}
+function build(){const map=document.getElementById('map');
+ const d='M'+ST.map(s=>`${s.x} ${s.y*0.5625}`).join(' L');document.getElementById('trail').setAttribute('d',d);
+ ST.forEach((s,i)=>{const b=document.createElement('button');b.className='st lock';b.id='s'+i;b.style.left=s.x+'%';b.style.top=s.y+'%';b.innerHTML=`<img src="assets/stk2/${s.img}.webp" alt=""><b>${i+1}</b>`;b.onclick=()=>openS(i);map.appendChild(b)});
+ document.getElementById('secret').innerHTML=[...WORD].map(()=>'<span></span>').join('');
+ drawTeams();refresh();say('هيا نبدأ الرحلة من المحطة 1! 🧭')}
+function drawTeams(){document.getElementById('teams').innerHTML=mode===2?[0,1].map(k=>`<div class="team ${turn===k?'on':''}">${k?'🟡 فريق الصخور':'🟢 فريق الجبال'}<big>${score[k]}</big></div>`).join(''):`<div class="team on">⭐ نقاطك<big>${score[0]}</big></div>`}
+function refresh(){ST.forEach((s,i)=>{const b=document.getElementById('s'+i);b.classList.toggle('lock',i>done);b.classList.toggle('next',i===done);b.classList.toggle('done',i<done)});
+ const h=document.getElementById('hiker'),p=ST[Math.min(done,ST.length-1)];h.style.left=(p.x+4)+'%';h.style.top=(p.y-2)+'%'}
+function openS(i){if(i!==done){SFX.no();toast(i<done?'أنجزتِ هذه المحطة ✔':'🔒 أكملي المحطة السابقة أولًا');return}
+ cur=i;answered=false;const s=ST[i];SFX.pop();
+ document.getElementById('mh').innerHTML=`<img src="assets/stk2/${s.img}.webp" alt="">${s.n}`+(mode===2?` <small style="font-size:14px">• دور ${turn?'فريق الصخور':'فريق الجبال'}</small>`:'');
+ document.getElementById('mq').textContent=s.q;const mo=document.getElementById('mo');
+ mo.innerHTML=s.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('');mo.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.k,b));
+ document.getElementById('mi').style.display='none';document.getElementById('mc').style.display='none';
+ document.getElementById('modal').classList.add('on');tleft=30;tick();clearInterval(tmr);tmr=setInterval(()=>{tleft--;tick();if(tleft<=0){clearInterval(tmr);timeout()}},1000)}
+function tick(){document.getElementById('tm').textContent='⏱ '+tleft;if(tleft<=5&&tleft>0)SFX.tick()}
+function pick(k,b){if(answered)return;const s=ST[cur];
+ if(k===s.a){answered=true;clearInterval(tmr);b.classList.add('ok');SFX.ok();score[mode===2?turn:0]+=10;win()}
+ else{b.classList.add('bad');b.disabled=true;SFX.no();document.querySelector('.mbox').classList.add('shake');setTimeout(()=>document.querySelector('.mbox').classList.remove('shake'),450);
+  if(mode===2){answered=true;clearInterval(tmr);toast('✗ ينتقل السؤال للفريق الآخر');turn=1-turn;drawTeams();setTimeout(()=>{answered=false;tleft=20;tmr=setInterval(()=>{tleft--;tick();if(tleft<=0){clearInterval(tmr);timeout()}},1000)},700)}}}
+function timeout(){answered=true;SFX.no();const s=ST[cur];document.querySelectorAll('#mo button')[s.a].classList.add('ok');win(true)}
+function win(late){const s=ST[cur];const mi=document.getElementById('mi');mi.style.display='block';mi.innerHTML=(late?'⏱ انتهى الوقت! ':'✔ أحسنتِ! ')+s.i;
+ document.getElementById('mc').style.display='inline-block';
+ const sp=document.querySelectorAll('#secret span')[cur];sp.textContent=WORD[cur];sp.classList.add('on');SFX.coin();if(!late)confetti(50)}
+function closeM(){document.getElementById('modal').classList.remove('on');done++;if(mode===2)turn=1-turn;drawTeams();refresh();SFX.click();
+ if(done>=ST.length){document.getElementById('final').style.display='flex';say('اجمعي الحروف واكتبي الكلمة السرية! 🔐',4000)}else say(['رائع! إلى المحطة التالية 🥾','الصخور تحكي قصتها… استمري!','أنتِ جيولوجية ماهرة! 🔎'][done%3])}
+function checkWord(){const g=document.getElementById('guess').value.trim().replace(/\s/g,'');
+ if(g===WORD||g==='تجوية'){SFX.win();confetti(200);document.getElementById('final').innerHTML=`<div class="card" style="text-align:center;width:100%"><div style="font-size:60px">🏆</div><h2 style="justify-content:center">فتحتِ كنز الصخور!</h2><p>الكلمة السرية: <b>${WORD}</b> — عملية تفتّت الصخور إلى قطع صغيرة.<br>${mode===2?`النتيجة: فريق الجبال ${score[0]} • فريق الصخور ${score[1]}<br><b>${score[0]===score[1]?'تعادل رائع! 🤝':(score[0]>score[1]?'فاز فريق الجبال 🟢':'فاز فريق الصخور 🟡')}</b>`:`نقاطك: ${score[0]} من 70`}<br>وسام «الجيولوجية الماهرة» 🏅</p><button class="btn g" onclick="location.reload()">↺ رحلة جديدة</button></div>`}
+ else{SFX.no();document.getElementById('guess').classList.add('bad');toast('حاولي مرة أخرى… رتّبي الحروف من اليمين')}}
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

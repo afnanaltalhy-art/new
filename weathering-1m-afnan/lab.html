@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المختبر الافتراضي – التجوية والتعرية 🔬</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.cv{width:100%;border-radius:18px;border:3px solid #E6DDC0;background:#F4EEDC;display:block}
+.pane{display:none}.pane.on{display:block;animation:pop .4s}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stats div{flex:1;min-width:110px;background:#fff;border:2px solid #E6DDC0;border-radius:14px;padding:8px;text-align:center;font-size:13px}
+.stats b{display:block;font-size:22px;color:var(--old)}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sel button{border:2px solid #E6DDC0;background:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:14px;color:var(--old)}
+.sel button.on{background:var(--ol);color:#fff;border-color:var(--ol)}
+label.r{display:block;font-weight:800;font-size:14px;margin-top:6px}
+input[type=range]{width:100%;accent-color:#6E7F2E}
+details{margin-top:6px}summary{cursor:pointer;color:var(--gdd);font-weight:800}
+</style>
+</head>
+<body data-decor="rock,p_frost,flask,p_river,sun,snow">
+<div class="bgimg" style="background-image:url(assets/img/sc_lab.webp)"></div>
+<script>header('المختبر الافتراضي 🔬 التجوية والتعرية')</script>
+<div class="wrap">
+<div class="tabs" id="tabs"><button class="on" data-p="0">❄ الوتد الجليدي</button><button data-p="1">🧪 إذابة الصخور بالأحماض</button><button data-p="2">🌊 حوض التعرية</button></div>
+
+<div class="card pane on" id="p0">
+<h2>❄ تجربة الوتد الجليدي: كيف يكسر الجليدُ الصخرَ؟</h2>
+<p>في الشق ماء. اضغطي «تجميد» ثم «إذابة» وكرّري الدورة… وراقبي اتساع الشق.</p>
+<canvas class="cv" id="c0" height="300"></canvas>
+<div class="stats"><div>الدورات<b id="cy">0</b></div><div>عرض الشق<b id="cw">1 mm</b></div><div>درجة الحرارة<b id="ct">+8 °C</b></div><div>الحالة<b id="cs">ماء</b></div></div>
+<div class="row"><button class="btn b" onclick="freeze()">❄ تجميد (ليلًا)</button><button class="btn r" onclick="thaw()">☀ إذابة (نهارًا)</button><button class="btn g" onclick="auto0()">⏩ 3 دورات تلقائيًا</button><button class="btn w" onclick="reset0()">↺ من جديد</button></div>
+<div class="note">❓ لماذا يتّسع الشق مع كل تجمّد؟ وماذا يحدث بعد دورات كثيرة؟ <details><summary>💡 الإجابة</summary>يزداد حجم الماء عند تجمّده (نحو 9%) فيضغط على جدران الشق ويوسّعه، ثم يتسرّب ماء جديد إلى العمق عند الإذابة؛ ومع تكرار الدورة ينشقّ الصخر وينكسر. هذه تجوية ميكانيكية لا تغيّر تركيب الصخر.</details></div>
+</div>
+
+<div class="card pane" id="p1">
+<h2>🧪 إذابة الصخور بالأحماض (تجربة ص 181)</h2>
+<p>اختاري الصخر والسائل، ثم ضعي القطرات وشاهدي بالعدسة المكبّرة 🔎 • ⚠ في المختبر الحقيقي: النظارة الواقية دائمًا.</p>
+<div class="sel" id="rk"><button class="on" data-v="0">🤍 طباشير</button><button data-v="1">🪨 حجر جيري</button><button data-v="2">⬛ جرانيت</button></div>
+<div class="sel" id="lq"><button class="on" data-v="0">💧 ماء</button><button data-v="1">🍶 خل</button><button data-v="2">⚗ HCl المخفف 5%</button></div>
+<canvas class="cv" id="c1" height="300"></canvas>
+<div class="stats"><div>الفقاعات<b id="bb">—</b></div><div>الكتلة المتبقية<b id="bm">100 %</b></div><div>نوع التجوية<b id="bt">—</b></div></div>
+<div class="row"><button class="btn g" onclick="drops()">💧 ضعي 5 قطرات</button><button class="btn w" onclick="reset1()">↺ عينة جديدة</button></div>
+<div class="note">❓ صفي أثر الخل وحمض الهيدروكلوريك على الطباشير والحجر الجيري. وما الحمض الموجود في الخل؟ <details><summary>💡 الإجابة</summary>يحدث فوران وفقاعات لأن الحمض يتفاعل مع كربونات الكالسيوم ويذيبها، ويكون التفاعل أقوى مع حمض الهيدروكلوريك؛ أما الجرانيت فلا يتأثر تقريبًا، والماء وحده لا يُحدث فقاعات. الحمض في الخل: حمض الخليك (الأسيتيك). وهذه تجوية كيميائية.</details></div>
+</div>
+
+<div class="card pane" id="p2">
+<h2>🌊 حوض التعرية: ما الذي يزيد تعرية التربة؟</h2>
+<p>غيّري ميل السطح وكمية الماء، وجرّبي زراعة النباتات، ثم اسكبي الماء وقيسي الرسوبيات المنقولة.</p>
+<label class="r">ميل السطح: <span id="vs">15</span>°</label><input type="range" id="sl" min="5" max="40" value="15">
+<label class="r">كمية الماء (شدة المطر): <span id="vw">2</span></label><input type="range" id="wt" min="1" max="4" value="2">
+<div class="sel" id="veg"><button class="on" data-v="0">🟫 تربة عارية</button><button data-v="1">🌱 تربة مزروعة</button></div>
+<canvas class="cv" id="c2" height="300"></canvas>
+<div class="stats"><div>الرسوبيات المنقولة<b id="er">0 g</b></div><div>سرعة الجريان<b id="sp">—</b></div></div>
+<div class="row"><button class="btn b" onclick="pour()">🫗 اسكبي الماء</button><button class="btn w" onclick="reset2()">↺ أعيدي التربة</button></div>
+<div class="note">❓ ما أثر زيادة الميل؟ وما أثر النباتات؟ <details><summary>💡 الإجابة</summary>كلما زاد الميل وكمية الماء زادت سرعة الجريان السطحي وزادت مقدرته على حمل الرسوبيات، فتزيد التعرية. أما جذور النباتات فتثبّت التربة فتقلّ التعرية كثيرًا؛ لذلك تُزرع الأشجار لحماية التربة من الانجراف (مبادرة السعودية الخضراء).</details></div>
+<table class="t" style="margin-top:10px"><thead><tr><th>المحاولة</th><th>الميل</th><th>الماء</th><th>النباتات</th><th>الرسوبيات (g)</th></tr></thead><tbody id="log"></tbody></table>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.p));SFX.click();draw0();draw1();draw2()});
+function grp(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));SFX.click();cb&&cb(+b.dataset.v)})}
+/* ---------- 0: frost wedging ---------- */
+let cyc=0,w0=1,frozen=false,broken=false,anim0=0;
+function rockPath(x,cx,cy,W,H){x.beginPath();x.moveTo(cx-W/2,cy+H/2);x.lineTo(cx-W/2+10,cy-H/2+18);x.lineTo(cx-W/4,cy-H/2);x.lineTo(cx+W/4,cy-H/2+6);x.lineTo(cx+W/2-6,cy-H/2+24);x.lineTo(cx+W/2,cy+H/2);x.closePath()}
+function draw0(){const cv=document.getElementById('c0');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,300);
+ const sky=x.createLinearGradient(0,0,0,h);sky.addColorStop(0,frozen?'#cfe3ff':'#bfe6ff');sky.addColorStop(1,'#f6efd9');x.fillStyle=sky;x.fillRect(0,0,w,h);
+ x.fillStyle=frozen?'#eef6ff':'#cfe9a8';x.fillRect(0,h-36,w,36);
+ x.font='34px Almarai';x.fillText(frozen?'❄':'☀',w-50,46);
+ const cx=w/2,cy=h-36-90,W=Math.min(360,w*.7),H=180;const gap=Math.min(70,w0*3)*(broken?1:.5);
+ const depth=Math.min(H-10,40+cyc*24);
+ [-1,1].forEach(sd=>{x.save();x.translate(sd*gap/2+(broken?sd*anim0*30:0),0);if(broken)x.rotate(sd*anim0*.08);
+  x.beginPath();x.rect(sd<0?0:cx,0,sd<0?cx:w,h);x.clip();rockPath(x,cx,cy,W,H);
+  const g=x.createLinearGradient(cx-W/2,cy-H/2,cx+W/2,cy+H/2);g.addColorStop(0,'#c9b79a');g.addColorStop(1,'#8d7b62');x.fillStyle=g;x.fill();x.strokeStyle='#5d4f3c';x.lineWidth=3;x.stroke();
+  x.strokeStyle='rgba(80,60,40,.35)';x.lineWidth=1.5;for(let i=0;i<5;i++){x.beginPath();x.moveTo(cx-W/2+20+i*60,cy+H/2-20-i*9);x.lineTo(cx-W/2+60+i*60,cy+H/2-40-i*11);x.stroke()}
+  x.restore()});
+ if(!broken){const top=cy-H/2+2,cw=Math.max(4,w0*3);x.beginPath();x.moveTo(cx-cw/2,top);x.lineTo(cx,top+depth);x.lineTo(cx+cw/2,top);x.closePath();x.fillStyle=frozen?'#e9f5ff':'#4dabf7';x.fill();
+  if(frozen){x.strokeStyle='#74c0fc';x.lineWidth=2;x.stroke();x.fillStyle='#1c7ed6';x.font='bold 14px Almarai';x.textAlign='center';x.fillText('جليد يتمدد ⟷',cx,top-8)}else{x.fillStyle='#1864ab';x.font='bold 14px Almarai';x.textAlign='center';x.fillText('ماء في الشق',cx,top-8)}}
+ else{x.fillStyle='#2E9E5B';x.font='900 22px Almarai';x.textAlign='center';x.fillText('انكسر الصخر! 🪨',cx,40)}}
+function upd0(){document.getElementById('cy').textContent=cyc;document.getElementById('cw').textContent=w0.toFixed(0)+' mm';document.getElementById('ct').textContent=frozen?'−6 °C':'+8 °C';document.getElementById('cs').textContent=broken?'انكسر':frozen?'جليد':'ماء';draw0()}
+function freeze(){if(broken)return;ac();if(frozen){toast('الماء متجمّد بالفعل ❄');return}frozen=true;w0*=1.6;SFX.zap();upd0();say('تمدد الجليد فاتسع الشق!')}
+function thaw(){if(broken)return;ac();if(!frozen){toast('جمّدي الماء أولًا ❄');return}frozen=false;cyc++;SFX.pop();if(cyc>=6){broken=true;SFX.boom();confetti(80);LIVE.pop&&LIVE.pop('rocks_broken');let t=0;const iv=setInterval(()=>{anim0=Math.min(1,t+=.08);draw0();if(t>=1)clearInterval(iv)},40)}upd0()}
+function auto0(){let k=0;const iv=setInterval(()=>{if(broken||k>=6){clearInterval(iv);return}k%2?thaw():freeze();k++},650)}
+function reset0(){cyc=0;w0=1;frozen=false;broken=false;anim0=0;upd0()}
+/* ---------- 1: acids ---------- */
+const RK=['الطباشير','الحجر الجيري','الجرانيت'],RATE=[[0,2.2,4.5],[0,1.6,3.6],[0,0,0.15]];let rk=0,lq=0,mass=100,bub=[],bubOn=0,raf1;
+grp('rk',v=>{rk=v;reset1()});grp('lq',v=>{lq=v;reset1()});
+function draw1(){const cv=document.getElementById('c1');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,300);
+ x.fillStyle='#F4EEDC';x.fillRect(0,0,w,h);const cx=w/2,cy=h-70;
+ x.fillStyle='#e8eef0';x.beginPath();x.ellipse(cx,cy+30,170,26,0,0,7);x.fill();x.strokeStyle='#adb5bd';x.lineWidth=2;x.stroke();
+ const s=.55+.45*mass/100,col=['#f8f9fa','#d6c7a8','#6c6f73'][rk];
+ x.save();x.translate(cx,cy);x.scale(s,s);x.beginPath();x.moveTo(-90,20);x.lineTo(-70,-50);x.lineTo(0,-70);x.lineTo(80,-40);x.lineTo(95,20);x.closePath();x.fillStyle=col;x.fill();x.strokeStyle='#868e96';x.lineWidth=3;x.stroke();
+ if(rk===2){x.fillStyle='#e9ecef';for(let i=0;i<26;i++){x.fillRect(-70+(i*37%150),-50+(i*23%60),6,4)}x.fillStyle='#c92a2a';for(let i=0;i<12;i++)x.fillRect(-60+(i*53%140),-40+(i*31%55),5,4)}
+ x.restore();
+ bub.forEach(b=>{x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.strokeStyle='rgba(30,120,200,.7)';x.lineWidth=1.5;x.stroke();x.fillStyle='rgba(200,230,255,.45)';x.fill()});
+ x.fillStyle='#3B4A17';x.font='bold 15px Almarai';x.textAlign='center';x.fillText(RK[rk]+' + '+['ماء','خل','HCl 5%'][lq],cx,26);
+ // magnifier
+ x.strokeStyle='#5c4a1f';x.lineWidth=6;x.beginPath();x.arc(w-70,70,40,0,7);x.stroke();x.beginPath();x.moveTo(w-42,98);x.lineTo(w-12,128);x.stroke()}
+function loop1(){bub=bub.filter(b=>(b.y-=b.v)>40);if(bubOn>0){bubOn--;const r=RATE[rk][lq];for(let i=0;i<r*1.3;i++)if(Math.random()<.6)bub.push({x:document.getElementById('c1').clientWidth/2+(Math.random()-.5)*150*(.55+.45*mass/100),y:document.getElementById('c1').clientHeight-90-Math.random()*40,r:2+Math.random()*5,v:.6+Math.random()*1.6});if(r>0&&bubOn%6==0)SFX.pop();mass=Math.max(0,mass-r*.03)}
+ draw1();document.getElementById('bm').textContent=mass.toFixed(1)+' %';if(bub.length||bubOn)raf1=requestAnimationFrame(loop1)}
+function drops(){ac();const r=RATE[rk][lq];bubOn=220;cancelAnimationFrame(raf1);loop1();SFX.click();
+ document.getElementById('bb').textContent=r>=3?'كثيرة جدًا 🫧🫧🫧':r>=1.5?'كثيرة 🫧🫧':r>0?'قليلة جدًا':'لا توجد';
+ document.getElementById('bt').textContent=r>.5?'كيميائية':'لا تفاعل';
+ say(r>=1.5?'فوران! الحمض يذيب كربونات الكالسيوم 🫧':r>0?'تفاعل ضعيف جدًا… الجرانيت مقاوم':'لا فقاعات… الماء وحده لا يتفاعل بسرعة')}
+function reset1(){mass=100;bub=[];bubOn=0;cancelAnimationFrame(raf1);['bb','bt'].forEach(i=>document.getElementById(i).textContent='—');document.getElementById('bm').textContent='100 %';draw1()}
+/* ---------- 2: erosion tray ---------- */
+let veg=0,parts=[],sed=0,running=false,trial=0;grp('veg',v=>{veg=v;draw2()});
+['sl','wt'].forEach(id=>document.getElementById(id).oninput=()=>{document.getElementById('vs').textContent=sl.value;document.getElementById('vw').textContent=wt.value;draw2()});
+function draw2(){const cv=document.getElementById('c2');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,300);
+ x.fillStyle='#F4EEDC';x.fillRect(0,0,w,h);const a=+sl.value*Math.PI/180;const L=w-140,x0=40,y0=h-60,x1=x0+L*Math.cos(a)*1.0,top=y0-L*Math.sin(a)*.9;
+ x.fillStyle='#ced4da';x.fillRect(x0-10,y0,L+60,14);
+ x.beginPath();x.moveTo(x0,y0);x.lineTo(w-60,y0);x.lineTo(w-60,top);x.closePath();const g=x.createLinearGradient(0,top,0,y0);g.addColorStop(0,'#a9744a');g.addColorStop(1,'#7b4f2c');x.fillStyle=g;x.fill();
+ if(veg){x.strokeStyle='#2b8a3e';x.lineWidth=2;for(let i=0;i<26;i++){const t=i/26,px=x0+(w-60-x0)*t+10,py=y0+(top-y0)*t;x.beginPath();x.moveTo(px,py);x.lineTo(px-4,py-12);x.moveTo(px,py);x.lineTo(px+3,py-14);x.stroke();x.strokeStyle='#6b4226';x.beginPath();x.moveTo(px,py);x.lineTo(px,py+14);x.stroke();x.strokeStyle='#2b8a3e'}}
+ x.fillStyle='rgba(120,80,40,.85)';const pile=Math.min(60,sed/4);x.beginPath();x.ellipse(x0+10,y0,30+pile,pile*.45+2,0,Math.PI,0);x.fill();
+ parts.forEach(p=>{x.fillStyle=p.s?'#8a5a2b':'rgba(77,171,247,.85)';x.beginPath();x.arc(p.x,p.y,p.s?2.6:2.2,0,7);x.fill()});
+ x.fillStyle='#3B4A17';x.font='bold 14px Almarai';x.textAlign='left';x.fillText('حوض التجميع',x0-6,y0+32);
+ cv._geo={x0,y0,top,xr:w-60}}
+function pour(){if(running)return;ac();running=true;const G=document.getElementById('c2')._geo||(draw2(),document.getElementById('c2')._geo);const ang=+sl.value,wa=+wt.value;let t=0;SFX.hum();
+ const speed=(.6+ang/20)*(.6+wa*.25);document.getElementById('sp').textContent=speed>2.2?'سريعة 🌊':speed>1.4?'متوسطة':'بطيئة';
+ const rate=(ang/40)*(wa/4)*(veg?.12:1);let got=0;
+ (function step(){t++;if(t<160)for(let i=0;i<wa*2;i++)parts.push({x:G.xr-5-Math.random()*20,y:G.top+Math.random()*8,s:Math.random()<rate*0.9?1:0});
+  parts.forEach(p=>{const k=(p.x-G.x0)/(G.xr-G.x0);p.x-=speed*2.2;p.y=G.y0+(G.top-G.y0)*Math.max(0,k)-3-Math.random()*1.5});
+  const out=parts.filter(p=>p.x<=G.x0+8);out.forEach(p=>{if(p.s){got+=1}});parts=parts.filter(p=>p.x>G.x0+8);sed+=out.filter(p=>p.s).length*1.0;
+  document.getElementById('er').textContent=Math.round(sed)+' g';if(t%9==0)burst(.08,.08,900+Math.random()*500,.6);draw2();
+  if(t<160||parts.length)requestAnimationFrame(step);else{running=false;trial++;document.getElementById('log').insertAdjacentHTML('beforeend',`<tr><td>${trial}</td><td>${ang}°</td><td>${wa}</td><td>${veg?'🌱 نعم':'لا'}</td><td><b>${Math.round(got)}</b></td></tr>`);SFX.ok();say(veg?'الجذور ثبّتت التربة 🌱':got>60?'تعرية كبيرة! 🌊':'جرّبي زيادة الميل أو الماء')}})()}
+function reset2(){sed=0;parts=[];document.getElementById('er').textContent='0 g';document.getElementById('sp').textContent='—';draw2()}
+addEventListener('resize',()=>{draw0();draw1();draw2()});
+setTimeout(()=>{upd0();draw1();draw2()},60);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>
