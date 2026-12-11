@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مهمة المنجم بالواقع المعزز – نشاط المجموعات</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script><script src="assets/live-room.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+.gbar{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 14px;font-weight:900;color:var(--old);box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:15px}
+.gbar i{width:12px;height:12px;border-radius:50%;background:#d9473b;display:inline-block}.gbar i.on{background:#2e9e5b}
+.qcard{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(680px,94vw);z-index:6;background:rgba(255,255,255,.95);border:4px solid #C98B4E;border-radius:24px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.qcard h3{margin:0 0 8px;font-size:19px;color:var(--old);line-height:1.6}
+.qcard .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qcard .opts button{border:3px solid #BFDEDA;background:#fff;border-radius:16px;padding:12px;font-size:17px;font-weight:900;color:#1b2e2d}
+.qcard .opts button.ok{background:#E9F8EF;border-color:#2e9e5b}.qcard .opts button.bad{background:#FDECEB;border-color:#d9473b}
+.qcard .res{margin-top:8px;font-weight:800;font-size:15px;line-height:1.7}
+.join{position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,#E6F4F3,#F8EBDF);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.join .box{background:#fff;border-radius:26px;padding:18px;max-width:640px;width:100%;text-align:center;border:4px solid #C98B4E}
+.join h1{font-size:24px;color:var(--old);margin:6px 0}
+.gpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.gpick button{border:none;border-radius:18px;padding:14px 6px;color:#fff;font-weight:900;font-size:16px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.gpick button b{display:block;font-size:30px}
+.wait{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;background:rgba(255,255,255,.94);border-radius:20px;padding:12px 18px;font-weight:900;color:var(--old);text-align:center}
+</style>
+</head>
+<body>
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا ليظهر السؤال مجسّمًا على الطاولة<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>مهمة المنجم ⛏ نشاط المجموعات<small>العلوم • ثالث متوسط • العناصر الانتقالية</small></b><a href="index.html">⌂</a></div>
+<div class="gbar" id="gbar" style="display:none"><i id="net"></i><span id="gname"></span> • ⭐ <span id="gscore">0</span></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">⇄</button></div>
+<div class="wait" id="wait" style="display:none">⏳ بانتظار المعلمة لبدء السؤال…<br><small style="font-weight:400">وجّهن الكاميرا إلى الطاولة</small></div>
+<div class="qcard" id="qcard" style="display:none"><h3 id="qq"></h3><div class="opts" id="qo"></div><div class="res" id="qr"></div></div>
+<div class="join" id="join"><div class="box">
+ <div class="lv-head"><img src="assets/stk2/duo_c11_10.webp" alt=""><img src="assets/stk2/c11_19.webp" alt=""></div>
+ <h1>مهمة المنجم بالواقع المعزز ⛏</h1>
+ <p>يظهر السؤال مجسّمًا على طاولتكن… تشاورن ثم أجبن، وتظهر إجابتكن مباشرة على شاشة المعلمة.</p>
+ <div id="roomRow" style="margin:8px 0"><input id="room" class="box" inputmode="numeric" placeholder="رمز الحصة" style="width:170px;font-size:22px;text-align:center"></div>
+ <b>اختاري مجموعتك:</b>
+ <div class="gpick" id="gpick"></div>
+ <p style="font-size:13px;margin-top:10px">لا يوجد اتصال؟ <a href="#" onclick="solo();return false">جرّبن الأسئلة بدون اتصال</a></p>
+</div></div>
+<script type="module">
+import {startCam,setUpdater,clearRoot,root} from './assets/arcore.js';
+import {bulb,thermometer,cube,magnet,tower,crystals,beaker,label,glow,THREE} from './assets/tmodels.js';
+const P=new URLSearchParams(location.search);let room=P.get('room')||'',me=null,cur=-1,answered={},score=0,qStart=0,soloMode=false,model=null,react=null;
+document.getElementById('room').value=room;if(room)document.getElementById('roomRow').style.display='none';
+document.getElementById('gpick').innerHTML=GROUPS.map((g,i)=>`<button data-i="${i}" style="background:${g.c}"><b>${g.id}</b>${g.n}</button>`).join('');
+document.querySelectorAll('#gpick button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+function pick(i){room=document.getElementById('room').value.trim();if(!room&&!soloMode){toast('اكتبي رمز الحصة الظاهر على شاشة المعلمة');return}
+  ac();SFX.pop();me=GROUPS[i];document.getElementById('join').remove();document.getElementById('gbar').style.display='flex';document.getElementById('gname').textContent=me.n;
+  startCam();showIdle();if(soloMode){show(0);return}
+  ROOM.send(room,{t:'join',g:me.id});
+  ROOM.history(room).then(h=>{const qs=h.filter(m=>m.t==='q');const mine=h.filter(m=>m.t==='ans'&&m.g===me.id);mine.forEach(m=>{answered[m.i]=m;score+=m.s||0});document.getElementById('gscore').textContent=score;if(qs.length)apply(qs[qs.length-1])});
+  ROOM.listen(room,m=>{if(m.t==='q'||m.t==='end'||m.t==='reveal')apply(m)},on=>document.getElementById('net').classList.toggle('on',on));
+}
+window.solo=()=>{soloMode=true;document.getElementById('roomRow').style.display='none';toast('اختاري مجموعتك للتجربة بدون اتصال')};
+function apply(m){if(m.t==='end'){showEnd();return}if(m.t==='reveal'){return}if(m.t==='q'){qStart=m.ts||Date.now();show(m.i)}}
+function showIdle(){clearRoot();const c=cube(me.id,'',parseInt(me.c.slice(1),16));root.add(c);const g=glow(0xfff3c4,3,.5);root.add(g);setUpdater((dt)=>{c.rotation.y+=dt;c.rotation.x+=dt*.4});document.getElementById('wait').style.display='block';document.getElementById('qcard').style.display='none'}
+function buildModel(kind){clearRoot();react=null;let upd=()=>{};
+  if(kind==='bulb'){model=bulb();root.add(model);upd=dt=>model.userData.tick(dt);react=ok=>model.userData.set(ok)}
+  if(kind==='thermo'){model=thermometer();root.add(model);upd=dt=>model.userData.tick(dt);react=ok=>model.userData.set(ok?.8:.05,ok?0xd6dbe0:0xd9473b)}
+  if(kind==='magnet'){model=magnet();model.rotation.z=Math.PI;model.position.y=2.6;root.add(model);const cs=[['Fe',26,0xb6bec6],['Co',27,0x6f9be0],['Ni',28,0x8fc79f],['Cu',29,0xd08a50]].map(([s,n,c],i)=>{const m=cube(s,n,c);m.position.set(-2.4+i*1.6,-2.3,0);root.add(m);return m});let pull=0;
+    upd=dt=>{if(pull){cs.forEach((m,i)=>{if(i<3){m.position.lerp(new THREE.Vector3([-1.2,0,1.2][i],[.5,.1,.5][i],0),dt*2)}else m.position.x+=Math.sin(performance.now()/60)*.01})}};react=ok=>{pull=1;if(!ok){model.rotation.z=.2}}}
+  if(kind==='tower'){model=tower();root.add(model);let w=0,ok1=null;upd=dt=>{if(ok1===false){w+=dt;model.rotation.z=Math.sin(w*8)*.08*Math.max(0,1-w/2)}if(ok1===true){model.rotation.y+=dt*.6}};react=ok=>{ok1=ok;if(ok){const g=glow(0xfff3c4,5,.7);g.position.y=4;root.add(g)}}}
+  if(kind==='crystals'){model=crystals();root.add(model);let sp=.3;upd=dt=>{model.rotation.y+=dt*sp};react=ok=>{if(ok){sp=2;const g=glow(0xffffff,5,.6);root.add(g)}else model.traverse(o=>{if(o.material&&o.material.color)o.material.color.set(0x888888)})}}
+  if(kind==='beaker'){model=beaker();root.add(model);model.userData.setRate(.04);upd=dt=>model.userData.tick(dt);react=ok=>model.userData.setRate(ok?1.2:.08,true)}
+  setUpdater(upd)}
+function show(i){if(i<0||i>=QS.length)return;cur=i;const Q=QS[i];document.getElementById('wait').style.display='none';buildModel(Q.m);SFX.pop();
+  const qc=document.getElementById('qcard');qc.style.display='block';document.getElementById('qq').textContent=`السؤال ${i+1}: ${Q.q}`;
+  const done=answered[i];document.getElementById('qr').innerHTML=done?(done.ok?'✓ أرسلتنّ إجابة صحيحة':'✗ أرسلتنّ إجابتكن'):'';
+  document.getElementById('qo').innerHTML=Q.o.map((o,k)=>`<button data-k="${k}" ${done?'disabled':''} class="${done&&done.a===k?(done.ok?'ok':'bad'):''}">${o}</button>`).join('');
+  document.querySelectorAll('#qo button').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
+  if(done&&react)react(done.ok);if(soloMode)qStart=Date.now()}
+async function answer(k,b){const i=cur;if(answered[i])return;const Q=QS[i];const ok=k===Q.a;const sec=Math.round((Date.now()-qStart)/1000);const s=scoreOf(ok,sec);
+  answered[i]={i,a:k,ok,s};score+=s;document.getElementById('gscore').textContent=score;document.querySelectorAll('#qo button').forEach(x=>x.disabled=true);b.classList.add(ok?'ok':'bad');
+  if(ok){SFX.ok();confetti(60)}else{SFX.no()}react&&react(ok);
+  document.getElementById('qr').innerHTML=(ok?`✓ أحسنتنّ! +${s} نقطة • `:'✗ ليست الإجابة الصحيحة • ')+Q.why;
+  if(soloMode){setTimeout(()=>{if(i+1<QS.length)show(i+1);else showEnd()},3500);return}
+  const sent=await ROOM.send(room,{t:'ans',g:me.id,i,a:k,ok,sec,s});if(!sent)toast('⚠ تعذّر الإرسال… تحققي من الإنترنت');else toast('📤 وصلت إجابتكن للمعلمة')}
+function showEnd(){clearRoot();const g=glow(0xffe08a,6,.8);root.add(g);root.add(label('⭐ '+score+' نقطة','#1b2e2d','rgba(255,246,217,.95)',1.6));setUpdater(null);SFX.win();confetti(160);
+  const qc=document.getElementById('qcard');qc.style.display='block';document.getElementById('qq').textContent=`🏁 انتهت المهمة يا ${me.n}!`;document.getElementById('qo').innerHTML='';document.getElementById('qr').innerHTML=`مجموع نقاطكن: ${score} • تابعن الترتيب على شاشة المعلمة 🏆`}
+</script>
+</body>
+</html>

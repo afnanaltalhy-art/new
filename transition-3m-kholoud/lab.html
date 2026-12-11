@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر مهندسة المنجم 🔬 العناصر الانتقالية</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.cv{width:100%;border-radius:18px;border:3px solid #BFDEDA;background:#EAF6F4;display:block}
+.pane{display:none}.pane.on{display:block;animation:pop .4s}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stats div{flex:1;min-width:110px;background:#fff;border:2px solid #BFDEDA;border-radius:14px;padding:8px;text-align:center;font-size:13px}
+.stats b{display:block;font-size:21px;color:var(--old)}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sel button{border:2px solid #BFDEDA;background:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:14px;color:var(--old)}
+.sel button.on{background:var(--ol);color:#fff;border-color:var(--ol)}
+label.r{display:block;font-weight:800;font-size:14px;margin-top:6px}
+input[type=range]{width:100%;accent-color:#B4622E}
+details{margin-top:6px}summary{cursor:pointer;color:#9A5A2B;font-weight:800}
+.rec{background:#FFF6D9;border:2px dashed #C98B4E;border-radius:14px;padding:8px;margin-top:8px;font-weight:800;text-align:center}
+</style>
+</head>
+<body data-decor="t2_07,t2_08,g9_00,t1x_31,h13_09,t2_05">
+<div class="bgimg" style="background-image:url(assets/img/map.webp)"></div>
+<script>header('مختبر مهندسة المنجم 🔬','جرّبي… أخطئي… أعيدي… واكسري الرقم القياسي! • العناصر الانتقالية')</script>
+<div class="wrap">
+<div class="tabs" id="tabs"><button class="on" data-p="0">⚡ فتيل المصباح</button><button data-p="1">🌡 مقياس الحرارة</button><button data-p="2">🧪 سباق المحفّزات</button></div>
+
+<div class="card pane on" id="p0">
+<h2>⚡ أيّ فلز يصلح فتيلًا للمصباح؟</h2>
+<p>اختاري الفلز، ثم ارفعي شدة التيار تدريجيًا… كلما زاد التيار ارتفعت حرارة الفتيل وزاد توهّجه. هل يصمد أم ينصهر؟</p>
+<div class="sel" id="fm"></div>
+<label class="r">شدة التيار: <span id="vi">0</span>%</label><input type="range" id="cur" min="0" max="100" value="0">
+<canvas class="cv" id="c0" height="300"></canvas>
+<div class="stats"><div>حرارة الفتيل<b id="ft">25 °س</b></div><div>درجة انصهار الفلز<b id="fmp">—</b></div><div>الإضاءة<b id="fl">0 %</b></div><div>الحالة<b id="fs">سليم</b></div></div>
+<div class="row"><button class="btn w" onclick="newFil()">↺ فتيل جديد</button></div>
+<table class="t" style="margin-top:8px"><thead><tr><th>الفلز</th><th>درجة الانصهار</th><th>أعلى إضاءة وصلتِ إليها</th><th>النتيجة</th></tr></thead><tbody id="flog"></tbody></table>
+<div class="note">❓ لماذا يُصنع فتيل المصباح من التنجستن؟ <details><summary>💡 الإجابة</summary>لأن له أعلى درجة انصهار بين الفلزات (3410°س)، فيتوهّج بشدة دون أن ينصهر عند مرور التيار الكهربائي فيه. أما الفلزات الأخرى فتنصهر قبل أن تعطي إضاءة كافية.</details></div>
+</div>
+
+<div class="card pane" id="p1">
+<h2>🌡 أيّ فلز يصلح لمقياس الحرارة؟</h2>
+<p>اختاري الفلز داخل الأنبوب، ثم غيّري درجة حرارة الوسط… هل يتمدد ويتحرك في الأنبوب؟</p>
+<div class="sel" id="tm"></div>
+<label class="r">درجة حرارة الوسط: <span id="vt">25</span> °س</label><input type="range" id="tmp" min="-60" max="120" value="25">
+<canvas class="cv" id="c1" height="300"></canvas>
+<div class="stats"><div>حالة الفلز<b id="ts">—</b></div><div>قراءة المقياس<b id="tr">—</b></div></div>
+<div class="note">❓ لماذا يتجمّد الزئبق عند −50°س؟ وما خطورته؟ <details><summary>💡 الإجابة</summary>لأن درجة انصهار الزئبق −39°س، فيكون صلبًا تحتها. وهو الفلز الوحيد السائل في درجة حرارة الغرفة، لذلك يدخل في مقاييس الحرارة والضغط الجوي. لكنه سامّ كغيره من العناصر الثقيلة؛ فلا نلمسه ولا نستنشق بخاره إذا انكسر المقياس.</details></div>
+</div>
+
+<div class="card pane" id="p2">
+<h2>🧪 سباق المحفّزات: من تحصل على 50 mL من الأكسجين أسرع؟</h2>
+<p>فوق أكسيد الهيدروجين يتحلّل ببطء إلى ماء وأكسجين. اختاري العامل المحفّز وكميته، ثم ابدئي السباق… وتحقّقي: هل تغيّرت كتلة المحفّز؟</p>
+<div class="sel" id="cm"></div>
+<label class="r">كمية المحفّز: <span id="vm">0.5</span> g</label><input type="range" id="amt" min="0.1" max="2" step="0.1" value="0.5">
+<canvas class="cv" id="c2" height="300"></canvas>
+<div class="stats"><div>حجم الأكسجين<b id="ov">0 mL</b></div><div>الزمن<b id="ot">0 ث</b></div><div>كتلة المحفّز بعد التفاعل<b id="om">—</b></div></div>
+<div class="row"><button class="btn g" onclick="race()">▶ ابدئي السباق</button><button class="btn w" onclick="reset2()">↺ من جديد</button></div>
+<div class="rec" id="rec">🏆 الرقم القياسي: لم يُسجَّل بعد • التحدّي: أسرع زمن بأقل كمية!</div>
+<table class="t" style="margin-top:8px"><thead><tr><th>#</th><th>المحفّز</th><th>الكمية</th><th>الزمن</th><th>نقاط التحدّي</th></tr></thead><tbody id="clog"></tbody></table>
+<div class="note">❓ ما الدليل على أن المادة عامل محفّز؟ <details><summary>💡 الإجابة</summary>زادت سرعة التفاعل كثيرًا، وبقيت كتلة المادة كما هي بعد التفاعل؛ فالعامل المحفّز يزيد سرعة التفاعل دون أن يتغيّر. ومن العناصر الانتقالية العاملة محفّزات: مجموعة البلاتين والنيكل والكوبالت والخارصين، ومركّبات المنجنيز.</details></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.p));SFX.click();d0();d1();d2()});
+function sel(id,list,cb,start=0){const e=document.getElementById(id);e.innerHTML=list.map((l,i)=>`<button data-i="${i}" class="${i===start?'on':''}">${l}</button>`).join('');e.querySelectorAll('button').forEach(b=>b.onclick=()=>{e.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SFX.click();cb(+b.dataset.i)})}
+/* ---------- 0 filament ---------- */
+const FM=[['التنجستن W',3410,'#9aa3ab'],['الحديد Fe',1538,'#8d99a6'],['النحاس Cu',1085,'#c8743a'],['الذهب Au',1064,'#d4a72c'],['الخارصين Zn',420,'#b9c2c9'],['الزئبق Hg',-39,'#d6dbe0']];
+let fi=0,T0=25,melted=false,best=0,logged={};
+sel('fm',FM.map(f=>f[0]),i=>{fi=i;newFil()});
+const curS=document.getElementById('cur');curS.oninput=()=>{document.getElementById('vi').textContent=curS.value;upd0()};
+function newFil(){melted=false;best=0;curS.value=0;document.getElementById('vi').textContent=0;upd0();if(FM[fi][1]<25){melted=true;document.getElementById('fs').textContent='سائل! لا يمكن صنع سلك منه';say('الزئبق سائل في درجة حرارة الغرفة… لا يصلح فتيلًا 💧');d0()}}
+function upd0(){ac();const f=FM[fi];const T=Math.round(25+curS.value/100*3000);if(!melted&&T>=f[1]&&f[1]>25){melted=true;SFX.zap();SFX.no();say(`انصهر فتيل ${f[0]} عند ${f[1]}°س! 💥`);logRow(f,best,'انصهر ✗')}
+  const glowP=melted?0:Math.max(0,Math.round((T-500)/25));if(!melted)best=Math.max(best,glowP);if(!melted&&curS.value==100&&fi===0){if(!logged[0]){SFX.win();confetti(120);say('صمد التنجستن وأضاء بأقصى قوة! 💡')}logRow(f,best,'صمد ✓')}
+  document.getElementById('ft').textContent=(melted?'—':T+' °س');document.getElementById('fmp').textContent=f[1]+' °س';document.getElementById('fl').textContent=glowP+' %';document.getElementById('fs').textContent=melted?(f[1]<25?'سائل':'انصهر 💥'):'سليم';if(T>600&&!melted&&Math.random()<.3)SFX.hum();d0(T)}
+function logRow(f,b,r){if(logged[f[0]+r])return;logged[f[0]+r]=1;if(r.includes('صمد'))logged[0]=1;document.getElementById('flog').insertAdjacentHTML('beforeend',`<tr><td>${f[0]}</td><td>${f[1]}°س</td><td>${b}%</td><td><b>${r}</b></td></tr>`)}
+function d0(T=25){const cv=document.getElementById('c0');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,300);x.fillStyle='#10302f';x.fillRect(0,0,w,h);
+  const cx=w/2,cy=130,k=melted?0:Math.max(0,(T-500)/2500);
+  const g=x.createRadialGradient(cx,cy,5,cx,cy,60+260*k);g.addColorStop(0,`rgba(255,230,150,${Math.min(1,k*1.2)})`);g.addColorStop(1,'rgba(255,200,100,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.strokeStyle='rgba(220,240,240,.7)';x.lineWidth=3;x.beginPath();x.arc(cx,cy,95,Math.PI*.72,Math.PI*2.28);x.stroke();
+  x.fillStyle='#8d939a';x.fillRect(cx-45,cy+85,90,60);for(let i=0;i<4;i++){x.fillStyle='#6b7177';x.fillRect(cx-45,cy+92+i*12,90,4)}
+  x.strokeStyle='#999';x.lineWidth=3;x.beginPath();x.moveTo(cx-35,cy+85);x.lineTo(cx-35,cy+10);x.moveTo(cx+35,cy+85);x.lineTo(cx+35,cy+10);x.stroke();
+  const f=FM[fi];const col=melted?'#444':(k>0?`rgb(255,${Math.round(150+100*k)},${Math.round(80*k)})`:f[2]);x.strokeStyle=col;x.lineWidth=3;x.beginPath();
+  if(melted&&f[1]>25){x.moveTo(cx-35,cy+10);x.lineTo(cx-12,cy+20);x.moveTo(cx+35,cy+10);x.lineTo(cx+14,cy+24);x.stroke();x.fillStyle='#ff8a3d';for(let i=0;i<6;i++){x.beginPath();x.arc(cx-20+i*8,cy+70+((i*13)%20),3,0,7);x.fill()}}
+  else if(!(melted&&f[1]<25)){for(let i=0;i<=40;i++){const t=i/40;x.lineTo(cx-35+70*t,cy+10+6*Math.sin(t*Math.PI*12))}x.stroke()}
+  else{x.fillStyle='#d6dbe0';x.beginPath();x.ellipse(cx,cy+80,30,8,0,0,7);x.fill()}
+  x.fillStyle='#fff';x.font='bold 16px Almarai';x.textAlign='center';x.fillText(f[0],cx,h-14)}
+/* ---------- 1 thermometer ---------- */
+const TM=[['الزئبق Hg',-39,357,'#cfd6dc'],['الحديد Fe',1538,2862,'#8d99a6'],['الكروم Cr',1907,2671,'#b9c2c9'],['النحاس Cu',1085,2562,'#c8743a']];let ti=0;
+sel('tm',TM.map(t=>t[0]),i=>{ti=i;upd1()});const tS=document.getElementById('tmp');tS.oninput=()=>{document.getElementById('vt').textContent=tS.value;upd1()};
+function upd1(){const t=+tS.value,m=TM[ti];const liquid=t>m[1]&&t<m[2];document.getElementById('ts').textContent=liquid?'سائل ✓':'صلب';document.getElementById('tr').textContent=liquid?t+' °س':'لا يتحرك ✗';
+  if(ti===0&&!liquid){say('تجمّد الزئبق تحت −39°س! ❄')}else if(ti===0){}else say(m[0]+' صلب في هذه الحرارة… لا يتمدد في الأنبوب');d1()}
+function d1(){const cv=document.getElementById('c1');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,300);const t=+tS.value,m=TM[ti];const liquid=t>m[1]&&t<m[2];
+  const bg=x.createLinearGradient(0,0,w,0);bg.addColorStop(0,t<0?'#cfe8ff':'#fff1e0');bg.addColorStop(1,t>60?'#ffd8c0':'#eaf6f4');x.fillStyle=bg;x.fillRect(0,0,w,h);
+  const cx=w/2,top=30,bot=230;x.fillStyle='rgba(255,255,255,.85)';x.strokeStyle='#557';x.lineWidth=2;x.beginPath();x.roundRect(cx-14,top,28,bot-top,14);x.fill();x.stroke();
+  x.beginPath();x.arc(cx,bot+22,26,0,7);x.fillStyle=m[3];x.fill();x.stroke();
+  const lev=liquid?Math.max(0,Math.min(1,(t+40)/160)):(ti===0?0.02:0);x.fillStyle=m[3];x.fillRect(cx-7,bot-(bot-top-10)*lev,14,(bot-top-10)*lev+5);
+  x.fillStyle='#223';x.font='12px Almarai';x.textAlign='left';for(let v=-40;v<=120;v+=20){const y=bot-(bot-top-10)*((v+40)/160);x.fillRect(cx+16,y,10,2);x.fillText(v,cx+30,y+4)}
+  if(!liquid){x.fillStyle='#d9473b';x.font='bold 18px Almarai';x.textAlign='center';x.fillText(ti===0?'❄ متجمّد':'صلب – لا يتمدد في الأنبوب',cx,h-10)}}
+/* ---------- 2 catalyst race ---------- */
+const CM=[['بدون محفّز',0,'#ccc'],['ثاني أكسيد المنجنيز (Mn)',1,'#2b2b2b'],['البلاتين Pt',1.6,'#b9c2c9'],['النيكل Ni',.6,'#8fc79f'],['ملح الطعام',0,'#fff']];
+let ci=1,vol=0,tt=0,run=false,trial=0,record=null;sel('cm',CM.map(c=>c[0]),i=>{ci=i;reset2()},1);
+const aS=document.getElementById('amt');aS.oninput=()=>{document.getElementById('vm').textContent=(+aS.value).toFixed(1);d2()};
+function rate(){const c=CM[ci];return .25+c[1]*6*Math.sqrt(+aS.value)}
+function race(){if(run)return;ac();reset2(true);run=true;let last=performance.now();SFX.click();
+  (function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt*4;vol=Math.min(50,vol+rate()*dt*4);if(Math.random()<rate()/12)SFX.pop();
+    document.getElementById('ov').textContent=vol.toFixed(1)+' mL';document.getElementById('ot').textContent=tt.toFixed(1)+' ث';d2();
+    if(vol>=50||tt>=180){run=false;finish();return}requestAnimationFrame(step)})(last)}
+function finish(){const c=CM[ci],a=+aS.value;trial++;const done=vol>=50;document.getElementById('om').textContent=c[1]?a.toFixed(1)+' g (لم تتغيّر ✓)':(ci===4?a.toFixed(1)+' g (ليس محفّزًا)':'—');
+  const pts=done&&c[1]?Math.round(1000/(tt*a)):0;document.getElementById('clog').insertAdjacentHTML('beforeend',`<tr><td>${trial}</td><td>${c[0]}</td><td>${c[1]||ci===4?a.toFixed(1)+' g':'—'}</td><td>${done?tt.toFixed(1)+' ث':'لم يكتمل خلال 180 ث'}</td><td><b>${pts}</b></td></tr>`);
+  if(pts&&(!record||pts>record)){record=pts;document.getElementById('rec').innerHTML=`🏆 رقم قياسي جديد: ${pts} نقطة (${c[0]} • ${a.toFixed(1)} g • ${tt.toFixed(1)} ث) — هل تستطيعين كسره؟`;SFX.win();confetti(120)}else if(done)SFX.ok();else{SFX.no();say('التفاعل بطيء جدًا… جرّبي عاملًا محفّزًا!')}}
+function reset2(keep){vol=0;tt=0;run=false;if(!keep)document.getElementById('om').textContent='—';document.getElementById('ov').textContent='0 mL';document.getElementById('ot').textContent='0 ث';d2()}
+function d2(){const cv=document.getElementById('c2');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,300);x.fillStyle='#EAF6F4';x.fillRect(0,0,w,h);
+  const bx=w*.28,by=230;x.strokeStyle='#557';x.lineWidth=3;x.beginPath();x.moveTo(bx-60,by-140);x.lineTo(bx-55,by);x.lineTo(bx+55,by);x.lineTo(bx+60,by-140);x.stroke();
+  x.fillStyle='rgba(150,205,255,.55)';x.fillRect(bx-56,by-80,112,78);if(CM[ci][1]||ci===4){x.fillStyle=CM[ci][2];x.beginPath();x.ellipse(bx,by-6,30*Math.sqrt(+aS.value),6,0,0,7);x.fill()}
+  const r=run?rate():0;x.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<Math.min(60,r*6);i++){x.beginPath();x.arc(bx-45+Math.random()*90,by-10-Math.random()*70,2+Math.random()*3,0,7);x.fill()}
+  x.strokeStyle='#557';x.beginPath();x.moveTo(bx,by-140);x.lineTo(bx,by-170);x.lineTo(w*.66,by-170);x.lineTo(w*.66,by-120);x.stroke();
+  const gx=w*.66,gy=40,gh=200;x.strokeStyle='#557';x.strokeRect(gx-25,gy,50,gh);x.fillStyle='rgba(180,98,46,.18)';x.fillRect(gx-24,gy+gh-gh*vol/50,48,gh*vol/50);
+  x.fillStyle='#223';x.font='12px Almarai';x.textAlign='left';for(let v=0;v<=50;v+=10){const y=gy+gh-gh*v/50;x.fillRect(gx+25,y,8,2);x.fillText(v+' mL',gx+36,y+4)}
+  x.textAlign='center';x.font='bold 14px Almarai';x.fillText('H₂O₂ → H₂O + O₂',bx,by+24);x.fillText('غاز الأكسجين',gx,gy+gh+20)}
+addEventListener('resize',()=>{d0();d1();d2()});setTimeout(()=>{newFil();upd1();d2()},80);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

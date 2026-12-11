@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الواقع المعزز – العناصر الانتقالية ⚙</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-winstart="1">
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا لتظهر الفلزات على طاولتك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>الواقع المعزز ⚙ العناصر الانتقالية<small>العلوم • ثالث متوسط • المعلمة: أ. خلود المطيري</small></b><a href="index.html">⌂</a></div>
+<div class="artabs" id="artabs"></div>
+<div class="chips" id="chips"></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">⇄</button><button onclick="snap()">📸</button></div>
+<div class="arcard" id="arcard"></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="lv-head"><img src="assets/stk2/t2_09.webp" alt=""><img src="assets/stk2/c11_19.webp" alt=""><img src="assets/stk2/t2_18.webp" alt=""><img src="assets/stk2/girl_g_present.webp" alt=""></div><h1>منجم الفلزات على طاولتك</h1><p>وجّهي الكاميرا إلى المكتب…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الجولة ▶</button></div>
+<script type="module">
+import {setUpdater,root} from './assets/arcore.js';
+import {arUI} from './assets/arui.js';
+import {bulb,thermometer,cube,magnet,tower,crystals,beaker,label,glow,THREE} from './assets/tmodels.js';
+const SCENES=[
+{tab:'① الجدول الدوري',title:'🧱 أين تقع العناصر الانتقالية؟',text:'هذا الجدول الدوري مجسّمًا… اضغطي المنطقة لتبرز عناصرها.',
+ quiz:{q:'العناصر الانتقالية تشغل المجموعات:',o:['3 – 12','1 – 2','13 – 18'],a:0,why:'وجميعها فلزات.'},
+ build(api){const cells=[];const L=[[0,0],[17,0],[0,1],[1,1],[12,1],[13,1],[14,1],[15,1],[16,1],[17,1],[0,2],[1,2],[12,2],[13,2],[14,2],[15,2],[16,2],[17,2]];for(let r=3;r<7;r++)for(let c=0;c<18;c++)L.push([c,r]);
+  L.forEach(([c,r])=>{const t=(c>=2&&c<=11)?1:0;const m=new THREE.Mesh(new THREE.BoxGeometry(.32,.32,.32),new THREE.MeshStandardMaterial({color:t?0xb4622e:(c<2?0x5b7fa8:0x2e7d7a),metalness:.4,roughness:.4}));m.position.set((8.5-c)*.36,(3-r)*.36+.4,0);m.userData={t,c,r};root.add(m);cells.push(m)});
+  const lab=label('المجموعات 3 – 12','#fff','rgba(180,98,46,.9)',.9);lab.position.y=1.9;root.add(lab);let mode=1;
+  api.chipSet(['1–2 الممثلة','3–12 الانتقالية','13–18 الممثلة','ثلاثية الحديد'],i=>{mode=i;api.setText(['عناصر ممثلة نشطة: الفلزات القلوية والقلوية الأرضية.','العناصر الانتقالية: جميعها فلزات، ولا يحكم خصائصها نمط تغيّر واضح.','عناصر ممثلة: فلزات وأشباه فلزات ولافلزات وغازات نبيلة.','Fe 26 • Co 27 • Ni 28 في الدورة الرابعة: خصائص مغناطيسية.'][i])},1);
+  setUpdater((dt,t)=>{cells.forEach(m=>{const {c,r}=m.userData;const on=mode===0?c<2:mode===1?(c>=2&&c<=11):mode===2?c>=12:(r===3&&c>=7&&c<=9);m.position.z+=((on?.45+.08*Math.sin(t*3+c):0)-m.position.z)*Math.min(1,dt*6)})})}},
+{tab:'② ثلاثية الحديد',title:'🧲 من يجذب المغناطيس؟',text:'قرّبي المغناطيس من الفلزات الأربعة وراقبي…',
+ quiz:{q:'لماذا لم يُجذب النحاس؟',o:['ليس من ثلاثية الحديد','لأنه ثقيل','لأنه سائل'],a:0,why:'الخصائص المغناطيسية لثلاثية الحديد Fe, Co, Ni.'},
+ build(api){const mg=magnet();mg.rotation.z=Math.PI;mg.position.y=2.9;root.add(mg);const cs=[['Fe',26,0xb6bec6],['Co',27,0x6f9be0],['Ni',28,0x8fc79f],['Cu',29,0xd08a50]].map(([s,n,c],i)=>{const m=cube(s,n,c);m.position.set(-2.4+i*1.6,-1.8,0);root.add(m);return m});let pull=0;
+  window._mg=()=>{pull=1;SFX.zap();api.setText('✨ جُذب الحديد والكوبالت والنيكل… وبقي النحاس مكانه!')};window._mr=()=>{pull=0;cs.forEach((m,i)=>m.position.set(-2.4+i*1.6,-1.8,0));api.setText('قرّبي المغناطيس مرة أخرى.')};
+  setUpdater(dt=>{if(pull)cs.forEach((m,i)=>{if(i<3)m.position.lerp(new THREE.Vector3([-1.2,0,1.2][i],[.75,.35,.75][i],0),dt*2.5)})})},
+ actions:[{l:'🧲 قرّبي المغناطيس',c:'b',f(){_mg()}},{l:'↺',f(){_mr()}}]},
+{tab:'③ فتيل المصباح',title:'💡 اختاري فلز الفتيل',text:'اختاري الفلز ثم أشعلي المصباح.',
+ quiz:{q:'درجة انصهار التنجستن:',o:['3410°س','−39°س','100°س'],a:0,why:'أعلى درجة انصهار بين الفلزات.'},
+ build(api){const b=bulb();root.add(b);let ch=0;const N=['التنجستن W','النحاس Cu','الخارصين Zn'];api.chipSet(N,i=>{ch=i;b.userData.reset();api.setText('الفتيل الآن من '+N[i]+' … أشعلي المصباح!')},0);
+  window._rb=()=>{b.userData.reset();api.setText('فتيل جديد… أشعلي المصباح!')};window._on=()=>{b.userData.set(ch===0);if(ch===0){SFX.hum();api.setText('💡 أضاء التنجستن بقوة دون أن ينصهر (3410°س).')}else{SFX.zap();api.setText('💥 انصهر الفتيل! درجة انصهار '+N[ch]+' أقل من حرارة الفتيل.')}};
+  setUpdater(dt=>b.userData.tick(dt))},
+ actions:[{l:'⚡ أشعلي المصباح',c:'b',f(){_on()}},{l:'↺',f(){_rb()}}]},
+{tab:'④ الزئبق',title:'🌡 الفلز السائل',text:'غيّري حرارة الوسط وراقبي عمود الزئبق.',
+ quiz:{q:'لماذا نحذر عند انكسار مقياس زئبقي؟',o:['الزئبق سامّ','لأنه ثقيل','لأنه ملوّن'],a:0,why:'الزئبق وبخاره سامّان.'},
+ build(api){const t=thermometer();root.add(t);api.chipSet(['−50°س','0°س','25°س','90°س'],i=>{const v=[-50,0,25,90][i];t.userData.set(v<-39?.02:(v+40)/160);api.setText(v<-39?'❄ تجمّد الزئبق! درجة انصهاره −39°س.':'الزئبق سائل… يتمدد ويرتفع مع الحرارة ('+v+'°س).')},2);t.userData.set(.4);setUpdater(dt=>t.userData.tick(dt))}},
+{tab:'⑤ العامل المحفّز',title:'🧪 سرّعي التفاعل',text:'فوق أكسيد الهيدروجين يتحلّل ببطء… أضيفي العامل المحفّز.',
+ quiz:{q:'بعد انتهاء التفاعل، كتلة العامل المحفّز:',o:['لا تتغيّر','تزداد','تختفي'],a:0,why:'يزيد سرعة التفاعل دون أن يتغيّر.'},
+ build(api){const bk=beaker();root.add(bk);bk.userData.setRate(.04);window._cat=()=>{bk.userData.setRate(1.3,true);SFX.pop();api.setText('🫧 تسارعت الفقاعات (أكسجين)! والمسحوق باقٍ كما هو: عامل محفّز.')};window._nc=()=>{bk.userData.setRate(.04,false);api.setText('بدون محفّز: فقاعات قليلة جدًا.')};setUpdater(dt=>bk.userData.tick(dt))},
+ actions:[{l:'⚗ أضيفي المحفّز',c:'b',f(){_cat()}},{l:'↺',f(){_nc()}}]},
+{tab:'⑥ الفولاذ والكروم',title:'🏗 من المنجم إلى المدينة',text:'اختاري: برج من الفولاذ، أو بلورات الألوان.',
+ build(api){let cur=null;const show=i=>{if(cur)root.remove(cur);cur=i?crystals():tower();root.add(cur);api.setText(i?'الكروم (chroma = اللون): تتّحد العناصر الانتقالية فتكوّن مواد ذات ألوان لامعة.':'الفولاذ = الحديد + الكربون + فلزات أخرى؛ قوي ومتين، تُبنى منه الجسور وناطحات السحاب.')};api.chipSet(['🏗 برج الفولاذ','💎 بلورات الكروم'],show,0);show(0);setUpdater(dt=>{if(cur)cur.rotation.y+=dt*.3})}}
+];
+arUI(SCENES);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

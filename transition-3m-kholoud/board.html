@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المجموعات الحية – العناصر الانتقالية</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live-room.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<style>
+body{background:linear-gradient(160deg,#E6F4F3,#F8EBDF)}
+.wrap{max-width:1200px}
+.top2{display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:stretch}
+.codebox{background:#1E5B5A;color:#fff;border-radius:22px;padding:12px;text-align:center;border:4px solid #C98B4E}
+.codebox big{display:block;font-size:52px;font-weight:900;letter-spacing:6px;color:#FFE3B8}
+#qrc{background:#fff;padding:8px;border-radius:12px;display:inline-block;margin-top:6px}
+.qpanel{background:#fff;border-radius:22px;padding:14px;border:3px solid #BFDEDA}
+.qpanel h2{margin:0 0 6px;font-size:22px;color:#1E5B5A}
+.qpanel .q{font-size:22px;font-weight:900;line-height:1.6;color:#1b2e2d}
+.qpanel .ops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.qpanel .ops span{background:#EAF6F4;border-radius:12px;padding:8px;text-align:center;font-weight:800}
+.qpanel .ops span.ans{background:#E9F8EF;outline:3px solid #2e9e5b}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.gc{border-radius:22px;padding:12px;color:#fff;min-height:150px;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.15);transition:.3s;opacity:.35;filter:grayscale(.6)}
+.gc.on{opacity:1;filter:none}
+.gc h3{margin:0;font-size:22px}.gc .sym{position:absolute;left:12px;top:8px;font-size:40px;font-weight:900;opacity:.35}
+.gc .st{margin-top:10px;font-size:20px;font-weight:900;background:rgba(255,255,255,.22);border-radius:14px;padding:8px;text-align:center}
+.gc .pts{font-size:16px;margin-top:6px}
+.gc.flash{animation:pop .5s}
+.gc .dots{display:flex;gap:4px;margin-top:6px}.gc .dots i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.3)}.gc .dots i.ok{background:#b7f5c8}.gc .dots i.no{background:#ffb3ad}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.pod{display:none;margin-top:12px}.pod.on{display:block}
+.pod .row{display:flex;justify-content:center;align-items:flex-end;gap:12px}
+.pod .p{width:170px;border-radius:16px 16px 0 0;color:#fff;text-align:center;font-weight:900;padding:10px}
+.net{font-size:13px}.net i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d9473b;margin-inline-end:4px}.net i.on{background:#2e9e5b}
+</style>
+</head>
+<body>
+<script>header('لوحة المجموعات الحية 🖥','مهمة المنجم بالواقع المعزز • العناصر الانتقالية • ثالث متوسط')</script>
+<div class="wrap">
+<div class="top2">
+ <div class="codebox">رمز الحصة<big id="code">----</big><div id="qrc"></div><div style="font-size:13px;margin-top:6px">امسحن الباركود بالآيباد</div>
+  <div class="net" style="margin-top:6px"><i id="net"></i><span id="nett">جارٍ الاتصال…</span></div>
+  <button class="btn w" style="margin-top:8px;font-size:13px;padding:6px 10px" onclick="newRoom()">↺ رمز جديد لحصة جديدة</button></div>
+ <div class="qpanel"><h2 id="qh">جاهزة للبدء 🚀</h2><div class="q" id="qt">عندما تنضمّ المجموعات تضيء بطاقاتها في الأسفل… ثم اضغطي «ابدئي السؤال الأول».</div><div class="ops" id="qops"></div>
+  <div class="ctl"><button class="btn g" id="bNext" onclick="next()">▶ ابدئي السؤال الأول</button><button class="btn" onclick="reveal()">👁 اكشفي الإجابة</button><button class="btn r" onclick="finish()">🏆 النتائج النهائية</button></div></div>
+</div>
+<div class="grid6" id="grid"></div>
+<div class="pod card" id="pod"><h2 style="justify-content:center">🏆 ترتيب المجموعات</h2><div class="row" id="podrow"></div></div>
+</div>
+<script>
+const URLG=location.href.replace(/board\.html.*$/,'groups.html');
+let code=localStorage.getItem('trx_room');if(!code){code=String(Math.floor(1000+Math.random()*9000));localStorage.setItem('trx_room',code)}
+let cur=-1,qts=0,state={};GROUPS.forEach(g=>state[g.id]={on:false,ans:{},score:0});
+let _nr=0;function newRoom(){if(Date.now()-_nr>3000){_nr=Date.now();toast('اضغطي مرة ثانية للتأكيد');return}localStorage.removeItem('trx_room');location.reload()}
+document.getElementById('code').textContent=code;
+try{new QRCode(document.getElementById('qrc'),{text:URLG+'?room='+code,width:150,height:150,colorDark:'#1E5B5A'})}catch(e){document.getElementById('qrc').textContent=URLG+'?room='+code}
+function draw(){document.getElementById('grid').innerHTML=GROUPS.map(g=>{const s=state[g.id];const a=s.ans[cur];
+  const st=cur<0?(s.on?'✔ انضمّت':'بانتظار الانضمام…'):(a?(a.ok?`✓ صحيحة • ${a.sec} ث`:`✗ خاطئة • ${a.sec} ث`):'⏳ تفكّر…');
+  return `<div class="gc ${s.on?'on':''}" id="g_${g.id}" style="background:${g.c}"><span class="sym">${g.id}</span><h3>${g.n}</h3><div class="st">${st}</div><div class="pts">⭐ ${s.score} نقطة</div><div class="dots">${QS.map((q,i)=>`<i class="${s.ans[i]?(s.ans[i].ok?'ok':'no'):''}"></i>`).join('')}</div></div>`}).join('');
+  const n=GROUPS.filter(g=>state[g.id].ans[cur]).length;if(cur>=0)document.getElementById('qh').textContent=`السؤال ${cur+1} من ${QS.length} • أجابت ${n} مجموعة`}
+function showQ(){const Q=QS[cur];document.getElementById('qt').textContent=Q.q;document.getElementById('qops').innerHTML=Q.o.map((o,k)=>`<span data-k="${k}">${o}</span>`).join('');document.getElementById('bNext').textContent=cur+1<QS.length?'▶ السؤال التالي':'✔ آخر سؤال';draw()}
+async function next(){ac();if(cur+1>=QS.length){toast('هذا آخر سؤال… اضغطي «النتائج النهائية»');return}cur++;qts=Date.now();SFX.pop();showQ();await ROOM.send(code,{t:'q',i:cur,ts:qts})}
+function reveal(){if(cur<0)return;const Q=QS[cur];document.querySelectorAll('#qops span').forEach(s=>s.classList.toggle('ans',+s.dataset.k===Q.a));SFX.coin();ROOM.send(code,{t:'reveal',i:cur})}
+function finish(){ac();SFX.win();confetti(200);ROOM.send(code,{t:'end'});const r=GROUPS.filter(g=>state[g.id].on).sort((a,b)=>state[b.id].score-state[a.id].score);
+  const order=[1,0,2].filter(i=>r[i]);document.getElementById('podrow').innerHTML=order.map(i=>`<div class="p" style="background:${r[i].c};height:${[200,150,120][i]}px">${['🥇','🥈','🥉'][i]}<br>${r[i].n}<br>⭐ ${state[r[i].id].score}</div>`).join('');document.getElementById('pod').classList.add('on')}
+function onMsg(m,quiet){if(m.t==='join'&&state[m.g]){state[m.g].on=true;if(!quiet){SFX.pop();toast('👋 انضمّت '+GROUPS.find(g=>g.id===m.g).n)}}
+  if(m.t==='ans'&&state[m.g]){const s=state[m.g];s.on=true;if(!s.ans[m.i]){s.ans[m.i]=m;s.score+=m.s||0;if(!quiet){m.ok?SFX.ok():SFX.no();setTimeout(()=>{const e=document.getElementById('g_'+m.g);e&&e.classList.add('flash')},30)}}}
+  if(m.t==='q'&&quiet){cur=m.i;qts=m.ts}
+  draw();if(quiet&&cur>=0)showQ()}
+ROOM.history(code).then(h=>{h.forEach(m=>onMsg(m,true));draw()});
+ROOM.listen(code,m=>onMsg(m,false),on=>{document.getElementById('net').classList.toggle('on',on);document.getElementById('nett').textContent=on?'متصلة ✔':'إعادة الاتصال…'});
+draw();
+</script>
+</body>
+</html>
