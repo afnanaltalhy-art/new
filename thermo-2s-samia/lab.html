@@ -34,7 +34,7 @@ input.num{width:110px;font:inherit;font-size:17px;padding:6px;border-radius:10px
 
 <!-- 0: first law -->
 <div class="pane on" id="p0"><div class="card">
-<h2>🔥 أسطوانة القانون الأول: ΔU = Q − W</h2>
+<h2>🔥 أسطوانة القانون الأول: <span dir="ltr" style="display:inline-block">ΔU = Q − W</span></h2>
 <p>غاز داخل أسطوانة بمكبس. حرّكي المنزلقين ثم اضغطي «نفّذي» وراقبي المكبس ودرجة الحرارة.<br><small>Q موجبة = نضيف حرارة 🔥 • Q سالبة = ننتزع حرارة ❄ • W موجبة = الغاز يبذل شغلًا فيتمدّد • W سالبة = نبذل شغلًا على الغاز فينضغط</small></p>
 <canvas class="cv" id="c0"></canvas>
 <div class="sl">الحرارة Q<input type="range" id="q0" min="-600" max="600" step="50" value="300"><output id="oq0">300 J</output></div>
@@ -49,7 +49,7 @@ input.num{width:110px;font:inherit;font-size:17px;padding:6px;border-radius:10px
 
 <!-- 1: engine -->
 <div class="pane" id="p1"><div class="card">
-<h2>⚙ مصمّمة المحرّك: QH = W + QL</h2>
+<h2>⚙ مصمّمة المحرّك: <span dir="ltr" style="display:inline-block">QH = W + QL</span></h2>
 <p>اختاري الحرارة التي يمتصها المحرك من المصدر الساخن QH، والحرارة الضائعة إلى المصرف QL… وراقبي الشغل والكفاءة.</p>
 <canvas class="cv" id="c1"></canvas>
 <div class="sl">QH (داخلة)<input type="range" id="qh1" min="500" max="3000" step="100" value="2000"><output id="oqh1">2000 J</output></div>
@@ -64,7 +64,7 @@ input.num{width:110px;font:inherit;font-size:17px;padding:6px;border-radius:10px
 
 <!-- 2: fridge -->
 <div class="pane" id="p2"><div class="card">
-<h2>❄ الثلاجة والمضخة الحرارية: QL + W = QH</h2>
+<h2>❄ الثلاجة والمضخة الحرارية: <span dir="ltr" style="display:inline-block">QL + W = QH</span></h2>
 <div class="sel" id="mode2"><button class="on" data-m="0">🧊 الثلاجة</button><button data-m="1">☀ مضخة: صيف</button><button data-m="2">❄ مضخة: شتاء</button></div>
 <canvas class="cv" id="c2"></canvas>
 <div class="sl">QL (من البارد)<input type="range" id="ql2" min="100" max="1500" step="50" value="600"><output id="oql2">600 J</output></div>
