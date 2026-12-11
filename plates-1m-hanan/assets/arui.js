@@ -1,5 +1,9 @@
 // واجهة الواقع المعزز: تبويبات + بطاقة + اختبار سريع
-import {clearRoot,setUpdater} from './arcore.js';
+import {clearRoot,setUpdater,THREE,root} from './arcore.js';
+// د. أفنان: ستيكرات الدرس تطفو حول المجسم في كل مشهد
+const _TL=new THREE.TextureLoader();
+function addStickers(list){const P=[[-3.4,2.5],[3.4,2.5],[-3.6,-1.9],[3.6,-1.9]];(list||[]).forEach((n,i)=>_TL.load('assets/stk2/'+n+'.webp',t=>{t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));const r=t.image.width/t.image.height;sp.scale.set(1.3*Math.min(r,1.5),1.3*Math.min(r,1.5)/r,1);sp.position.set(P[i%4][0],P[i%4][1],.5);sp.name='stkSprite';sp.userData.ph=i*1.7;sp.userData.y=P[i%4][1];root.add(sp)}))}
+(function bob(){root.children.forEach(o=>{if(o.name==='stkSprite'){o.position.y=o.userData.y+Math.sin(performance.now()/700+o.userData.ph)*.15}});requestAnimationFrame(bob)})();
 export function arUI(SCENES){
   const tabs=document.getElementById('artabs'),card=document.getElementById('arcard'),chips=document.getElementById('chips');
   tabs.innerHTML=SCENES.map((s,i)=>`<button data-i="${i}">${s.tab}</button>`).join('');
@@ -10,7 +14,7 @@ export function arUI(SCENES){
     card.innerHTML=`<h3><span>${S.title}</span><button onclick="this.closest('.arcard').classList.toggle('min')">▾</button></h3><p id="arText">${S.text}</p><div class="act" id="arAct"></div>`+(q?`<div class="quiz"><b>❓ ${q.q}</b>${q.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}<div id="qres" style="font-weight:800;font-size:13.5px"></div></div>`:'');
     if(q)card.querySelectorAll('.quiz button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===q.a){b.classList.add('ok');SFX.ok();confetti(70);document.getElementById('qres').innerHTML='✓ أحسنتِ! '+(q.why||'')}else{b.classList.add('bad');SFX.no();document.getElementById('qres').innerHTML='✗ حاولي مرة أخرى'}});
     const act=document.getElementById('arAct');(S.actions||[]).forEach(a=>{const b=document.createElement('button');b.className=a.c||'';b.innerHTML=a.l;b.onclick=()=>{ac();a.f(b,api)};act.appendChild(b)});
-    S.build&&S.build(api);SFX.pop()}
+    S.build&&S.build(api);addStickers(S.stk||(window.AR_STK||[])[i]);SFX.pop()}
   tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>open(+b.dataset.i));
   open(0);
   return api;

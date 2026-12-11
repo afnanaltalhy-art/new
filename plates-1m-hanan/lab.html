@@ -20,6 +20,7 @@ details{margin-top:6px}summary{cursor:pointer;color:#8A4B22;font-weight:800}
 .order{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .order button{border:none;border-radius:16px;padding:16px 6px;font-weight:900;font-size:16px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .order button.used{opacity:.25}
+.labstk{display:flex;justify-content:center;gap:14px;margin:-4px 0 6px}.labstk img{height:78px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.25));animation:lvFloat 4s ease-in-out infinite}
 </style>
 </head>
 <body data-decor="g16_09,g7_10,g18_09,g8_11,g12_12,g7_00">
@@ -29,6 +30,7 @@ details{margin-top:6px}summary{cursor:pointer;color:#8A4B22;font-weight:800}
 <div class="tabs" id="tabs"><button class="on" data-p="0">〰 مقطع الأرض</button><button data-p="1">🪐 الكوكب الغامض</button><button data-p="2">🍑 ابني الأرض</button></div>
 
 <div class="card pane on" id="p0">
+<div class="lv-head labstk"><img src="assets/stk2/g7_10.webp" alt=""><img src="assets/stk2/g8_15.webp" alt=""><img src="assets/stk2/g12_10.webp" alt=""></div>
 <h2>〰 أين تصل الموجات الزلزالية؟</h2>
 <p>اختاري نوع الموجة ثم اضغطي «زلزال!». تابعي الموجات داخل الأرض وانظري أيّ محطات الرصد على السطح تستقبلها.</p>
 <div class="sel" id="wt"></div>
@@ -39,6 +41,7 @@ details{margin-top:6px}summary{cursor:pointer;color:#8A4B22;font-weight:800}
 </div>
 
 <div class="card pane" id="p1">
+<div class="lv-head labstk"><img src="assets/stk2/g12_12.webp" alt=""><img src="assets/stk2/g8_02.webp" alt=""><img src="assets/stk2/g9_00.webp" alt=""></div>
 <h2>🪐 الكوكب الغامض: أيّ طبقاته سائلة؟</h2>
 <p>أمامكِ كوكب لا نعرف ما بداخله! أرسلي زلزالًا وراقبي الموجات الثانوية… ثم احكمي: أيّ طبقة سائلة؟ كل كوكب جديد مختلف 🔁</p>
 <canvas class="cv" id="c1" height="360"></canvas>
@@ -48,6 +51,7 @@ details{margin-top:6px}summary{cursor:pointer;color:#8A4B22;font-weight:800}
 </div>
 
 <div class="card pane" id="p2">
+<div class="lv-head labstk"><img src="assets/stk2/g16_09.webp" alt=""><img src="assets/stk2/g12_12.webp" alt=""><img src="assets/stk2/g8_10.webp" alt=""></div>
 <h2>🍑 ابني الأرض من المركز إلى السطح</h2>
 <p>اضغطي الطبقات بالترتيب الصحيح بدءًا من المركز… وحطّمي رقمك القياسي ⏱</p>
 <canvas class="cv" id="c2" height="320"></canvas>

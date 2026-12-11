@@ -24,6 +24,7 @@
 .sel button.on{background:var(--ol);color:#fff;border-color:var(--ol)}
 input.num{width:110px;font:inherit;font-size:17px;padding:6px;border-radius:10px;border:2px solid #C9D6EE;text-align:center;direction:ltr}
 @media(max-width:560px){.sl{grid-template-columns:86px 1fr 74px;font-size:13px}}
+.labstk{display:flex;justify-content:center;gap:14px;margin:-4px 0 6px}.labstk img{height:78px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.25));animation:lvFloat 4s ease-in-out infinite}
 </style>
 </head>
 <body data-decor="h13_18,h15_07,h13_17,h13_06,h5_20,h13_07">
@@ -34,6 +35,7 @@ input.num{width:110px;font:inherit;font-size:17px;padding:6px;border-radius:10px
 
 <!-- 0: first law -->
 <div class="pane on" id="p0"><div class="card">
+<div class="lv-head labstk"><img src="assets/stk2/h13_18.webp" alt=""><img src="assets/stk2/h4_08.webp" alt=""><img src="assets/stk2/h13_07.webp" alt=""></div>
 <h2>🔥 أسطوانة القانون الأول: <span dir="ltr" style="display:inline-block">ΔU = Q − W</span></h2>
 <p>غاز داخل أسطوانة بمكبس. حرّكي المنزلقين ثم اضغطي «نفّذي» وراقبي المكبس ودرجة الحرارة.<br><small>Q موجبة = نضيف حرارة 🔥 • Q سالبة = ننتزع حرارة ❄ • W موجبة = الغاز يبذل شغلًا فيتمدّد • W سالبة = نبذل شغلًا على الغاز فينضغط</small></p>
 <canvas class="cv" id="c0"></canvas>
@@ -49,6 +51,7 @@ input.num{width:110px;font:inherit;font-size:17px;padding:6px;border-radius:10px
 
 <!-- 1: engine -->
 <div class="pane" id="p1"><div class="card">
+<div class="lv-head labstk"><img src="assets/stk2/h15_07.webp" alt=""><img src="assets/stk2/h13_06.webp" alt=""><img src="assets/stk2/h13_17.webp" alt=""></div>
 <h2>⚙ مصمّمة المحرّك: <span dir="ltr" style="display:inline-block">QH = W + QL</span></h2>
 <p>اختاري الحرارة التي يمتصها المحرك من المصدر الساخن QH، والحرارة الضائعة إلى المصرف QL… وراقبي الشغل والكفاءة.</p>
 <canvas class="cv" id="c1"></canvas>
@@ -64,6 +67,7 @@ input.num{width:110px;font:inherit;font-size:17px;padding:6px;border-radius:10px
 
 <!-- 2: fridge -->
 <div class="pane" id="p2"><div class="card">
+<div class="lv-head labstk"><img src="assets/stk2/h5_20.webp" alt=""><img src="assets/stk2/h15_18.webp" alt=""><img src="assets/stk2/h15_14.webp" alt=""></div>
 <h2>❄ الثلاجة والمضخة الحرارية: <span dir="ltr" style="display:inline-block">QL + W = QH</span></h2>
 <div class="sel" id="mode2"><button class="on" data-m="0">🧊 الثلاجة</button><button data-m="1">☀ مضخة: صيف</button><button data-m="2">❄ مضخة: شتاء</button></div>
 <canvas class="cv" id="c2"></canvas>
@@ -80,6 +84,8 @@ input.num{width:110px;font:inherit;font-size:17px;padding:6px;border-radius:10px
 <script>girl();footer()</script>
 <script>
 const $=id=>document.getElementById(id);
+const IMS={};['h13_18','h13_17','h5_20','h15_07','h15_18'].forEach(n=>{const im=new Image();im.src='assets/stk2/'+n+'.webp';IMS[n]=im});
+function stk(x,n,cx,cy,h){const im=IMS[n];if(!im||!im.complete||!im.naturalWidth)return;const w=h*im.naturalWidth/im.naturalHeight;x.drawImage(im,cx-w/2,cy-h/2,w,h)}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem('thermo_'+k)||'null');localStorage.setItem('thermo_'+k,JSON.stringify(v))}catch(e){return null}}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));$('p'+b.dataset.p).classList.add('on');SFX.click();draw0();draw1();draw2()});
 function arrow(x,a,b,c,d,w,col,lab){const ang=Math.atan2(d-b,c-a),h=Math.max(12,w*1.6);x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(a,b);x.lineTo(c-Math.cos(ang)*h*.7,d-Math.sin(ang)*h*.7);x.stroke();x.fillStyle=col;x.beginPath();x.moveTo(c,d);x.lineTo(c-h*Math.cos(ang-.5),d-h*Math.sin(ang-.5));x.lineTo(c-h*Math.cos(ang+.5),d-h*Math.sin(ang+.5));x.fill();if(lab){x.font='900 15px Almarai,sans-serif';x.textAlign='center';x.fillStyle=col;x.fillText(lab,(a+c)/2,(b+d)/2-w/2-8)}}
@@ -97,8 +103,8 @@ function draw0(){const c=$('c0');if(!c.offsetParent)return;const {x,w,h}=fitCanv
  const n=18,sp=(Tgas-150)/40;for(let i=0;i<n;i++){const t=performance.now()/1000*sp;const mx=cx-cw/2+10+((i*53+t*37*(i%3+1))%(cw-20)),my=py+22+((i*31+t*29*(i%4+1))%Math.max(10,bot-py-30));x.fillStyle='#1B2A55';x.beginPath();x.arc(mx,my,4,0,7);x.fill()}
  x.fillStyle='#5A6B85';x.fillRect(cx-cw/2,py,cw,14);x.fillRect(cx-6,py-40,12,40);x.fillStyle='#1B2A55';x.fillRect(cx-30,py-46,60,8);
  // heat source
- if(flame>0){for(let i=0;i<6;i++){x.fillStyle=i%2?'#FF9A57':'#E8590C';x.beginPath();const fx=cx-cw/2+15+i*(cw-30)/5;x.moveTo(fx-10,bot+30);x.quadraticCurveTo(fx,bot+5-Math.random()*10,fx+10,bot+30);x.fill()}}
- if(flame<0){x.font='26px sans-serif';x.textAlign='center';for(let i=0;i<4;i++)x.fillText('❄',cx-cw/2+20+i*(cw-40)/3,bot+34)}
+ if(flame>0){for(let i=0;i<3;i++)stk(x,'h13_18',cx-cw/3+i*cw/3,bot+26,40+Math.random()*6)}
+ if(flame<0){for(let i=0;i<3;i++)stk(x,'h13_17',cx-cw/3+i*cw/3,bot+26,36)}
  // thermometer
  const tx=cx+cw/2+50;x.fillStyle='#fff';x.strokeStyle='#1B2A55';x.lineWidth=2;x.beginPath();x.rect(tx-7,top,14,170);x.fill();x.stroke();const lv=Math.max(0,Math.min(1,(Tgas-150)/350));x.fillStyle='#E8590C';x.fillRect(tx-5,top+170-lv*170,10,lv*170);x.beginPath();x.arc(tx,top+182,13,0,7);x.fill();
  x.font='900 15px Almarai';x.textAlign='center';x.fillStyle='#1B2A55';x.fillText(Math.round(Tgas)+' K',tx,top+212);
@@ -126,8 +132,8 @@ function eng(){const QH=+$('qh1').value;let QL=+$('ql1').value;$('ql1').max=QH;i
 ['qh1','ql1'].forEach(id=>$(id).oninput=()=>{eng();SFX.tick()});
 function draw1(){const c=$('c1');if(!c.offsetParent)return;const {x,w,h}=fitCanvas(c,240);x.clearRect(0,0,w,h);const {QH,QL,W}=eng();
  const s=v=>Math.max(3,v/3000*46);ph+=.05;
- x.fillStyle='#FFE3C8';x.strokeStyle='#E8590C';x.lineWidth=3;x.fillRect(w/2-90,6,180,44);x.strokeRect(w/2-90,6,180,44);x.font='900 16px Almarai';x.textAlign='center';x.fillStyle='#B8450A';x.fillText('🔥 المصدر الساخن',w/2,34);
- x.fillStyle='#DCE6FF';x.strokeStyle='#2F4A8A';x.fillRect(w/2-90,h-50,180,44);x.strokeRect(w/2-90,h-50,180,44);x.fillStyle='#1B2A55';x.fillText('❄ المصرف البارد',w/2,h-22);
+ x.fillStyle='#FFE3C8';x.strokeStyle='#E8590C';x.lineWidth=3;x.fillRect(w/2-90,6,180,44);x.strokeRect(w/2-90,6,180,44);x.font='900 16px Almarai';x.textAlign='center';x.fillStyle='#B8450A';x.fillText('المصدر الساخن',w/2+14,34);stk(x,'h13_18',w/2-70,28,38);
+ x.fillStyle='#DCE6FF';x.strokeStyle='#2F4A8A';x.fillRect(w/2-90,h-50,180,44);x.strokeRect(w/2-90,h-50,180,44);x.fillStyle='#1B2A55';x.fillText('المصرف البارد',w/2+14,h-22);stk(x,'h13_17',w/2-70,h-28,36);
  // engine
  x.fillStyle='#1B2A55';x.beginPath();x.arc(w/2,h/2,34,0,7);x.fill();x.save();x.translate(w/2,h/2);x.rotate(ph*(W/600));x.fillStyle='#E8590C';for(let i=0;i<8;i++){x.rotate(Math.PI/4);x.fillRect(-6,-42,12,14)}x.restore();x.fillStyle='#fff';x.fillText('⚙',w/2,h/2+6);
  arrow(x,w/2,52,w/2,h/2-44,s(QH),'#E8590C','QH = '+QH+' J');
@@ -150,8 +156,8 @@ function fr(){const QL=+$('ql2').value,W=+$('w2').value;$('oql2').textContent=QL
 ['ql2','w2'].forEach(id=>$(id).oninput=()=>{fr();SFX.tick()});
 function draw2(){const c=$('c2');if(!c.offsetParent)return;const {x,w,h}=fitCanvas(c,240);x.clearRect(0,0,w,h);const QL=+$('ql2').value,W=+$('w2').value,s=v=>Math.max(3,v/2300*46);
  x.font='900 15px Almarai';x.textAlign='center';const L=M2[mode2];
- x.fillStyle='#DCE6FF';x.strokeStyle='#2F4A8A';x.lineWidth=3;x.fillRect(w-200,h/2-40,180,80);x.strokeRect(w-200,h/2-40,180,80);x.fillStyle='#1B2A55';x.fillText('❄ البارد',w-110,h/2-8);x.font='13px Almarai';x.fillText(L[0],w-110,h/2+16);
- x.font='900 15px Almarai';x.fillStyle='#FFE3C8';x.strokeStyle='#E8590C';x.fillRect(20,h/2-40,180,80);x.strokeRect(20,h/2-40,180,80);x.fillStyle='#B8450A';x.fillText('🔥 الدافئ',110,h/2-8);x.font='13px Almarai';x.fillText(L[1],110,h/2+16);
+ x.fillStyle='#DCE6FF';x.strokeStyle='#2F4A8A';x.lineWidth=3;x.fillRect(w-200,h/2-40,180,80);x.strokeRect(w-200,h/2-40,180,80);x.fillStyle='#1B2A55';x.fillText('البارد',w-110,h/2-8);stk(x,'h5_20',w-190,h/2-24,40);x.font='13px Almarai';x.fillText(L[0],w-110,h/2+16);
+ x.font='900 15px Almarai';x.fillStyle='#FFE3C8';x.strokeStyle='#E8590C';x.fillRect(20,h/2-40,180,80);x.strokeRect(20,h/2-40,180,80);x.fillStyle='#B8450A';x.fillText('الدافئ',110,h/2-8);stk(x,'h13_18',36,h/2-24,36);x.font='13px Almarai';x.fillText(L[1],110,h/2+16);
  x.fillStyle='#1B2A55';x.beginPath();x.arc(w/2,h/2,30,0,7);x.fill();x.fillStyle='#fff';x.font='900 13px Almarai';x.fillText('الضاغط',w/2,h/2+5);
  if(W>0){arrow(x,w-205,h/2,w/2+34,h/2,s(QL),'#2F6FD6','QL = '+QL+' J');arrow(x,w/2-34,h/2,205,h/2,s(QL+W),'#E8590C','QH = '+(QL+W)+' J');arrow(x,w/2,16,w/2,h/2-34,s(W),'#2E8C6A','');x.fillStyle='#2E8C6A';x.textAlign='left';x.font='900 15px Almarai';x.fillText('W = '+W+' J ⚡',w/2+10,24)}
  else{x.fillStyle='#D9473B';x.font='900 20px Almarai';x.fillText('✗',w/2,h/2+62)}}
