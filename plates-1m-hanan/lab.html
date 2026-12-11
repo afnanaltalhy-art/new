@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الزلازل 🔬 دلائل باطن الأرض وطبقاتها</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.cv{width:100%;border-radius:18px;border:3px solid #E8CDB0;background:#FBF1E4;display:block}
+.pane{display:none}.pane.on{display:block;animation:pop .4s}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stats div{flex:1;min-width:110px;background:#fff;border:2px solid #E8CDB0;border-radius:14px;padding:8px;text-align:center;font-size:13px}
+.stats b{display:block;font-size:20px;color:var(--old)}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sel button{border:2px solid #E8CDB0;background:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:14px;color:var(--old)}
+.sel button.on{background:var(--ol);color:#fff;border-color:var(--ol)}
+details{margin-top:6px}summary{cursor:pointer;color:#8A4B22;font-weight:800}
+.rec{background:#FFF6D9;border:2px dashed #C98B4E;border-radius:14px;padding:8px;margin-top:8px;font-weight:800;text-align:center}
+.order{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.order button{border:none;border-radius:16px;padding:16px 6px;font-weight:900;font-size:16px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.order button.used{opacity:.25}
+</style>
+</head>
+<body data-decor="g16_09,g7_10,g18_09,g8_11,g12_12,g7_00">
+<div class="bgimg" style="background-image:url(assets/img/map.webp)"></div>
+<script>header('مختبر الزلازل 🔬','أرسلي زلزالًا… تتبّعي الموجات… واكتشفي ما لا يُرى!')</script>
+<div class="wrap">
+<div class="tabs" id="tabs"><button class="on" data-p="0">〰 مقطع الأرض</button><button data-p="1">🪐 الكوكب الغامض</button><button data-p="2">🍑 ابني الأرض</button></div>
+
+<div class="card pane on" id="p0">
+<h2>〰 أين تصل الموجات الزلزالية؟</h2>
+<p>اختاري نوع الموجة ثم اضغطي «زلزال!». تابعي الموجات داخل الأرض وانظري أيّ محطات الرصد على السطح تستقبلها.</p>
+<div class="sel" id="wt"></div>
+<canvas class="cv" id="c0" height="380"></canvas>
+<div class="stats"><div>المحطات التي استقبلت<b id="rc">—</b></div><div>الموجة<b id="wn">الأولية</b></div><div>ملاحظة<b id="wo" style="font-size:14px">—</b></div></div>
+<div class="row"><button class="btn r" onclick="quake()">💥 زلزال!</button></div>
+<div class="note">❓ لماذا لا تصل الموجات الثانوية إلى الجهة المقابلة من الأرض؟ <details><summary>💡 الإجابة</summary>لأن الموجات الثانوية تنتقل في المواد الصلبة فقط، فتتوقف عند اللب الخارجي السائل. وتباطؤ الموجات الأولية وتوقف الثانوية هما الدليل على أن اللب الخارجي سائل.</details></div>
+</div>
+
+<div class="card pane" id="p1">
+<h2>🪐 الكوكب الغامض: أيّ طبقاته سائلة؟</h2>
+<p>أمامكِ كوكب لا نعرف ما بداخله! أرسلي زلزالًا وراقبي الموجات الثانوية… ثم احكمي: أيّ طبقة سائلة؟ كل كوكب جديد مختلف 🔁</p>
+<canvas class="cv" id="c1" height="360"></canvas>
+<div class="row"><button class="btn r" onclick="mq()">💥 أرسلي زلزالًا</button><span id="qn" style="font-weight:800"></span></div>
+<div class="sel" id="ans"></div>
+<div class="rec" id="mrec">⭐ كواكب حُلّت: 0 • زلازل مستخدمة: 0</div>
+</div>
+
+<div class="card pane" id="p2">
+<h2>🍑 ابني الأرض من المركز إلى السطح</h2>
+<p>اضغطي الطبقات بالترتيب الصحيح بدءًا من المركز… وحطّمي رقمك القياسي ⏱</p>
+<canvas class="cv" id="c2" height="320"></canvas>
+<div class="order" id="ord"></div>
+<div class="stats"><div>الزمن<b id="bt">0.0 ث</b></div><div>أفضل زمن<b id="bb">—</b></div><div>الأخطاء<b id="be">0</b></div></div>
+<div class="row"><button class="btn g" onclick="startBuild()">▶ ابدئي</button></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.p));SFX.click();d0();d1();d2()});
+function sel(id,list,cb,start=0){const e=document.getElementById(id);e.innerHTML=list.map((l,i)=>`<button data-i="${i}" class="${i===start?'on':''}">${l}</button>`).join('');e.querySelectorAll('button').forEach(b=>b.onclick=()=>{e.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SFX.click();cb(+b.dataset.i,b)})}
+const LAY=[{n:'القشرة',r:1,c:'#B0855A'},{n:'الستار',r:.95,c:'#D2652A'},{n:'اللب الخارجي',r:.55,c:'#F4A62A',liq:1},{n:'اللب الداخلي',r:.2,c:'#FFE07A'}];
+function earth(x,cx,cy,R,lay,labels=true){lay.forEach(l=>{x.beginPath();x.arc(cx,cy,R*l.r,0,7);x.fillStyle=l.c;x.fill()});if(labels){x.fillStyle='#3A2414';x.font='bold 13px Almarai';x.textAlign='center';lay.forEach((l,i)=>{const r=i<lay.length-1?(l.r+lay[i+1].r)/2:l.r/2;x.fillText(l.n+(l.liq?' (سائل)':''),cx,cy+R*r+4)})}}
+/* ---------- 0 ---------- */
+let wt=0,anim=null;sel('wt',['الأولية','الثانوية','السطحية'],i=>{wt=i;document.getElementById('wn').textContent=['الأولية','الثانوية','السطحية'][i];d0()});
+const ST=Array.from({length:12},(_,i)=>-Math.PI/2+i*Math.PI/6);
+function rays(cx,cy,R){const src=[cx,cy-R];const out=[];for(let k=-14;k<=14;k++){const a=Math.PI/2+k*Math.PI/30;const dx=Math.cos(a),dy=Math.sin(a);// chord length from top point going into circle
+  const L=2*R*Math.abs(Math.sin(k*Math.PI/30-0))||0;const t=2*R*dy*-1;out.push({dx,dy,len:Math.abs(2*R*Math.cos(Math.PI/2-a+Math.PI/2))})}return out}
+function d0(prog=-1){const cv=document.getElementById('c0');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,380);x.fillStyle='#14202a';x.fillRect(0,0,w,h);const cx=w/2,cy=h/2+5,R=Math.min(w,h)*.44;earth(x,cx,cy,R,LAY);
+  x.fillStyle='#fff';x.font='bold 22px Almarai';x.textAlign='center';x.fillText('💥',cx,cy-R+8);
+  if(prog>=0){const sx=cx,sy=cy-R,core=R*LAY[2].r,res=new Set();
+    if(wt===2){const a=Math.min(prog,1)*Math.PI;x.strokeStyle='#ffe08a';x.lineWidth=6;x.beginPath();x.arc(cx,cy,R+3,-Math.PI/2-a,-Math.PI/2+a);x.stroke();ST.forEach((s,i)=>{if(Math.abs(((s+Math.PI/2+Math.PI*3)%(Math.PI*2))-Math.PI)>=Math.PI-a)res.add(i)})}
+    else for(let k=1;k<36;k++){const th=k*Math.PI/36;const dx=Math.cos(th)*(k%2?1:1),dy=Math.sin(th);const len=2*R*dy;// chord from top
+      let L=len*Math.min(1,prog);const d=Math.abs((0-0)*dy-(sx-cx)*0);// distance of chord to center
+      const dist=R*Math.abs(Math.cos(th));let stop=false;if(wt===1&&dist<core){// chord hits core: stop at entry
+        const tEntry=(len-2*Math.sqrt(core*core-dist*dist))/2;if(L>tEntry){L=tEntry;stop=true}}
+      x.strokeStyle=wt?'rgba(255,120,120,.75)':'rgba(140,220,255,.8)';x.lineWidth=2;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+dx*L,sy+dy*L);x.stroke();
+      if(!stop&&prog>=1){const ex=sx+dx*len,ey=sy+dy*len;const ang=Math.atan2(ey-cy,ex-cx);ST.forEach((s,i)=>{if(Math.abs(Math.atan2(Math.sin(ang-s),Math.cos(ang-s)))<.2)res.add(i)})}}
+    ST.forEach((s,i)=>{const px=cx+Math.cos(s)*(R+14),py=cy+Math.sin(s)*(R+14);x.fillStyle=prog>=1?(res.has(i)?'#2e9e5b':'#d9473b'):'#999';x.beginPath();x.arc(px,py,8,0,7);x.fill()});
+    if(prog>=1){document.getElementById('rc').textContent=res.size+' من 12';document.getElementById('wo').textContent=wt===1?'منطقة ظل! توقفت عند اللب السائل':wt===2?'على السطح فقط (الأبطأ)':'وصلت إلى كل المحطات (الأسرع)'}}
+  else ST.forEach(s=>{const px=cx+Math.cos(s)*(R+14),py=cy+Math.sin(s)*(R+14);x.fillStyle='#999';x.beginPath();x.arc(px,py,8,0,7);x.fill()})}
+function quake(){ac();SFX.boom();cancelAnimationFrame(anim);let t0=performance.now();const dur=[1400,2200,3200][wt];(function f(now){const p=(now-t0)/dur;d0(Math.min(1.001,p));if(p<1)anim=requestAnimationFrame(f);else{wt===1?SFX.no():SFX.ok()}})(t0)}
+/* ---------- 1 mystery planet ---------- */
+const COLS=['#8D6E63','#C2561F','#E8851A','#F7C548','#9E9D24','#5D4037'];let P=null,solved=0,used=0,shown=false;
+function newPlanet(){const n=3+Math.floor(Math.random()*2);const rs=[1];for(let i=1;i<n;i++)rs.push(rs[i-1]-(.18+Math.random()*.15));const liq=1+Math.floor(Math.random()*(n-1));
+  P={lay:rs.map((r,i)=>({n:'الطبقة '+(i+1),r,c:COLS[(i+Math.floor(Math.random()*2))%6],liq:i===liq?1:0})),liq};shown=false;
+  sel('ans',P.lay.map(l=>l.n+' سائلة'),(i,b)=>{if(!shown){toast('أرسلي زلزالًا أولًا 💥');return}if(i===P.liq){SFX.win();confetti(100);solved++;say('أحسنتِ! حللتِ لغز الكوكب 🪐');setTimeout(()=>{newPlanet();d1()},1600)}else{SFX.no();b.style.opacity=.3;say('ليست هذه… انظري أين توقفت الموجات الثانوية')}upd()},-1);
+  document.getElementById('qn').textContent='كوكب رقم '+(solved+1);d1()}
+function upd(){document.getElementById('mrec').textContent=`⭐ كواكب حُلّت: ${solved} • زلازل مستخدمة: ${used}`}
+function d1(prog=-1){const cv=document.getElementById('c1');if(!cv.offsetParent||!P)return;const {x,w,h}=fitCanvas(cv,360);x.fillStyle='#0f1622';x.fillRect(0,0,w,h);const cx=w/2,cy=h/2+5,R=Math.min(w,h)*.43;
+  P.lay.forEach((l,i)=>{x.beginPath();x.arc(cx,cy,R*l.r,0,7);x.fillStyle=prog<0&&!shown?'#5b5146':l.c;x.globalAlpha=prog<0&&!shown?.9-i*.12:1;x.fill();x.globalAlpha=1;x.strokeStyle='rgba(255,255,255,.35)';x.stroke()});
+  x.fillStyle='#fff';x.font='bold 12px Almarai';x.textAlign='center';P.lay.forEach((l,i)=>{const r=i<P.lay.length-1?(l.r+P.lay[i+1].r)/2:l.r/2;x.fillText(l.n,cx,cy+R*r+4)});
+  if(prog>=0){const sx=cx,sy=cy-R;const lr=R*P.lay[P.liq].r,lin=P.liq+1<P.lay.length?R*P.lay[P.liq+1].r:0;
+    for(let k=1;k<36;k++){const th=k*Math.PI/36,dx=Math.cos(th),dy=Math.sin(th),len=2*R*dy,dist=R*Math.abs(Math.cos(th));let L=len*Math.min(1,prog);
+      if(dist<lr){const tE=(len-2*Math.sqrt(lr*lr-dist*dist))/2;if(L>tE)L=tE}
+      x.strokeStyle='rgba(255,120,120,.8)';x.lineWidth=2;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+dx*L,sy+dy*L);x.stroke()}}}
+function mq(){ac();SFX.boom();used++;shown=true;upd();let t0=performance.now();(function f(now){const p=(now-t0)/2000;d1(Math.min(1,p));if(p<1)requestAnimationFrame(f)})(t0)}
+/* ---------- 2 build ---------- */
+const ORD=[{n:'اللب الداخلي',c:'#F7C548'},{n:'اللب الخارجي',c:'#E8851A'},{n:'الستار',c:'#C2561F'},{n:'القشرة',c:'#8D6E63'}];let step=0,bt0=0,btim=null,best=null,errs=0,running=false;
+function drawOrder(){const sh=[...ORD.keys()].sort(()=>Math.random()-.5);document.getElementById('ord').innerHTML=sh.map(i=>`<button data-i="${i}" style="background:${ORD[i].c}">${ORD[i].n}</button>`).join('');
+  document.querySelectorAll('#ord button').forEach(b=>b.onclick=()=>{if(!running){toast('اضغطي «ابدئي» أولًا');return}const i=+b.dataset.i;if(i===step){b.classList.add('used');b.disabled=true;step++;SFX.pop();d2();if(step===4){running=false;clearInterval(btim);const t=(performance.now()-bt0)/1000+errs*2;SFX.win();confetti(120);if(!best||t<best){best=t;document.getElementById('bb').textContent=best.toFixed(1)+' ث';say('رقم قياسي جديد! 🏆 هل تكسرينه؟')}else say('رائع! حاولي أسرع 🔁')}}else{errs++;document.getElementById('be').textContent=errs;SFX.no();b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:250})}})}
+function startBuild(){ac();step=0;errs=0;document.getElementById('be').textContent=0;running=true;bt0=performance.now();clearInterval(btim);btim=setInterval(()=>document.getElementById('bt').textContent=((performance.now()-bt0)/1000).toFixed(1)+' ث',100);drawOrder();d2()}
+function d2(){const cv=document.getElementById('c2');if(!cv.offsetParent)return;const {x,w,h}=fitCanvas(cv,320);x.fillStyle='#FBF1E4';x.fillRect(0,0,w,h);const cx=w/2,cy=h/2,R=h*.44;const rr=[.22,.55,.95,1];
+  for(let i=step-1;i>=0;i--){x.beginPath();x.arc(cx,cy,R*rr[i],0,7);x.fillStyle=ORD[i].c;x.fill();x.strokeStyle='rgba(0,0,0,.15)';x.stroke()}
+  x.fillStyle='#3A2414';x.font='bold 14px Almarai';x.textAlign='center';if(step===0)x.fillText('ابدئي من المركز ⬇',cx,cy)}
+addEventListener('resize',()=>{d0();d1();d2()});setTimeout(()=>{d0();newPlanet();drawOrder();d2()},80);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

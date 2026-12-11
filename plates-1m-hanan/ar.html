@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الواقع المعزز – طبقات الأرض 🌍</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-winstart="1">
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا لتظهر الأرض على طاولتك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>الواقع المعزز 🌍 طبقات الأرض<small>العلوم • أول متوسط • المعلمة: أ. حنان العطوي</small></b><a href="index.html">⌂</a></div>
+<div class="artabs" id="artabs"></div>
+<div class="chips" id="chips"></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">⇄</button><button onclick="snap()">📸</button></div>
+<div class="arcard" id="arcard"></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="lv-head"><img src="assets/stk2/g16_09.webp" alt=""><img src="assets/stk2/g18_09.webp" alt=""><img src="assets/stk2/g7_10.webp" alt=""><img src="assets/stk2/g12_00.webp" alt=""></div><h1>الأرض على طاولتك</h1><p>وجّهي الكاميرا إلى المكتب…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الرحلة ▶</button></div>
+<script type="module">
+import {THREE,root,setUpdater,label,glow} from './assets/arcore.js';
+import {arUI} from './assets/arui.js';
+const LAY=[['القشرة',2.6,0x8d6e63,'رقيقة غير منتظمة السُّمك؛ أرقّ تحت المحيطات وأسمك في القارات.'],['الستار',2.5,0xc2561f,'أكبر النطاقات؛ صلب يتحرك ببطء شديد كالمعجون.'],['اللب الخارجي',1.4,0xe8851a,'سائل من عناصر منصهرة؛ تتوقف عنده الموجات الثانوية.'],['اللب الداخلي',.55,0xffd54f,'صلب كثيف معظمه حديد؛ حرارته نحو 5000°س.']];
+function cutEarth(){const g=new THREE.Group();const parts=[];
+  LAY.forEach(([n,r,c],i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,48,32,0,Math.PI*1.5),new THREE.MeshStandardMaterial({color:c,roughness:.7,side:THREE.DoubleSide,emissive:i>1?c:0,emissiveIntensity:i>1?.35:0}));g.add(m);parts.push(m);
+    const cap=new THREE.Mesh(new THREE.CircleGeometry(r,48,0,Math.PI),new THREE.MeshStandardMaterial({color:c,roughness:.8,side:THREE.DoubleSide,emissive:i>1?c:0,emissiveIntensity:i>1?.35:0}));cap.rotation.y=Math.PI/2;cap.rotation.z=-Math.PI/2;g.add(cap);parts.push(cap)});
+  const ocean=new THREE.Mesh(new THREE.SphereGeometry(2.62,48,32,0,Math.PI*1.5),new THREE.MeshStandardMaterial({color:0x2f6fd6,transparent:true,opacity:.35}));g.add(ocean);
+  return {g,parts}}
+const SCENES=[
+{tab:'① تفكيك الأرض',title:'🌍 طبقات الأرض الأربع',text:'اختاري طبقة لتبرز وتتعرّفي عليها.',
+ quiz:{q:'أكبر نطاقات الأرض:',o:['الستار','القشرة','اللب الداخلي'],a:0,why:'صلب يتحرك ببطء شديد كالمعجون.'},
+ build(api){const {g,parts}=cutEarth();root.add(g);const lab=label('القشرة','#fff','rgba(122,62,29,.9)',.9);lab.position.y=3.3;root.add(lab);let pick=0;
+  api.chipSet(LAY.map(l=>l[0]),i=>{pick=i;root.remove(root.children.find(o=>o===lab));const L=label(LAY[i][0],'#fff','rgba(122,62,29,.9)',.9);L.position.y=3.3;root.add(L);api.setText('<b>'+LAY[i][0]+'</b>: '+LAY[i][3])},0);api.setText('<b>القشرة</b>: '+LAY[0][3]);
+  setUpdater((dt,t)=>{parts.forEach((p,k)=>{const li=Math.floor(k/2);const on=li===pick;p.scale.setScalar(on?1+.04*Math.sin(t*4):1)});g.rotation.y+=dt*.25})}},
+{tab:'② نموذج الخوخ',title:'🍑 الأرض تشبه ثمرة الخوخ',text:'قارني: قشرة رقيقة، وجزء رطب سميك، وفجوة، وبذرة.',
+ quiz:{q:'البذرة في الخوخ تمثّل:',o:['اللب الداخلي','القشرة','الستار'],a:0,why:'المركز الصلب.'},
+ build(api){const g=new THREE.Group();const skin=new THREE.Mesh(new THREE.SphereGeometry(2.6,48,32,0,Math.PI*1.5),new THREE.MeshStandardMaterial({color:0xf28b50,roughness:.6,side:THREE.DoubleSide}));
+  const flesh=new THREE.Mesh(new THREE.SphereGeometry(2.5,48,32,0,Math.PI*1.5),new THREE.MeshStandardMaterial({color:0xffc56e,roughness:.8,side:THREE.DoubleSide}));
+  const pit=new THREE.Mesh(new THREE.SphereGeometry(1.2,32,24),new THREE.MeshStandardMaterial({color:0x8d4a2a,roughness:1}));pit.scale.set(.8,1.1,.8);
+  const seed=new THREE.Mesh(new THREE.SphereGeometry(.5,24,16),new THREE.MeshStandardMaterial({color:0xf3e0b5,roughness:.6}));seed.scale.set(.8,1.1,.8);
+  const cap=new THREE.Mesh(new THREE.CircleGeometry(2.5,48,0,Math.PI),new THREE.MeshStandardMaterial({color:0xffc56e,side:THREE.DoubleSide}));cap.rotation.y=Math.PI/2;cap.rotation.z=-Math.PI/2;
+  g.add(skin,flesh,cap,pit,seed);root.add(g);const map=[['قشرة الخوخ','القشرة'],['الجزء الرطب','الستار'],['الفجوة حول البذرة','اللب الخارجي'],['البذرة','اللب الداخلي']];
+  api.chipSet(map.map(m=>m[0]),i=>api.setText(`<b>${map[i][0]}</b> ⟵ تمثّل <b>${map[i][1]}</b> في الأرض.`),0);api.setText('<b>قشرة الخوخ</b> ⟵ تمثّل <b>القشرة</b> في الأرض.');setUpdater(dt=>g.rotation.y+=dt*.3)}},
+{tab:'③ الموجات الزلزالية',title:'〰 الأولية والثانوية',text:'أرسلي زلزالًا وراقبي: أيّ الموجات تعبر اللب السائل؟',
+ quiz:{q:'الموجات التي تتوقف عند اللب الخارجي:',o:['الثانوية','الأولية','جميعها'],a:0,why:'لأنها تنتقل في المواد الصلبة فقط.'},
+ build(api){const {g}=cutEarth();root.add(g);g.rotation.y=-Math.PI/4;const dots=[];let kind=0,t0=-1;
+  api.chipSet(['الأولية (P)','الثانوية (S)'],i=>{kind=i;api.setText(i?'الثانوية: صلبة فقط… شاهدي أين تتوقف!':'الأولية: الأسرع، تعبر الصلب والسائل.')},0);
+  window._qk=()=>{dots.forEach(d=>root.remove(d));dots.length=0;for(let k=1;k<18;k++){const th=k*Math.PI/18;const d=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:kind?0xff5a5a:0x7fd3ff}));d.userData={th};root.add(d);dots.push(d)}t0=performance.now();SFX.boom()};
+  setUpdater(()=>{if(t0<0)return;const p=Math.min(1,(performance.now()-t0)/(kind?3500:2500));const R=2.6,core=1.4;dots.forEach(d=>{const th=d.userData.th,dx=Math.cos(th),dy=-Math.sin(th),len=2*R*Math.sin(th),dist=R*Math.abs(Math.cos(th));let L=len*p;
+    if(kind&&dist<core){const tE=(len-2*Math.sqrt(core*core-dist*dist))/2;if(L>tE){L=tE;d.material.color.set(0x888888)}}d.position.set(dx*L,R+dy*L,1.2)})})},
+ actions:[{l:'💥 زلزال!',c:'r',f(){_qk()}}]}
+];
+arUI(SCENES);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>
