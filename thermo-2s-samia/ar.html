@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الواقع المعزز – المحرّك على طاولتك 🔥</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-winstart="1">
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا ليظهر المحرّك على طاولتك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>الواقع المعزز 🔥 قوانين الديناميكا الحرارية<small>فيزياء 2 • ثانوي • المعلمة: أ. سامية المطيري</small></b><a href="index.html">⌂</a></div>
+<div class="artabs" id="artabs"></div>
+<div class="chips" id="chips"></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">⇄</button><button onclick="snap()">📸</button></div>
+<div class="arcard" id="arcard"></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="lv-head"><img src="assets/stk2/h13_18.webp" alt=""><img src="assets/stk2/h15_07.webp" alt=""><img src="assets/stk2/h5_20.webp" alt=""><img src="assets/stk2/h13_17.webp" alt=""></div><h1>المحرّك على طاولتك</h1><p>وجّهي الكاميرا إلى المكتب…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي ▶</button></div>
+<script type="module">
+import {THREE,root,setUpdater,label,glow} from './assets/arcore.js';
+import {arUI} from './assets/arui.js';
+const std=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.3},o));
+function heatCol(k){return new THREE.Color().setHSL(.62-.6*Math.max(0,Math.min(1,k)),.85,.55)}
+function lab(t,y,x=0,col='rgba(27,42,85,.88)'){const l=label(t,'#fff',col,.8);l.position.set(x,y,0);root.add(l);return l}
+/* جزيئات تتدفق على مسار */
+function flow(a,b,color,n=26,size=.12){const g=new THREE.Group();const m=new THREE.MeshBasicMaterial({color});for(let i=0;i<n;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(size,10,8),m);s.userData.k=i/n;g.add(s)}g.userData={a:a.clone(),b:b.clone(),speed:.35};root.add(g);return g}
+function stepFlow(g,dt){g.children.forEach(s=>{s.userData.k=(s.userData.k+dt*g.userData.speed)%1;s.position.lerpVectors(g.userData.a,g.userData.b,s.userData.k);s.position.y+=Math.sin(s.userData.k*20+s.id)*.05})}
+
+const SCENES=[
+{tab:'① الأسطوانة',title:'🔥 القانون الأول: ΔU = Q − W',text:'اختاري عملية، وراقبي المكبس وسرعة الجزيئات ولونها.',
+ quiz:{q:'غاز يمتص 400 J ويبذل 150 J شغلًا. ΔU تساوي:',o:['250 J','550 J','−250 J'],a:0,why:'ΔU = Q − W = 400 − 150'},
+ build(api){const g=new THREE.Group();root.add(g);
+  const cyl=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,4,48,1,true),std(0x9fb6e0,{transparent:true,opacity:.28,side:THREE.DoubleSide}));g.add(cyl);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.75,.2,48),std(0x1b2a55));base.position.y=-2.1;g.add(base);
+  const pis=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.55,.3,48),std(0x5a6b85,{metalness:.7}));g.add(pis);
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,2.2,16),std(0x1b2a55,{metalness:.7}));g.add(rod);
+  const mols=[];for(let i=0;i<40;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.13,12,8),std(0x2f6fd6));m.userData.v=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();m.position.set((Math.random()-.5)*2,-1.5+Math.random(),(Math.random()-.5)*2);g.add(m);mols.push(m)}
+  const fire=glow(0xff7a1a,3.5,0);fire.position.y=-2.6;g.add(fire);const ice=glow(0x6fb7ff,3.5,0);ice.position.y=-2.6;g.add(ice);
+  let py=.4,pyT=.4,T=.5,TT=.5;const L=lab('Q = 0 • W = 0 • ΔU = 0',3.4);
+  const P=[['🔥 إضافة حرارة',300,0],['⚙ شغل على الغاز',0,-300],['↑ الغاز يبذل شغلًا',0,300],['🔥=↑ حرارة = شغل',300,300],['❄ انتزاع حرارة',-300,0]];
+  const setL=(q,w)=>{root.remove(root.children.find(o=>o.isSprite&&o.position.y===3.4));lab(`Q = ${q} • W = ${w} • ΔU = ${q-w} J`,3.4)};
+  api.chipSet(P.map(p=>p[0]),i=>{const [n,q,w]=P[i];pyT=Math.max(-.6,Math.min(1.6,.4+w/300));TT=Math.max(.05,Math.min(.95,.5+(q-w)/700));fire.material.opacity=q>0?.9:0;ice.material.opacity=q<0?.9:0;setL(q,w);
+    api.setText(q-w>0?'<b>ΔU موجبة</b>: زادت الطاقة الحرارية فتسارعت الجزيئات واحمرّت.':q-w<0?'<b>ΔU سالبة</b>: نقصت الطاقة الحرارية فتباطأت الجزيئات وبردت.':'<b>ΔU = 0</b>: الحرارة المضافة تساوي الشغل المبذول، فدرجة الحرارة ثابتة.');q>0?SFX.boom():SFX.click()},-1);
+  setUpdater((dt)=>{py+=(pyT-py)*dt*2;T+=(TT-T)*dt*1.5;pis.position.y=py+.15;rod.position.y=py+1.4;const c=heatCol(T);const sp=1+T*5;
+   mols.forEach(m=>{m.material.color.copy(c);m.position.addScaledVector(m.userData.v,dt*sp);const p=m.position;if(Math.hypot(p.x,p.z)>1.4){m.userData.v.x*=-1;m.userData.v.z*=-1;p.x*=.97;p.z*=.97}if(p.y<-1.85){p.y=-1.85;m.userData.v.y*=-1}if(p.y>py-.1){p.y=py-.1;m.userData.v.y=-Math.abs(m.userData.v.y)}});
+   fire.scale.setScalar(3.5+Math.sin(performance.now()/90)*.3)})}},
+{tab:'② المحرّك الحراري',title:'⚙ QH = W + QL',text:'الحرارة تتدفق من المصدر الساخن، فيتحوّل جزء منها إلى شغل يدير العجلة، ويضيع الباقي إلى المصرف.',
+ quiz:{q:'محرك QH = 1000 J و QL = 700 J. كفاءته:',o:['30%','70%','100%'],a:0,why:'W = 300 J ⟵ 300/1000'},
+ build(api){const hot=new THREE.Mesh(new THREE.BoxGeometry(3.4,.9,1.6),std(0xe8590c,{emissive:0xe8590c,emissiveIntensity:.4}));hot.position.y=3;root.add(hot);lab('🔥 المصدر الساخن',3.9);
+  const cold=new THREE.Mesh(new THREE.BoxGeometry(3.4,.9,1.6),std(0x2f6fd6,{emissive:0x2f6fd6,emissiveIntensity:.25}));cold.position.y=-3;root.add(cold);lab('❄ المصرف البارد',-3.9);
+  const gear=new THREE.Group();const hub=new THREE.Mesh(new THREE.TorusGeometry(.9,.25,16,40),std(0x1b2a55,{metalness:.8}));gear.add(hub);for(let i=0;i<10;i++){const t=new THREE.Mesh(new THREE.BoxGeometry(.3,.45,.4),std(0x1b2a55,{metalness:.8}));const a=i/10*Math.PI*2;t.position.set(Math.cos(a)*1.2,Math.sin(a)*1.2,0);t.rotation.z=a;gear.add(t)}root.add(gear);
+  const wheel=new THREE.Mesh(new THREE.TorusGeometry(.8,.12,12,36),std(0x2e8c6a,{metalness:.5}));wheel.position.x=3.6;root.add(wheel);lab('W شغل',1.2,3.6,'rgba(46,140,106,.9)');
+  const fH=flow(new THREE.Vector3(0,2.5,0),new THREE.Vector3(0,.4,0),0xff7a1a,24,.16),fL=flow(new THREE.Vector3(0,-.4,0),new THREE.Vector3(0,-2.5,0),0x6fb7ff,18,.13),fW=flow(new THREE.Vector3(1.4,0,0),new THREE.Vector3(2.8,0,0),0x2e8c6a,12,.13);
+  let eff=.25;const E=[.25,.5,.75,1];
+  api.chipSet(['كفاءة 25%','كفاءة 50%','كفاءة 75%','100% ؟!'],i=>{eff=E[i];if(eff===1){api.setText('<b>✗ مستحيل!</b> كل المحركات - حتى المثالية - تولّد حرارة ضائعة (كارنو). المحرك يتوقف!');SFX.no()}else{api.setText(`QH = 2000 J ⟵ W = ${2000*eff} J و QL = ${2000*(1-eff)} J`);SFX.click()}fL.children.forEach((s,k)=>s.visible=eff<1&&k<Math.round(18*(1-eff)+2));fW.children.forEach((s,k)=>s.visible=eff<1&&k<Math.round(12*eff+1));fH.visible=eff<1},0);
+  setUpdater(dt=>{if(eff<1){gear.rotation.z-=dt*eff*4;wheel.rotation.z-=dt*eff*4;[fH,fL,fW].forEach(f=>stepFlow(f,dt))}})}},
+{tab:'③ الثلاجة والمضخة',title:'❄ QL + W = QH',text:'الضاغط يبذل شغلًا لينقل الحرارة من الداخل البارد إلى الخارج الدافئ.',
+ quiz:{q:'لماذا يكون خلف الثلاجة دافئًا؟',o:['تنبعث منه QH','لأن الطعام ساخن','بسبب الضوء'],a:0,why:'QH = QL + W تنبعث عبر ملفات التكثيف.'},
+ build(api){const body=new THREE.Mesh(new THREE.BoxGeometry(2.4,4.2,2),std(0xeef3fb,{metalness:.1}));root.add(body);
+  const door=new THREE.Mesh(new THREE.BoxGeometry(2.42,1.3,.08),std(0x9fb6e0));door.position.set(0,1.4,1.02);root.add(door);
+  const inside=glow(0x6fb7ff,2.4,.8);inside.position.set(0,-.4,1.1);root.add(inside);
+  const coils=new THREE.Group();for(let i=0;i<7;i++){const c=new THREE.Mesh(new THREE.TorusGeometry(.8,.06,8,24,Math.PI),std(0xe8590c,{emissive:0xe8590c,emissiveIntensity:.5}));c.position.set(0,-1.6+i*.5,-1.15);coils.add(c)}root.add(coils);
+  const comp=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.7,24),std(0x1b2a55,{metalness:.7}));comp.position.set(.8,-2.3,-1.2);root.add(comp);
+  const fL=flow(new THREE.Vector3(0,-.4,1),new THREE.Vector3(.8,-2.3,-1.2),0x6fb7ff,16,.12),fH=flow(new THREE.Vector3(.8,-2.1,-1.2),new THREE.Vector3(0,1.6,-1.8),0xff7a1a,22,.14);
+  lab('QL من الداخل',2.9,1.6,'rgba(47,111,214,.9)');lab('QH إلى الغرفة',2.9,-1.6,'rgba(232,89,12,.9)');lab('W ⚡ الضاغط',-3.2,1.4,'rgba(46,140,106,.9)');
+  const T=['🧊 الثلاجة: QL من الطعام ⟵ QH إلى الغرفة.','☀ المضخة صيفًا: تنتزع الحرارة من داخل المنزل وتطردها للخارج.','❄ المضخة شتاءً: تنتزع الحرارة من الهواء الخارجي البارد وتدفئ المنزل.','⛔ أطفئي الضاغط (W = 0)'];
+  let on=1;api.chipSet(['الثلاجة','مضخة: صيف','مضخة: شتاء','W = 0'],i=>{on=i<3;api.setText(on?T[i]:'<b>توقف نقل الحرارة!</b> لا تنتقل الحرارة من البارد إلى الدافئ تلقائيًا (القانون الثاني).');fL.visible=fH.visible=on;on?SFX.hum():SFX.no()},0);
+  setUpdater(dt=>{if(on){stepFlow(fL,dt);stepFlow(fH,dt);comp.rotation.y+=dt*6}})}},
+{tab:'④ القانون الثاني',title:'➡ من الساخن إلى البارد فقط',text:'اضغطي «ضعي القضيب» وراقبي انتقال الحرارة حتى الاتزان.',
+ quiz:{q:'هل يعود القضيب ساخنًا والماء باردًا تلقائيًا؟',o:['لا أبدًا','نعم بعد مدة','نعم إذا حرّكناه'],a:0,why:'الحرارة تتدفق تلقائيًا من الساخن إلى البارد فقط.'},
+ build(api){const beaker=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.5,3.2,40,1,true),std(0xbfd2f2,{transparent:true,opacity:.25,side:THREE.DoubleSide}));root.add(beaker);
+  const water=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.48,2.2,40),std(0x6fb7ff,{transparent:true,opacity:.6}));water.position.y=-.5;root.add(water);
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,3.6,20),std(0xff3b1a,{emissive:0xff3b1a,emissiveIntensity:.8,metalness:.6}));rod.position.set(0,3.8,0);rod.rotation.z=.15;root.add(rod);
+  const hg=glow(0xff6a1a,2.2,.0);root.add(hg);let st=0,k=0,yT=3.8;const Lt=lab('القضيب 500 K • الماء 290 K',3.2,0);
+  window._put=()=>{st=1;k=0;yT=.6;SFX.pop();api.setText('تنتقل الحرارة من القضيب الساخن إلى الماء البارد…')};
+  window._rev=()=>{SFX.no();api.flash();api.setText('<b>✗ لا يحدث تلقائيًا!</b> كملعقة يسخن طرفها ويتجمّد الآخر وحدها… مستحيل. نحتاج إلى شغل (كالثلاجة).')};
+  setUpdater(dt=>{rod.position.y+=(yT-rod.position.y)*dt*2;hg.position.copy(rod.position);if(st&&rod.position.y<1){k=Math.min(1,k+dt*.12);const Tr=500-(500-310)*k,Tw=290+(310-290)*k;rod.material.color.copy(heatCol((Tr-280)/220));rod.material.emissiveIntensity=.8*(1-k);water.material.color.copy(heatCol((Tw-280)/220));hg.material.opacity=.7*(1-k);
+   if(Math.round(k*100)%5===0){root.remove(root.children.find(o=>o.isSprite&&o.position.y===3.2));lab(k>=1?'اتزان حراري: 310 K = 310 K':`القضيب ${Math.round(Tr)} K • الماء ${Math.round(Tw)} K`,3.2,0)}
+   if(k>=1&&st===1){st=2;SFX.ok();api.setText('<b>اتزان حراري</b>: تساوت درجتا الحرارة وتوقف انتقال الحرارة الصافي.')}}})},
+ actions:[{l:'⬇ ضعي القضيب',c:'r',f(){_put()}},{l:'↺ اعكسي تلقائيًا؟',f(){_rev()}}]}
+];
+arUI(SCENES);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>﴿ أَفَرَأَيْتُمُ النَّارَ ﴾ – تلاوة وتأمّل</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.ayah{font-family:'Amiri','Traditional Arabic','Sakkal Majalla',serif;font-size:clamp(24px,4vw,40px);line-height:2.1;text-align:center;color:#1B2A55}
+.sura{text-align:center;color:#B8450A;font-weight:900;margin-top:6px}
+.play{display:block;margin:16px auto 0;font-size:22px;padding:14px 40px}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.refl div{background:#fff;border:2px solid #C9D6EE;border-radius:18px;padding:12px;line-height:1.8}
+.refl b{color:#E8590C;display:block;font-size:18px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/c3.webp)"></div>
+<script>header('🕌 آيات نتدبّرها: سورة الواقعة','الربط بالدين • قوانين الديناميكا الحرارية')</script>
+<div class="wrap">
+<div class="card">
+<p class="ayah">﴿ أَفَرَأَيْتُمُ النَّارَ الَّتِي تُورُونَ ۝ أَأَنتُمْ أَنشَأْتُمْ شَجَرَتَهَا أَمْ نَحْنُ الْمُنشِئُونَ ۝ نَحْنُ جَعَلْنَاهَا تَذْكِرَةً وَمَتَاعًا لِّلْمُقْوِينَ ﴾</p>
+<p class="sura">سورة الواقعة: 71 – 73</p>
+<audio id="au" src="assets/audio/056071-073.mp3" preload="auto"></audio>
+<button class="btn g play" id="pb" onclick="const a=document.getElementById('au');if(a.paused){a.play();this.textContent='⏸ إيقاف التلاوة'}else{a.pause();this.textContent='▶ استمعي إلى التلاوة'}">▶ استمعي إلى التلاوة</button>
+</div>
+<div class="card"><h2>🤲 تأمّلي</h2><div class="refl">
+<div><b>﴿ النَّارَ الَّتِي تُورُونَ ﴾</b>النار مصدر للحرارة Q؛ نطبخ بها ونتدفّأ، وفي المحرّك تتحوّل حرارة الاحتراق إلى شغل يحرّك السيارة.</div>
+<div><b>﴿ أَمْ نَحْنُ الْمُنشِئُونَ ﴾</b>الطاقة لا تفنى ولا تُستحدث من عدم؛ والله تعالى هو الذي أنشأ مصادرها وسخّرها لنا.</div>
+<div><b>﴿ تَذْكِرَةً ﴾</b>حرارة النار في الدنيا تذكّرنا بنار الآخرة، فنحرص على العمل الصالح.</div>
+<div><b>﴿ وَمَتَاعًا لِّلْمُقْوِينَ ﴾</b>منفعة للمسافرين؛ ونحن نشكر النعمة بترشيد الطاقة وتقليل الحرارة الضائعة.</div>
+</div></div>
+</div>
+<script>document.getElementById('au').onended=()=>document.getElementById('pb').textContent='▶ استمعي إلى التلاوة';footer()</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>
