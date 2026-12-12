@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>﴿ وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ﴾ – تلاوة وتأمّل</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.ayah{font-family:'Amiri','Traditional Arabic','Sakkal Majalla',serif;font-size:clamp(24px,4vw,40px);line-height:2.1;text-align:center;color:#8E1B3E}
+.sura{text-align:center;color:#9C2C55;font-weight:900;margin-top:6px}
+.play{display:block;margin:16px auto 0;font-size:22px;padding:14px 40px}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.refl div{background:#fff;border:2px solid #F2C3D0;border-radius:18px;padding:12px;line-height:1.8}
+.refl b{color:#C2185B;display:block;font-size:18px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/s3.webp)"></div>
+<script>header('🕌 آية نتدبّرها: سورة الأنبياء','الربط بالدين • لماذا نتنفس؟ والجهاز الإخراجي')</script>
+<div class="wrap">
+<div class="card">
+<p class="ayah">﴿ أَوَلَمْ يَرَ الَّذِينَ كَفَرُوا أَنَّ السَّمَاوَاتِ وَالْأَرْضَ كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا ۖ وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ۖ أَفَلَا يُؤْمِنُونَ ﴾</p>
+<p class="sura">سورة الأنبياء: 30</p>
+<audio id="au" src="assets/audio/021030.mp3" preload="auto"></audio>
+<button class="btn g play" id="pb" onclick="const a=document.getElementById('au');if(a.paused){a.play();this.textContent='⏸ إيقاف التلاوة'}else{a.pause();this.textContent='▶ استمعي إلى التلاوة'}">▶ استمعي إلى التلاوة</button>
+</div>
+<div class="card"><h2>🤲 تأمّلي</h2><div class="refl">
+<div><b>﴿ وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ﴾</b>نحو 60% من جسمكِ ماء، ولا تستطيع خلية أن تقوم بعملها دونه.</div>
+<div><b>ميزان دقيق</b>نكسب نحو 2500 مل من الماء يوميًّا ونفقد مثلها؛ والكليتان والدماغ يحفظون هذا التوازن… سبحان الخالق.</div>
+<div><b>نعمة التنقية</b>يمرّ دمكِ كلّه عبر الكليتين كل 5 دقائق تقريبًا لينقّى من الفضلات… نعمة تستحق الشكر.</div>
+<div><b>شكر النعمة</b>نشرب الماء بانتظام، ونبتعد عن التدخين، ونحافظ على أجسامنا أمانةً عندنا.</div>
+</div></div>
+</div>
+<script>document.getElementById('au').onended=()=>document.getElementById('pb').textContent='▶ استمعي إلى التلاوة';footer()</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>

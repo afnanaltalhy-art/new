@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الكلية 🔬 لماذا نتنفس؟ والجهاز الإخراجي</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<style>
+.cv{width:100%;border-radius:18px;border:3px solid #F2C3D0;background:#FFF7F9;display:block;touch-action:manipulation}
+.pane{display:none}.pane.on{display:block;animation:pop .4s}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stats div{flex:1;min-width:110px;background:#fff;border:2px solid #F2C3D0;border-radius:14px;padding:8px;text-align:center;font-size:13px}
+.stats b{display:block;font-size:20px;color:var(--old)}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sel button{border:2px solid #F2C3D0;background:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:14px;color:var(--old)}
+.sel button.on{background:var(--ol);color:#fff;border-color:var(--ol)}
+details{margin-top:6px}summary{cursor:pointer;color:#9C2C55;font-weight:800}
+.rec{background:#FFF6D9;border:2px dashed #D9708F;border-radius:14px;padding:8px;margin-top:8px;font-weight:800;text-align:center}
+.labstk{display:flex;justify-content:center;gap:14px;margin:-4px 0 6px}.labstk img{height:78px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.25));animation:lvFloat 4s ease-in-out infinite}
+input[type=range]{width:100%;accent-color:#C2185B}
+label.rl{display:block;font-weight:800;color:var(--old);margin-top:6px}
+</style>
+</head>
+<body data-decor="r3_10,r2_09,r2_10,r2_07,r2_11,r3_09">
+<div class="bgimg" style="background-image:url(assets/img/map.webp)"></div>
+<script>header('مختبر الكلية 🔬','نجرّب… نلاحظ… ونكتشف كيف نتنفس، وكيف تنقّي الكليتان الدم!')</script>
+<div class="wrap">
+<div class="tabs" id="tabs"><button class="on" data-p="0">🫁 الحجاب الحاجز</button><button data-p="1">🫘 مرشِّح النفرون</button><button data-p="2">💧 ميزان الماء</button></div>
+
+<div class="pane on" id="p0"><div class="card">
+<div class="labstk"><img src="assets/stk2/r2_11.webp" alt=""><img src="assets/stk2/r2_01.webp" alt=""></div>
+<h2>🫁 كيف يُدخل الحجاب الحاجز الهواء؟</h2>
+<p>اسحبي المؤشر لتحريك الحجاب الحاجز، أو اضغطي «شهيق» و«زفير»، وراقبي حجم الرئتين والضغط واتجاه الهواء.</p>
+<label class="rl">موضع الحجاب الحاجز: <span id="dl">مرتفع (منبسط)</span></label><input type="range" id="dia" min="0" max="100" value="0">
+<canvas class="cv" id="c0" width="900" height="420"></canvas>
+<div class="row" style="justify-content:center;margin-top:8px"><button class="btn g" onclick="go0(100)">⬇ شهيق</button><button class="btn" onclick="go0(0)">⬆ زفير</button></div>
+<label class="rl">🧠 كمية ثاني أكسيد الكربون في الدم: <span id="cl">طبيعية</span></label><input type="range" id="co" min="1" max="3" value="2">
+<div class="stats"><div>حجم التجويف الصدري<b id="v0">صغير</b></div><div>الضغط داخل الرئتين<b id="p0v">مرتفع</b></div><div>حركة الهواء<b id="a0">⬆ خروج</b></div><div>معدّل التنفس<b id="r0">16 / دقيقة</b></div></div>
+<div class="note">💡 ينقبض الحجاب الحاجز فينخفض ← يتّسع التجويف الصدري ← يقلّ الضغط ← يندفع الهواء إلى الداخل (شهيق). وعندما ينبسط يحدث العكس (زفير).</div>
+<details><summary>❓ لماذا يزداد معدّل التنفس عند ارتفاع ثاني أكسيد الكربون؟</summary><p>لأن الدماغ يستشعر زيادته في الدم، فيرسل إشارات إلى عضلات البطن والصدر لتسريع التنفس والتخلّص منه.</p></details>
+</div></div>
+
+<div class="pane" id="p1"><div class="card">
+<div class="labstk"><img src="assets/stk2/r2_09.webp" alt=""><img src="assets/stk2/r3_01.webp" alt=""></div>
+<h2>🫘 مرشِّح النفرون: ماذا يبقى؟ وماذا يُعاد؟</h2>
+<p>اضغطي «🩸 أرسلي دمًا» وراقبي مكوّنات الدم في النفرون. جرّبي إيقاف «إعادة الامتصاص» وانظري ماذا يحدث!</p>
+<div class="sel" id="ra"><button class="on" data-r="1">🔁 إعادة الامتصاص: تعمل</button><button data-r="0">⛔ إعادة الامتصاص: متوقفة</button></div>
+<canvas class="cv" id="c1" width="900" height="440"></canvas>
+<div class="row" style="justify-content:center;margin-top:8px"><button class="btn g" onclick="send1()">🩸 أرسلي دمًا</button><button class="btn w" onclick="reset1()">↺ من جديد</button></div>
+<div class="stats"><div>عاد إلى الدم 🔁<b id="back">0</b></div><div>في البول 💛<b id="uri">0</b></div><div>سكر ضاع في البول<b id="glu">0</b></div></div>
+<div class="note">🔴 خلايا الدم • 🟣 بروتينات • 🔵 ماء • 🟡 سكر • ⚪ أملاح • 🟤 فضلات</div>
+<div class="rec" id="r1">اضغطي «أرسلي دمًا»…</div>
+<details><summary>❓ لماذا لا تظهر خلايا الدم والبروتينات في البول؟</summary><p>لأنها كبيرة فتبقى في الدم داخل التركيب الكأسي، ولا تغادر مع الماء والسكر والأملاح والفضلات في الترشيح الأول.</p></details>
+</div></div>
+
+<div class="pane" id="p2"><div class="card">
+<div class="labstk"><img src="assets/stk2/r3_00.webp" alt=""><img src="assets/stk2/r2_10.webp" alt=""></div>
+<h2>💧 ميزان الماء في جسمي</h2>
+<p>غيّري الحرارة والنشاط وكمية الشرب، وراقبي كيف يفقد الجسم الماء، وكيف تتغيّر كمية البول. (تطبيق العلوم ص 186)</p>
+<label class="rl">🌡 حرارة الجو: <span id="tl">معتدلة</span></label><input type="range" id="tmp" min="1" max="3" value="1">
+<label class="rl">🏃 النشاط: <span id="al">هادئ</span></label><input type="range" id="act" min="1" max="3" value="1">
+<label class="rl">🥤 السوائل التي شربتِها اليوم: <span id="wv">1500 مل</span></label><input type="range" id="drk" min="500" max="3000" step="250" value="1500">
+<canvas class="cv" id="c2" width="900" height="360"></canvas>
+<div class="stats"><div>ماء مكتسب<b id="gin">2500 مل</b></div><div>الجلد (عرق)<b id="sk">500 مل</b></div><div>الرئتان<b id="lu">350 مل</b></div><div>البول<b id="ur">1500 مل</b></div></div>
+<div class="rec" id="r2">⚖ جسمكِ متوازن: يفقد من الماء بقدر ما يكتسب.</div>
+<details><summary>❓ في يوم شديد الحرارة: أيّ الأعضاء يُسهم أكثر في فقدان الماء؟ ولماذا يقلّ البول؟</summary><p>يزداد فقدان الماء عبر الجلد بالعرق، فيراقب الدماغ نقص الماء ويُفرز هرمونًا يجعل الكلية تعيد امتصاص الماء إلى الدم؛ فتقلّ كمية البول. لذلك نشرب ماءً أكثر.</p></details>
+</div></div>
+</div>
+<script>girl();footer()</script>
+<script>
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));document.getElementById('p'+b.dataset.p).classList.add('on');SFX.click()});
+const R=(a,b)=>a+Math.random()*(b-a);
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+/* ---------- 0: diaphragm ---------- */
+const c0=document.getElementById('c0'),x0=c0.getContext('2d'),dia=document.getElementById('dia'),co=document.getElementById('co');let dv=0,tgt=null,A0=[],prev=0,auto=0;
+function go0(v){ac();tgt=v;SFX.pop()}
+dia.oninput=()=>{tgt=null;dv=+dia.value};
+co.oninput=()=>{const v=+co.value;document.getElementById('cl').textContent=['','منخفضة','طبيعية','مرتفعة'][v];document.getElementById('r0').textContent=['','12 / دقيقة','16 / دقيقة','28 / دقيقة'][v];if(v===3)say('الدماغ: ارتفع CO₂… نتنفس أسرع! 🧠',2500)};
+function draw0(){const x=x0;x.clearRect(0,0,900,420);
+ if(tgt!==null){dv+=(tgt-dv)*.06;dia.value=dv;if(Math.abs(tgt-dv)<.5)tgt=null}
+ const k=dv/100,d=dv-prev;prev=dv;
+ document.getElementById('dl').textContent=k>.5?'منخفض (منقبض)':'مرتفع (منبسط)';
+ document.getElementById('v0').textContent=k>.5?'كبير':'صغير';document.getElementById('p0v').textContent=k>.5?'منخفض':'مرتفع';
+ if(d>.3){document.getElementById('a0').textContent='⬇ دخول';if(Math.random()<.6)A0.push({x:R(430,470),y:10,v:1})}
+ if(d<-.3){document.getElementById('a0').textContent='⬆ خروج';if(Math.random()<.6)A0.push({x:R(430,470),y:150,v:-1})}
+ // chest
+ x.fillStyle='#FFF1E6';x.strokeStyle='#C9A227';x.lineWidth=4;rr(x,230,60,440,300+k*20,60);x.fill();x.stroke();
+ for(let i=0;i<5;i++){x.strokeStyle='#E8D3B0';x.lineWidth=6;x.beginPath();x.ellipse(450,120+i*42,200,30,0,Math.PI*.1,Math.PI*.9);x.stroke()}
+ // trachea
+ x.fillStyle='#F8BBD0';x.fillRect(435,0,30,130);
+ // lungs
+ const s=1+k*.22;x.fillStyle='#F48FB1';x.strokeStyle='#C2185B';x.lineWidth=3;
+ x.beginPath();x.ellipse(370,220,70*s,110*s,0,0,7);x.fill();x.stroke();x.beginPath();x.ellipse(530,220,70*s,110*s,0,0,7);x.fill();x.stroke();
+ // diaphragm
+ const yb=330+k*45;x.strokeStyle='#8E1B3E';x.lineWidth=10;x.beginPath();x.moveTo(240,yb);x.quadraticCurveTo(450,yb-90*(1-k)-20,660,yb);x.stroke();
+ x.fillStyle='#8E1B3E';x.font='bold 18px Tahoma';x.textAlign='center';x.fillText('الحجاب الحاجز',450,yb+32);
+ x.fillStyle='#fff';x.fillText('الرئتان',450,230);
+ for(const a of A0){a.y+=a.v*3;x.fillStyle='#4FC3F7';x.beginPath();x.arc(a.x,a.y,6,0,7);x.fill()}
+ A0=A0.filter(a=>a.y>-10&&a.y<170);
+ x.fillStyle='#2F6FD6';x.font='bold 30px Tahoma';x.fillText(d>.3?'⬇':d<-.3?'⬆':'',500,60);
+ requestAnimationFrame(draw0)}
+draw0();
+/* ---------- 1: nephron ---------- */
+const c1=document.getElementById('c1'),x1=c1.getContext('2d');let P=[],reab=1,back=0,uri=0,glu=0;
+const T={cell:['#E53935',9],prot:['#8E24AA',8],water:['#29B6F6',6],sugar:['#FBC02D',6],salt:['#ECEFF1',5],waste:['#795548',6]};
+document.querySelectorAll('#ra button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ra button').forEach(z=>z.classList.remove('on'));b.classList.add('on');reab=+b.dataset.r;SFX.click()});
+function reset1(){P=[];back=0;uri=0;glu=0;upd1();document.getElementById('r1').textContent='اضغطي «أرسلي دمًا»…'}
+function upd1(){document.getElementById('back').textContent=back;document.getElementById('uri').textContent=uri;document.getElementById('glu').textContent=glu}
+function send1(){ac();SFX.pop();const mix=[['cell',6],['prot',5],['water',14],['sugar',5],['salt',6],['waste',6]];let t=0;
+ for(const [k,n] of mix)for(let i=0;i<n;i++)P.push({k,x:R(-60,-10),y:R(70,110),st:'in',t:(t++)%40*3,rx:R(430,660)});P.sort(()=>Math.random()-.5)}
+function draw1(){const x=x1;x.clearRect(0,0,900,440);
+ // artery
+ x.fillStyle='#FFCDD2';rr(x,0,60,260,60,28);x.fill();x.fillStyle='#B71C1C';x.font='bold 15px Tahoma';x.textAlign='center';x.fillText('الشريان الكلوي',120,52);
+ // glomerulus cup
+ x.strokeStyle='#C2185B';x.lineWidth=5;x.fillStyle='#FCE4EC';x.beginPath();x.arc(320,90,70,0,7);x.fill();x.stroke();x.fillStyle='#8E1B3E';x.fillText('التركيب الكأسي',320,180);
+ // vein back
+ x.fillStyle='#BBDEFB';rr(x,400,40,500,40,20);x.fill();x.fillStyle='#1565C0';x.fillText('الوريد الكلوي (دم منقّى) ⟵',780,32);
+ // tubule
+ x.strokeStyle='#F9A825';x.lineWidth=36;x.lineCap='round';x.beginPath();x.moveTo(330,170);x.lineTo(330,260);x.lineTo(700,260);x.lineTo(700,380);x.stroke();
+ x.fillStyle='#8A6A10';x.fillText('الأنبوب (إعادة الامتصاص 🔁)',520,300);
+ // bladder
+ x.fillStyle='#FFF59D';x.strokeStyle='#C9A227';x.lineWidth=4;rr(x,760,340,130,90,30);x.fill();x.stroke();x.fillStyle='#8A6A10';x.fillText('البول ⟵ الحالب',825,330);
+ for(const p of P){if(p.t>0){p.t--;continue}
+  const big=p.k==='cell'||p.k==='prot';
+  if(p.st==='in'){p.x+=4;if(p.x>300){if(big){p.st='vein';p.y=60}else{p.st='down';p.x=330+R(-8,8)}}}
+  else if(p.st==='vein'){p.x+=4;if(p.x>900){p.st='gone';back+=0}}
+  else if(p.st==='down'){p.y+=3;if(p.y>=260){p.st='tub'}}
+  else if(p.st==='tub'){p.x+=3;p.y=260+R(-3,3);
+   if(!p.ck&&p.x>p.rx){p.ck=1;const ch={water:.8,sugar:1,salt:.75,waste:0}[p.k];if(reab&&Math.random()<ch){p.st='up';back++;upd1()}}
+   if(p.x>=700){p.st='drop'}}
+  else if(p.st==='up'){p.y-=4;if(p.y<62){p.st='vein'}}
+  else if(p.st==='drop'){p.y+=3;if(p.y>360){p.st='bl';p.x=R(780,870);p.y=R(360,415);uri++;if(p.k==='sugar')glu++;upd1()}}
+  if(p.st==='gone')continue;
+  x.fillStyle=T[p.k][0];x.strokeStyle='#555';x.lineWidth=1;x.beginPath();x.arc(p.x,p.y,T[p.k][1],0,7);x.fill();if(p.k==='salt')x.stroke()}
+ P=P.filter(p=>p.st!=='gone'&&!(p.st==='vein'&&p.x>900));
+ if(P.length&&P.every(p=>p.st==='bl'||p.t>0===false&&p.st==='bl')){}
+ if(P.length&&P.filter(p=>p.st!=='bl').length===0&&!draw1.m){draw1.m=1;const r=document.getElementById('r1');
+  if(reab){r.textContent='✔ عاد معظم الماء والسكر والأملاح إلى الدم، وبقيت الفضلات وقليل من الماء والأملاح في البول.';SFX.win();confetti(60)}
+  else{r.textContent='⚠ دون إعادة الامتصاص ضاع السكر والماء والأملاح في البول! لذلك تقوم الكلية بالترشيح الثاني.';SFX.no()}}
+ if(P.some(p=>p.st!=='bl'))draw1.m=0;
+ requestAnimationFrame(draw1)}
+draw1();
+/* ---------- 2: water balance ---------- */
+const c2=document.getElementById('c2'),x2=c2.getContext('2d');const tmp=document.getElementById('tmp'),act=document.getElementById('act'),drk=document.getElementById('drk');let lvl=0,warn=0;
+function calc(){const t=+tmp.value,a=+act.value,d=+drk.value;
+ document.getElementById('tl').textContent=['','معتدلة','حارة','شديدة الحرارة'][t];document.getElementById('al').textContent=['','هادئ','نشاط متوسط','رياضة'][a];document.getElementById('wv').textContent=d+' مل';
+ const gain=d+750+250,skin=Math.round(500*[0,1,1.8,2.8][t]*[0,1,1.3,1.7][a]/10)*10,lung=350+(a-1)*75,fec=150;let ur=Math.max(gain-skin-lung-fec,300);
+ return {gain,skin,lung,fec,ur}}
+function draw2(){const x=x2;x.clearRect(0,0,900,360);const c=calc();
+ document.getElementById('gin').textContent=c.gain+' مل';document.getElementById('sk').textContent=c.skin+' مل';document.getElementById('lu').textContent=c.lung+' مل';document.getElementById('ur').textContent=Math.max(c.ur,0)+' مل';
+ const r=document.getElementById('r2');
+ if(c.ur<=500){r.textContent='⚠ عطش! الماء المفقود كثير… الدماغ يُفرز هرمونًا فتعيد الكلية امتصاص الماء ويقلّ البول ويصبح داكنًا. اشربي ماءً أكثر 🥤';if(!warn){warn=1;SFX.no()}}
+ else if(c.ur>2200){r.textContent='💧 شربتِ ماءً كثيرًا: تُخرج الكليتان الزائد في بول أكثر ليبقى الجسم متوازنًا.';warn=0}
+ else{r.textContent='⚖ جسمكِ متوازن: يفقد من الماء بقدر ما يكتسب، والكليتان تضبطان كمية البول.';warn=0}
+ // bars
+ const items=[['البول',Math.max(c.ur,0),'#FBC02D'],['الجلد',c.skin,'#FF8A65'],['الرئتان',c.lung,'#4FC3F7'],['البراز',c.fec,'#A1887F']];
+ x.textAlign='right';x.font='bold 18px Tahoma';
+ items.forEach((it,i)=>{const y=40+i*70,w=Math.min(it[1]/3000*560,560);x.fillStyle='#8E1B3E';x.fillText(it[0],880,y+28);x.fillStyle='#F3E5E9';rr(x,240,y,560,40,14);x.fill();x.fillStyle=it[2];rr(x,800-w,y,Math.max(w,1),40,14);x.fill();x.fillStyle='#333';x.textAlign='left';x.fillText(it[1]+' مل',250,y+28);x.textAlign='right'});
+ // bladder
+ lvl+=(Math.min(Math.max(c.ur,0)/2500,1)-lvl)*.05;x.strokeStyle='#C9A227';x.lineWidth=4;x.fillStyle='#FFF';x.beginPath();x.ellipse(120,200,90,110,0,0,7);x.fill();x.stroke();
+ x.save();x.beginPath();x.ellipse(120,200,88,108,0,0,7);x.clip();x.fillStyle=c.ur<500?'#F9A825':'#FFF176';x.fillRect(20,310-220*lvl,200,220*lvl);x.restore();
+ x.fillStyle='#8A6A10';x.textAlign='center';x.fillText('المثانة',120,340);
+ requestAnimationFrame(draw2)}
+[tmp,act,drk].forEach(e=>e.oninput=()=>{SFX.click()});draw2();
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>
