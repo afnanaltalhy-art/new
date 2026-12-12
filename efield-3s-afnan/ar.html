@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الواقع المعزز – المجال الكهربائي على طاولتك ⚡</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script><script src="assets/live.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-winstart="1">
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا لتظهر الشحنات وخطوط مجالها على طاولتك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>الواقع المعزز ⚡ المجال الكهربائي<small>فيزياء 3 • الثالث الثانوي • د. أفنان الطلحي</small></b><a href="index.html">⌂</a></div>
+<div class="artabs" id="artabs"></div>
+<div class="chips" id="chips"></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">⇄</button><button onclick="snap()">📸</button></div>
+<div class="arcard" id="arcard"></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="lv-head"><img src="assets/stk2/e1_09.webp" alt=""><img src="assets/stk2/e1_07.webp" alt=""><img src="assets/stk2/e1_20.webp" alt=""><img src="assets/stk2/e9_08.webp" alt=""></div><h1>المجال الكهربائي على طاولتك</h1><p>وجّهي الكاميرا إلى المكتب…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الرحلة ▶</button></div>
+<script>window.AR_STK=[['e1_09','e1_08','e5_10','e3_02'],['e1_07','e1_06','e9_09','e1_19'],['e1_20','e10_01','e5_00','e5_12']];</script>
+<script type="module">
+import {THREE,root,setUpdater,label,glow} from './assets/arcore.js';
+import {arUI} from './assets/arui.js';
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55},o));
+function cyl(r1,r2,h,c){return new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,28),M(c))}
+function ball(c,r=.35){return new THREE.Mesh(new THREE.SphereGeometry(r,32,24),M(c,{emissive:new THREE.Color(c),emissiveIntensity:.25}))}
+function sign(s){const g=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0xffffff});const a=new THREE.Mesh(new THREE.BoxGeometry(.36,.08,.08),m);g.add(a);if(s>0){const b=a.clone();b.rotation.z=Math.PI/2;g.add(b)}return g}
+function charge(s,x=0,y=0,z=0){const g=new THREE.Group();g.add(ball(s>0?0xe53935:0x1e88e5));const sg=sign(s);sg.position.z=.36;g.add(sg);g.position.set(x,y,z);return g}
+function arrowLine(pts,col){const g=new THREE.Group();const geo=new THREE.BufferGeometry().setFromPoints(pts);g.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:col})));const i=Math.floor(pts.length/2);if(pts[i+1]){const d=pts[i+1].clone().sub(pts[i]).normalize();const cone=new THREE.Mesh(new THREE.ConeGeometry(.06,.18,10),new THREE.MeshBasicMaterial({color:col}));cone.position.copy(pts[i]);cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d);g.add(cone)}return g}
+function E(p,C){const e=new THREE.Vector3();for(const [q,s] of C){const d=p.clone().sub(q);const r=Math.max(d.length(),.2);e.add(d.multiplyScalar(s/(r*r*r)))}return e}
+function lines(C,n=26,col=0x2f4a8a){const g=new THREE.Group();for(const [q,s] of C){if(s<0&&C.some(c=>c[1]>0))continue;for(let k=0;k<n;k++){const ph=Math.acos(1-2*(k+.5)/n),th=Math.PI*(1+Math.sqrt(5))*k;const dir=new THREE.Vector3(Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th));let p=q.clone().add(dir.multiplyScalar(.4));const pts=[p.clone()];for(let t=0;t<160;t++){const e=E(p,C);if(e.length()<1e-6)break;p=p.clone().add(e.normalize().multiplyScalar(.06*(s>0?1:-1)));pts.push(p);if(p.length()>3.2)break;if(C.some(([q2,s2])=>s2!==s&&p.distanceTo(q2)<.35))break}g.add(arrowLine(pts,col))}}return g}
+const SCENES=[
+{tab:'① شحنة نقطية',title:'⚡ مجال شحنة نقطية',text:'اختاري نوع الشحنة، وشاهدي خطوط المجال في ثلاثة أبعاد.',
+ quiz:{q:'خطوط مجال الشحنة الموجبة:',o:['تخرج منها شعاعيًا','تدخل إليها','دوائر حولها'],a:0,why:'وتدخل الشحنة السالبة.'},
+ build(api){let g=null;const show=s=>{if(g)root.remove(g);g=new THREE.Group();const C=[[new THREE.Vector3(0,0,0),s]];g.add(charge(s));g.add(lines(C,30,s>0?0xe53935:0x1e88e5));root.add(g);api.setText(s>0?'<b>شحنة موجبة</b>: الخطوط شعاعية تخرج منها في كل الاتجاهات، وتتباعد كلما ابتعدنا فيضعف المجال (E = Kq/r²).':'<b>شحنة سالبة</b>: الخطوط شعاعية تدخل إليها من كل الاتجاهات.')};
+  api.chipSet(['⊕ موجبة','⊖ سالبة'],i=>show(i?-1:1),0);show(1);setUpdater(dt=>{if(g)g.rotation.y+=dt*.25})}},
+{tab:'② شحنتان',title:'🧲 مجال شحنتين',text:'قارني بين شحنتين مختلفتين وشحنتين متماثلتين.',
+ quiz:{q:'بين شحنتين مختلفتين تتجه الخطوط:',o:['من الموجبة إلى السالبة','من السالبة إلى الموجبة','لا توجد خطوط'],a:0,why:'وهي لا تتقاطع مطلقًا.'},
+ build(api){let g=null;const show=k=>{if(g)root.remove(g);g=new THREE.Group();const s2=k?1:-1;const C=[[new THREE.Vector3(-1,0,0),1],[new THREE.Vector3(1,0,0),s2]];g.add(charge(1,-1,0,0),charge(s2,1,0,0));g.add(lines(C,22));root.add(g);api.setText(k?'<b>متماثلتان</b>: الخطوط تتنافر وتنحني بعيدًا… ومنطقة في المنتصف بلا خطوط تقريبًا.':'<b>مختلفتان</b>: الخطوط تخرج من الموجبة وتنحني لتدخل السالبة (تجاذب).')};
+  api.chipSet(['⊕ ⊖ مختلفتان','⊕ ⊕ متماثلتان'],i=>show(i),0);show(0);setUpdater(dt=>{if(g)g.rotation.y+=dt*.2})}},
+{tab:'③ لوحان متوازيان',title:'▭ المجال المنتظم',text:'اضغطي «أطلقي شحنة» وراقبي القوة F = Eq في المجال المنتظم.',
+ quiz:{q:'المجال بين لوحين متوازيين:',o:['منتظم','يقلّ بالبُعد','منعدم'],a:0,why:'خطوط مستقيمة متوازية متساوية البُعد.'},
+ build(api){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.BoxGeometry(3.2,.12,1.6),M(0xe53935));top.position.y=1.4;const bot=new THREE.Mesh(new THREE.BoxGeometry(3.2,.12,1.6),M(0x1e88e5));bot.position.y=-1.4;g.add(top,bot);
+  for(let i=-3;i<=3;i++)for(let j=-1;j<=1;j++){g.add(arrowLine([new THREE.Vector3(i*.45,1.3,j*.6),new THREE.Vector3(i*.45,0,j*.6),new THREE.Vector3(i*.45,-1.3,j*.6)],0x2f4a8a))}
+  root.add(g);const P=[];let sgn=1;
+  window._shoot=s=>{sgn=s;const b=charge(s,0,0,.9);b.scale.setScalar(.45);b.userData={v:0};g.add(b);P.push(b);window.SFX&&SFX.pop();api.setText(s>0?'⊕ الشحنة الموجبة تتأثر بقوة في اتجاه المجال (لأسفل).':'⊖ الشحنة السالبة تتأثر بقوة عكس المجال (لأعلى).')};
+  api.chipSet([],()=>{});api.setText('المجال يتجه من اللوح الموجب (الأحمر) إلى اللوح السالب (الأزرق).');
+  setUpdater(dt=>{P.forEach(b=>{if(b.userData.done)return;const s=b.children.length>1&&b.children[0].material.color.getHex()===0xe53935?1:-1;b.userData.v+=dt*1.6*s;b.position.y-=b.userData.v*dt;if(Math.abs(b.position.y)>1.2){b.userData.done=1}});g.rotation.y+=dt*.12})},
+ actions:[{l:'⊕ أطلقي شحنة موجبة',c:'g',f(){_shoot(1)}},{l:'⊖ أطلقي شحنة سالبة',c:'',f(){_shoot(-1)}}]}
+];
+arUI(SCENES);
+</script>
+<script src="assets/stickers.js"></script>
+</body>
+</html>
